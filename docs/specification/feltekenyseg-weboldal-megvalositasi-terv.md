@@ -1,12 +1,12 @@
 # Féltékenység – weboldal-megvalósítási terv
 
-A V1 egy magyar nyelvű, egyoldalas, horgonyokkal navigálható útmutató lesz a GitHub Pages-en. A kezdőlap két azonos hangsúlyú útvonalat kínál annak, aki féltékenységet él át, és annak, akire a partnere féltékeny. Mindkét útvonalról közvetlenül elérhetők a kapcsolódó gyakorlatok és a további segítség.
+A V1 egy magyar nyelvű, egyoldalas, horgonyokkal navigálható útmutató lesz a GitHub Pages-en. A kezdőlap két azonos hangsúlyú útvonalat kínál annak, aki féltékenységet él át, és annak, akinek a partnere féltékenységet él át a másokkal való kapcsolatai miatt. Mindkét útvonalról közvetlenül elérhetők a kapcsolódó gyakorlatok és a további segítség.
 
 - [Strukturális terv](feltekenyseg-weboldal-strukturaterv.md) – oldaltérkép, navigáció, reszponzív elrendezés és technikai irány.
 - [Tartalmi specifikáció](feltekenyseg-weboldal-tartalmi-specifikacio.md) – megjelenítendő szövegek, példák, gyakorlatok, kérdések, forráskártyák és szerkesztési alapelvek.
 - [Projektutasítások](../../AGENTS.md) – fájlszerkezet, kódolási szabályok és ellenőrzési feltételek.
 
-A megjelenítendő szövegeket a tartalmi specifikációból kell átvenni. Az eltérő szerkezeti szövegváltozatok helyett a tartalmi specifikáció főcíme, hosszabb alcíme, kiemelt gondolata, „Rám féltékenyek” gombfelirata és „Felfedezni” kártyacíme kerüljön a kezdőlapra. Az eredeti szövegek módosítását és a hiányzó publikus szövegek pótlását szerkesztői jóváhagyásra kell előkészíteni.
+A megjelenítendő szövegeket a tartalmi specifikációból kell átvenni. Az eltérő szerkezeti szövegváltozatok helyett a tartalmi specifikáció főcíme, hosszabb alcíme, kiemelt gondolata, „A partnerem féltékeny” gombfelirata és „Felfedezni” kártyacíme kerüljön a kezdőlapra. Az eredeti szövegek módosítását és a hiányzó publikus szövegek pótlását szerkesztői jóváhagyásra kell előkészíteni.
 
 ## 1. Oldaltérkép és tartalmi átültetés
 
@@ -15,7 +15,7 @@ A megjelenítendő szövegeket a tartalmi specifikációból kell átvenni. Az e
 | Kezdőlap – `#home` | 0.5 és 1.1–1.5. Főcím, alcím, két elsődleges hivatkozás, kiemelt gondolat, négy eligazító kártya, a készítő nézőpontja és az öt alapelv. A három szerkezeti gyorsajánló rövid linkként vezessen a gyors kapaszkodóhoz, a partneri útmutatóhoz és az önismereti kérdésekhez. |
 | A féltékenység megértése – `#understanding` | 2.1–2.6. Hat témablokk a specifikáció magyarázataival, példáival, kérdéseivel és kiemeléseivel. A kapcsolódó gyakorlatokhoz vezessenek hivatkozások, például a jelzésektől „A jéghegy alatt”, az irigységtől az „Irigységből vágy” gyakorlathoz. Az érzés és reakció válogatófeladat, valamint a „Mit szeretnék én is?” mini gyakorlat itt kapjon helyet. |
 | Ha én vagyok féltékeny – `#when-i-am-jealous` | 3.1–3.4. Bevezető, hét számozott lépés, öt gyakori helyzet és a hatlépéses gyors kapaszkodó. Utóbbi kapjon közvetlen `#quick-support` horgonyt és jól látható linket az útmutató elején. Kapcsolódó gyakorlatok a „Tények és történetek” és az „Érzelmi elsősegély”. |
-| Ha rám féltékenyek – `#when-partner-is-jealous` | 4.1–4.5. Bevezető, hat lépés, kommunikációs példák és két lista a vállalásokról. A kontroll figyelmeztető jelei külön, alapból látható blokkban jelenjenek meg, közvetlen linkkel a segítségkéréshez és a megadott forrásokhoz. |
+| Amikor a partnerem féltékeny – `#when-partner-is-jealous` | 4.1–4.5. Bevezető, hat lépés, kommunikációs példák és két lista a vállalásokról. A kontroll figyelmeztető jelei külön, alapból látható blokkban jelenjenek meg, közvetlen linkkel a segítségkéréshez és a megadott forrásokhoz. |
 | Gyakorlatok – `#exercises` | 0.5 és 5.1–5.11. A keretező szöveg után tíz lenyitható gyakorlatkártya, kategóriaszűrővel és az űrlapos feladatoknál másolással. A V1 a megadott tíz gyakorlatot tartalmazza, így minden kategóriához és mindkét útvonalhoz jut feladat. |
 | Önismereti kérdések – `#reflection` | 6.1–6.7. Mind a 27 kérdés hét lenyitható témában, az eredeti csoportosításban. A kérdések önállóan olvashatók. |
 | Közös kapcsolati rituálék és beszélgetések – `#together` | 7.1–7.4. Heti check-in, visszakapcsolódási rituálék, a biztonság és szabadság közös térképe, megállapodások felülvizsgálata. Az önkéntesség és a felülvizsgálhatóság legyen látható. A két részletes feladathoz a gyakorlattárban szereplő 8. és 9. kártya vezessen. |

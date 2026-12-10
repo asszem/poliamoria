@@ -13,7 +13,10 @@ export function renderExercises(exercises) {
   const options = Object.entries(categories).map(([key, label]) =>
     `<option value="${key}">${label}</option>`).join('');
 
-  const cards = exercises.map(({ id, title, categories: tags, metadata, body, fields, emotions = [], related = [] }) => {
+  const chips = Object.entries(categories).map(([key, label]) =>
+    `<button type="button" value="${key}" aria-pressed="${key === 'all'}">${label}</button>`).join('');
+
+  const cards = exercises.map(({ id, title, categories: tags, metadata, preview, body, fields, emotions = [], related = [] }) => {
     const fieldMarkup = fields.map((prompt) =>
       `<label class="answer-field"><span>${escape(prompt)}</span><textarea rows="3" autocomplete="off"></textarea></label>`
     ).join('\n');
@@ -28,16 +31,23 @@ export function renderExercises(exercises) {
       .replace('<!-- emotions -->', () => `<fieldset class="emotion-list"><legend>Milyen érzések lehetnek még jelen?</legend>${emotionMarkup}</fieldset>`);
     const relatedLinks = related.length ? `<ul class="related-links">${related.map(({ id: target, title: label }) =>
       `<li><a href="#${escape(target)}">${escape(label)}</a></li>`).join('')}</ul>` : '';
-    const caption = [metadata.category, metadata.duration, metadata.format].map(escape).join(' · ');
+    const caption = [metadata.duration, metadata.format].map(escape).join(' · ');
     return `<details class="exercise" id="${escape(id)}" data-categories="${tags.map(escape).join(' ')}">
-      <summary><strong>${escape(title)}</strong><span>${caption}</span></summary>
+      <summary>
+        <strong>${escape(title)}</strong>
+        <span class="exercise-meta"><span class="tag">${escape(metadata.category)}</span> · ${caption}</span>
+        <span class="exercise-purpose">${escape(preview)}</span>
+      </summary>
       <div class="exercise-body">${content}${copyControls}${relatedLinks}</div>
     </details>`;
   });
 
   return `<div class="exercise-filter" hidden>
-    <label for="exercise-category">Gyakorlatok kategóriája</label>
-    <select id="exercise-category">${options}</select>
+    <div class="filter-chips" role="group" aria-label="Gyakorlatok kategóriája">${chips}</div>
+    <div class="filter-select">
+      <label for="exercise-category">Gyakorlatok kategóriája</label>
+      <select id="exercise-category">${options}</select>
+    </div>
     <p id="exercise-count" role="status"></p>
   </div>
   <div class="exercise-list">${cards.join('\n')}</div>`;
@@ -51,12 +61,16 @@ export function renderQuestions(groups) {
 }
 
 export function renderResources(resources) {
-  return `<div class="resource-list">${resources.map((resource) =>
-    `<article id="${escape(resource.id)}">
-      <p class="resource-kind">${escape(resource.classification)}</p>
-      <h3><a href="${escape(resource.url)}">${escape(resource.title)}</a></h3>
-      <p>${escape(resource.type)} · ${escape(resource.topics)}</p>
+  return `<div class="resource-list">${resources.map((resource) => {
+    const [author, ...titleParts] = resource.title.split(' – ');
+    const title = titleParts.join(' – ');
+    return `<article id="${escape(resource.id)}">
+      <p class="resource-kind" data-kind="${escape(resource.classification)}">${escape(resource.classification)}</p>
+      <h3>${escape(title || author)}</h3>
+      <p class="resource-type">${title ? escape(author) + ' · ' : ''}${escape(resource.type)}</p>
       <p>${escape(resource.summary)}</p>
-    </article>`
-  ).join('\n')}</div>`;
+      <p class="tag">${escape(resource.topics)}</p>
+      <div><a class="resource-link" href="${escape(resource.url)}" aria-label="Forrás megnyitása: ${escape(resource.title)}">Forrás megnyitása <span aria-hidden="true">↗</span></a></div>
+    </article>`;
+  }).join('\n')}</div>`;
 }

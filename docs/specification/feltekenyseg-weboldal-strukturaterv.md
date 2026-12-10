@@ -19,7 +19,7 @@ A weboldal nem online pszichológiai tanácsadás és nem terápiás eszköz. Sz
 2. **A féltékenység lehetséges jelzés.** Érdemes kíváncsian megvizsgálni, mit jelezhet, de önmagában nem bizonyítja, hogy a félelmünk igaz.
 3. **Az érzés és a reakció különválik.** Az érzés sokszor automatikusan jelenik meg; a viselkedésünk alakításában van mozgásterünk.
 4. **Az önismeret nem tünteti el automatikusan a fájdalmat.** Lehet valamit jobban érteni úgy is, hogy közben nehéz megélni.
-5. **A kapcsolat kétoldalú.** Ugyanúgy foglalkozunk azzal, amikor én vagyok féltékeny, mint azzal, amikor a partnerem féltékeny rám.
+5. **A kapcsolat kétoldalú.** Ugyanúgy foglalkozunk azzal, amikor én vagyok féltékeny, mint azzal, amikor a partnerem féltékenységet él át a másokkal való kapcsolataim vagy kapcsolódásaim miatt.
 6. **A biztonság és az autonómia együtt fontos.** A megnyugtatás, a közös rituálék és a kapcsolati megállapodások lehetnek hasznosak, de nem igazolják az ellenőrzést vagy a kényszerítő kontrollt.
 
 ## 2. Célközönség és használati helyzetek
@@ -30,7 +30,7 @@ Jellemző használati helyzetek:
 
 - valaki éppen féltékenységet él át, és gyors kapaszkodót keres;
 - valaki a partnerével szeretne beszélgetni a féltékenységről;
-- valaki meg akarja érteni, hogyan reagáljon, amikor a partnere féltékeny;
+- valaki meg akarja érteni, hogyan reagáljon, amikor a partnere féltékenységet él át a másokkal való kapcsolatai miatt;
 - valaki önismereti kérdéseket vagy rövid gyakorlatokat keres;
 - a beszélgetés résztvevője később vissza szeretne térni a témához;
 - valaki megbízható magyar nyelvű forrásokat szeretne olvasni.
@@ -49,7 +49,7 @@ Kezdőlap
 │   ├── Szégyen és társadalmi elvárások
 │   └── Önismeret és fájdalom
 ├── Ha én vagyok féltékeny
-├── Ha rám féltékenyek
+├── Amikor a partnerem féltékeny
 ├── Gyakorlatok
 │   ├── Önismeret
 │   ├── Megnyugvás
@@ -62,7 +62,7 @@ Kezdőlap
 └── A készítőről / Kapcsolat / Impresszum
 ```
 
-A menüben a két fő útvonal – **„Ha én vagyok féltékeny”** és **„Ha rám féltékenyek”** – kapjon hangsúlyos helyet. Ez a weboldal egyik legfontosabb sajátossága.
+A menüben a két fő útvonal – **„Én vagyok féltékeny”** és **„A partnerem féltékeny”** – kapjon hangsúlyos helyet. Ez a weboldal egyik legfontosabb sajátossága.
 
 ## 4. Kezdőlap
 
@@ -72,7 +72,7 @@ A menüben a két fő útvonal – **„Ha én vagyok féltékeny”** és **„
 - Rövid alcím: „Értsd meg, fedezd fel, és találj kapaszkodókat a féltékenység kezeléséhez.”
 - Két kiemelt belépési pont:
   - „Én vagyok féltékeny”
-  - „Valaki féltékeny rám”
+  - „A partnerem féltékeny”
 
 ### 4.2. Gyors eligazodás
 
@@ -96,7 +96,7 @@ Kiemelt szövegként jelenjen meg:
 Három gyors ajánló:
 
 - „Ha most éppen féltékeny vagy…”
-- „Ha a partnered féltékeny…”
+- „Ha a partnered féltékenységet él át…”
 - „Ha szeretnéd jobban megérteni önmagad…”
 
 ### 4.5. Szemlélet és személyes háttér
@@ -142,9 +142,9 @@ Kapcsolódó altémák:
 - amikor az érzés logikai magyarázat mellett is megmarad;
 - amikor ténylegesen sérül egy megállapodás vagy határ.
 
-## 7. „Ha rám féltékenyek”
+## 7. „Amikor a partnerem féltékeny”
 
-A másik féltékenységével találkozó embernek szóló útmutató:
+Gyakorlati útmutató ahhoz a helyzethez, amikor a partnered féltékenységet él át a másokkal való kapcsolataid vagy kapcsolódásaid miatt.
 
 1. Ismerd fel, hogy a másik érzése valós, akkor is, ha másként látjátok a helyzetet.
 2. Hallgasd meg, mi fáj neki, mielőtt védekezni kezdesz.
@@ -301,7 +301,7 @@ Ezek a funkciók nem szükségesek az első verzióhoz.
 - kezdőlap és navigáció;
 - a féltékenység megértése;
 - „Ha én vagyok féltékeny” útmutató;
-- „Ha rám féltékenyek” útmutató;
+- „Amikor a partnerem féltékeny” útmutató;
 - gyakorlatok;
 - önismereti kérdések;
 - közös kapcsolati gyakorlatok;

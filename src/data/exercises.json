@@ -18,7 +18,8 @@
       "Mit érzek most?",
       "Mire lenne szükségem?",
       "Mi lehet a következő kíméletes lépés?"
-    ]
+    ],
+    "preview": "A gyakorlat segít különválasztani azt, amit biztosan tudsz, attól, amit a helyzetről gondolsz vagy feltételezel."
   },
   {
     "id": "beneath-the-surface",
@@ -42,7 +43,8 @@
       "bizonytalanság",
       "csalódottság",
       "vágyakozás"
-    ]
+    ],
+    "preview": "A cél nem egyetlen „igazi ok” megtalálása, hanem több lehetséges réteg észrevétele."
   },
   {
     "id": "underlying-fear",
@@ -62,7 +64,8 @@
       "„Ami ebben a legfájdalmasabb lenne…”",
       "„Amit szeretnék megőrizni…”",
       "„Ami most segítene…”"
-    ]
+    ],
+    "preview": "Figyeld meg, melyik mondat mögött van olyan szükséglet, amelyről tudnál beszélni."
   },
   {
     "id": "envy-to-desire",
@@ -82,7 +85,8 @@
         "id": "resource-4",
         "title": "Az irigység gazdaságpszichológiai elemzése"
       }
-    ]
+    ],
+    "preview": "Mit tudok meg a saját vágyaimról abból, amit másban irigylek?"
   },
   {
     "id": "emotional-first-aid",
@@ -110,7 +114,8 @@
         "id": "support",
         "title": "További segítség"
       }
-    ]
+    ],
+    "preview": "Mitől lenne a következő öt perc egy kicsit könnyebb?"
   },
   {
     "id": "self-compassion",
@@ -140,7 +145,8 @@
         "id": "resource-3",
         "title": "Az önmagunk iránti együttérzés és a korai maladaptív sémák kapcsolata"
       }
-    ]
+    ],
+    "preview": "Próbáld meg ugyanezt a hangot magad felé is használni."
   },
   {
     "id": "request-or-demand",
@@ -159,7 +165,8 @@
       "Milyen szükséglet van a kérés mögött?",
       "Hogyan fogalmazhatom meg világosan, fenyegetés nélkül?",
       "Mit teszek, ha a másik nemet mond?"
-    ]
+    ],
+    "preview": "Kérésként megfogalmazva a másiknak marad lehetősége válaszolni és egyeztetni."
   },
   {
     "id": "relationship-check-in",
@@ -173,7 +180,8 @@
       "format": "két vagy több ember"
     },
     "body": "<h4>Keret</h4>\n<p>Válasszatok nyugodt időpontot. A beszélgetés ne közvetlenül egy konfliktus csúcspontján történjen. Mindkét fél kapjon megszakítás nélküli időt.</p>\n<h4>Menet</h4>\n<ol><li>Mi működött jól a kapcsolatunkban az elmúlt időszakban?</li><li>Mikor éreztem magam közel hozzád?</li><li>Volt olyan pillanat, amikor bizonytalannak vagy háttérbe szorítottnak éreztem magam?</li><li>Mire lenne szükségem a következő időszakban?</li><li>Mi az, amit én tudok vállalni?</li><li>Van-e olyan megállapodás, amelyet pontosítani vagy újragondolni szeretnénk?</li></ol>\n<h4>Megállapodás</h4>\n<p>A beszélgetés végén legfeljebb egy-két konkrét, mindkét fél számára vállalható lépést válasszatok. Egy későbbi időpontban nézzetek rá újra, hogy működött-e.</p>",
-    "fields": []
+    "fields": [],
+    "preview": "Mindkét fél kapjon megszakítás nélküli időt."
   },
   {
     "id": "design-a-ritual",
@@ -193,7 +201,8 @@
       "Mindkettőnk számára kényelmes és vállalható?",
       "Nem válik ellenőrzéssé vagy kötelező jelentkezéssé?",
       "Mikor nézünk rá újra, hogy működik-e?"
-    ]
+    ],
+    "preview": "Egy apró, előre egyeztetett gesztus segíthet átvészelni egy nehéz időszakot."
   },
   {
     "id": "partner-jealous",
@@ -213,6 +222,7 @@
         "id": "support",
         "title": "További segítség"
       }
-    ]
+    ],
+    "preview": "Világosan elmondtam, mit tudok vállalni?"
   }
 ]

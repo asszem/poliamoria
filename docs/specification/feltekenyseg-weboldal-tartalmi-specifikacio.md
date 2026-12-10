@@ -12,7 +12,7 @@
 
 ## 0.1. Az oldal célja
 
-Az oldal a féltékenység megértéséhez, átgondolásához és kezeléséhez ad közérthető, gyakorlatias kapaszkodókat. A látogató találjon benne segítséget akkor is, amikor ő maga féltékeny, és akkor is, amikor a partnere féltékeny rá.
+Az oldal a féltékenység megértéséhez, átgondolásához és kezeléséhez ad közérthető, gyakorlatias kapaszkodókat. A látogató találjon benne segítséget akkor is, amikor ő maga féltékeny, és akkor is, amikor a partnere féltékenységet él át a másokkal való kapcsolatai miatt.
 
 A weboldal a személyes tapasztalatot és a szakmai háttéranyagokat világosan külön kezeli. A készítő többéves poliamor tapasztalata fontos nézőpontot ad, de az oldal nem állítja be a poliamoriát követendő normaként, és nem sugallja, hogy a féltékenység kezelése egy bizonyos kapcsolati forma sajátja lenne.
 
@@ -80,7 +80,7 @@ A féltékenység lehet fájdalmas, zavarba ejtő és nehezen bevallható. Közb
 ### Két fő belépési gomb
 
 - **Én vagyok féltékeny** – „Szeretném megérteni, mi történik bennem.”
-- **Rám féltékenyek** – „Szeretném jobban kezelni, amikor a partnerem féltékeny.”
+- **A partnerem féltékeny** – „Amikor a partnerem féltékenységet él át a másokkal való kapcsolataim vagy kapcsolódásaim miatt.”
 
 ## 1.2. Kiemelt gondolat
 
@@ -337,18 +337,20 @@ A gyakorlat nem garantálja, hogy a féltékenység megszűnik. A cél az, hogy 
 
 ---
 
-# 4. Ha rám féltékenyek
+# 4. Amikor a partnerem féltékeny
 
 **Azonosító:** `when-partner-is-jealous`  
 **Cél:** együttérző, de határokat is tiszteletben tartó válaszok bemutatása.
 
 ## 4.1. Bevezető
 
-Amikor a partnerünk féltékeny, könnyen érezhetjük úgy, hogy védekeznünk kell, magyarázkodnunk kell, vagy bizonyítanunk kell, hogy nincs ok az aggodalomra. Közben a másik érzése is figyelmet érdemel. Megpróbálhatjuk megérteni, mi fáj neki, és közösen kereshetünk olyan megoldást, amely mindkettőnk számára vállalható.
+Ez az útmutató ahhoz a helyzethez szól, amikor a partnered féltékenységet él át a másokkal való kapcsolataid vagy kapcsolódásaid miatt. Abban segít, hogyan tudod meghallgatni és támogatni őt úgy, hogy közben a saját igényeid és határaid is helyet kapjanak.
 
-Az együttérzés nem jelenti azt, hogy minden kérést teljesítenünk kell. A másik érzését komolyan vehetjük, miközben a saját szabadságunkat és határainkat is megtartjuk.
+Amikor a partnered féltékeny, könnyen érezheted úgy, hogy védekezned vagy magyarázkodnod kell. Közben az ő érzése is figyelmet érdemel. Megpróbálhatod megérteni, mi fáj neki, és közösen kereshettek olyan megoldást, amely mindkettőtök számára vállalható.
 
-## 4.2. Hat lépés a kapcsolódáshoz
+Az, hogy komolyan veszed a partnered érzéseit, nem jelenti azt, hogy minden kérésére igent kell mondanod. Lehetsz figyelmes és támogató úgy is, hogy közben megtartod a saját szabadságodat és határaidat.
+
+## 4.2. Hogyan reagálj, ha a partnered féltékeny?
 
 ### 1. Állj meg, és hallgasd meg
 
@@ -360,7 +362,7 @@ Például: „Látom, hogy ez most nehéz neked.” vagy „Szeretném megérten
 
 Az érzés elismerése nem azonos azzal, hogy minden következtetéssel egyetértesz.
 
-### 3. Kérdezz rá a szükségletre
+### 3. Kérdezd meg, mire lenne szüksége
 
 - Mi a legnehezebb ebben most neked?
 - Mire lenne szükséged tőlem?
@@ -847,7 +849,7 @@ Minden forrás kártyáján szerepeljen:
 
 **Ismertető:** Rövid, közérthető anyag arról, hogy a jól működő kapcsolatban jelen van a kölcsönös tisztelet, támogatás, bizalom, az érzések nyílt kifejezése és az együtt töltött, illetve külön töltött idő lehetősége. Ugyanebben a kiadványban a bántalmazó kapcsolat és a segítségkérés témája is megjelenik.
 
-**Kapcsolódó oldalszekció:** Ha rám féltékenyek; Közös kapcsolati rituálék; További segítség.
+**Kapcsolódó oldalszekció:** Amikor a partnerem féltékeny; Közös kapcsolati rituálék; További segítség.
 
 ### 6. NANE – Tudnivalók a nők elleni erőszakról
 
@@ -857,7 +859,7 @@ Minden forrás kártyáján szerepeljen:
 
 **Ismertető:** A leírás kitér arra, amikor valaki a féltékenységére hivatkozva korlátozza partnere kapcsolatait, szabadidejét vagy döntéseit. Fontos háttér ahhoz, hogy az oldal világosan különválassza a féltékenység érzését a kontrolláló viselkedéstől.
 
-**Kapcsolódó oldalszekció:** Ha rám féltékenyek; Amikor a féltékenység kontrollá válik.
+**Kapcsolódó oldalszekció:** Amikor a partnerem féltékeny; Amikor a féltékenység kontrolláló viselkedéshez vezet.
 
 ### 7. Egészségvonal – Lelki bántalmazás
 
@@ -867,7 +869,7 @@ Minden forrás kártyáján szerepeljen:
 
 **Ismertető:** Áttekinti a lelki bántalmazás több formáját, köztük a megfélemlítést, elszigetelést, követelőzést és a másik mozgásterének korlátozását. A weboldal megjelenése előtt ellenőrizni kell, hogy a hivatkozás továbbra is elérhető-e, és a tartalom változott-e.
 
-**Kapcsolódó oldalszekció:** Ha rám féltékenyek; További segítség.
+**Kapcsolódó oldalszekció:** Amikor a partnerem féltékeny; További segítség.
 
 ### 8. Egészségvonal – Segítségnyújtás bántalmazás esetén
 
@@ -1003,7 +1005,7 @@ A gyakorlatok érzékeny személyes gondolatokat tartalmazhatnak. Ezért:
 1. Kezdőlap és szemlélet.
 2. A féltékenység megértése.
 3. Ha én vagyok féltékeny.
-4. Ha rám féltékenyek.
+4. Amikor a partnerem féltékeny.
 5. Legalább hat részletes gyakorlat.
 6. Önismereti kérdések.
 7. Közös kapcsolati rituálék.

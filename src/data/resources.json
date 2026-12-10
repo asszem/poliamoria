@@ -1,5 +1,14 @@
 [
   {
+    "id": "resource-11",
+    "title": "Arkánum és Viola – Glimmer Menu",
+    "type": "interaktív webes eszköz",
+    "topics": "örömforrások, önreflexió, megnyugvás",
+    "url": "https://oromvadasz-viola.readydisco256.chatgpt.site/",
+    "summary": "Magyar nyelvű eszköz, amelyben összegyűjtheted, mi esik jól, és örömnaplóban rögzítheted a jó pillanatokat. Nehezebb helyzetekre rövid megnyugvási ötleteket is kínál.",
+    "classification": "Gyakorlati eszköz"
+  },
+  {
     "id": "resource-1",
     "title": "Semmelweis Egyetem – Érzelemszabályozás elmélete",
     "type": "egyetemi edukációs anyag  ",

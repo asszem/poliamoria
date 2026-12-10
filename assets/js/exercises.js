@@ -1,4 +1,5 @@
 const filter = document.querySelector('#exercise-category');
+const chips = document.querySelectorAll('.filter-chips button');
 const count = document.querySelector('#exercise-count');
 const exercises = Array.from(document.querySelectorAll('.exercise'));
 
@@ -8,6 +9,9 @@ function applyFilter() {
     const categories = exercise.dataset.categories.split(' ');
     exercise.hidden = filter.value !== 'all' && !categories.includes(filter.value);
     visible += Number(!exercise.hidden);
+  }
+  for (const chip of chips) {
+    chip.setAttribute('aria-pressed', String(chip.value === filter.value));
   }
   count.textContent = `${visible} gyakorlat`;
 }
@@ -27,6 +31,12 @@ function openLinkedExercise() {
 
 filter.closest('.exercise-filter').hidden = false;
 filter.addEventListener('change', applyFilter);
+for (const chip of chips) {
+  chip.addEventListener('click', () => {
+    filter.value = chip.value;
+    applyFilter();
+  });
+}
 window.addEventListener('hashchange', openLinkedExercise);
 document.querySelector('main').addEventListener('click', (event) => {
   const link = event.target.closest('a[href^="#"]');

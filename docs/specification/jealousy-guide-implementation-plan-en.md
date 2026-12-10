@@ -31,7 +31,7 @@ The current content inventory is internally consistent: the reflection section c
 
 ## Project overview
 
-V1 will be a Hungarian, single-page guide with anchor-based navigation, hosted on GitHub Pages. The homepage will offer two equally prominent paths: one for visitors who are experiencing jealousy and one for visitors whose partner is jealous of them. Both paths should link directly to relevant exercises and to further support.
+V1 will be a Hungarian, single-page guide with anchor-based navigation, hosted on GitHub Pages. The homepage will offer two equally prominent paths: one for visitors who are experiencing jealousy and one for visitors whose partner feels jealous about their connections with other people. Both paths should link directly to relevant exercises and to further support.
 
 Project reference documents:
 
@@ -44,7 +44,7 @@ The content specification is the source of truth for visitor-facing Hungarian co
 - main headline;
 - longer subtitle;
 - featured statement;
-- primary button wording for **“Rám féltékenyek”** (“My partner is jealous of me”);
+- primary button wording for **“A partnerem féltékeny”** (“My partner feels jealous”);
 - **“Felfedezni”** (“Explore”) card title.
 
 Prepare any proposed edits to approved copy, and any missing public-facing text, for editorial approval before changing it.
@@ -56,7 +56,7 @@ Prepare any proposed edits to approved copy, and any missing public-facing text,
 | **Home — `#home`** | Content specification sections 0.5 and 1.1–1.5. Include the headline, subtitle, two primary links, featured statement, four navigation cards, the creator's perspective, and the five guiding principles. The three short recommendations from the structural plan should link to the quick-support guide, the partner-facing guide, and the reflection questions. |
 | **Understanding jealousy — `#understanding`** | Sections 2.1–2.6. Render all six topic blocks with their explanations, examples, questions, and highlighted statements. Link to related exercises: for example, link from jealousy as a signal to **“Beneath the Surface”** and from envy to **“Turn Envy into a Clue About Your Desires.”** Include the feeling-versus-response sorting activity and the **“What Would I Like for Myself?”** mini-exercise. |
 | **When I feel jealous — `#when-i-am-jealous`** | Sections 3.1–3.4. Include the introduction, seven numbered steps, five common situations, and the six-step quick-support guide. Give the quick-support block its own `#quick-support` anchor and a clearly visible link near the beginning of this guide. Link to **“Facts and Stories”** and **“Emotional First Aid.”** |
-| **When my partner is jealous of me — `#when-partner-is-jealous`** | Sections 4.1–4.5. Include the introduction, six steps, communication examples, and the two lists describing what a person can and cannot commit to. Present warning signs of controlling behaviour in a separate, visible-by-default block, with direct links to further support and the relevant sources. |
+| **When my partner feels jealous — `#when-partner-is-jealous`** | Sections 4.1–4.5. Include the introduction, six steps, communication examples, and the two lists describing what a person can and cannot commit to. Present warning signs of controlling behaviour in a separate, visible-by-default block, with direct links to further support and the relevant sources. |
 | **Exercises — `#exercises`** | Sections 5.1–5.11, with the safety framing from section 0.5 applied where relevant. After the introductory text, show ten expandable exercise cards with category filters. Include copy functionality for exercises with text fields. V1 should contain all ten specified exercises, ensuring that every category and both main visitor paths have relevant activities. |
 | **Reflection questions — `#reflection`** | Sections 6.1–6.7. Include all 27 questions in the original seven topic groups. Questions should be readable without requiring interaction or completion. |
 | **Shared relationship rituals and conversations — `#together`** | Sections 7.1–7.4. Include the weekly check-in, reconnection rituals, the shared map of safety and autonomy, and agreement reviews. Make voluntariness and the ability to revisit agreements explicit. Link to exercises 8 and 9 in the exercise library for the two detailed activities. |
@@ -164,7 +164,7 @@ Avoid keeping the same visitor-facing sentence in both HTML and JSON. This preve
 
 ### C. Keep the two visitor paths equally prominent
 
-The site's defining feature is the equal treatment of both situations. Preserve the two main entry points in the homepage hero and in the mobile navigation or first navigation level. Do not bury **“When my partner is jealous of me”** under a generic communication section.
+The site's defining feature is the equal treatment of both situations. Preserve the two main entry points in the homepage hero and in the mobile navigation or first navigation level. Do not bury **“When my partner feels jealous”** under a generic communication section.
 
 ### D. Make the quick-support block genuinely quick
 
