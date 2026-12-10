@@ -1,0 +1,92 @@
+[
+  {
+    "id": "resource-1",
+    "title": "Semmelweis Egyetem – Érzelemszabályozás elmélete",
+    "type": "egyetemi edukációs anyag  ",
+    "topics": "érzelmek, testi érzetek, gondolatok, reakciók és önszabályozás  ",
+    "url": "https://semmelweis.hu/reziliencia-akademia/erzelemszabalyozas/erzelemszabalyozas-elmelete/",
+    "summary": "Közérthetően mutatja be, hogyan kapcsolódnak össze az érzelmek, testi reakciók, gondolatok és viselkedések. Hasznos háttér a féltékenység testi jeleinek felismeréséhez és ahhoz a gondolathoz, hogy az érzelmeinket nem választjuk meg, a kifejezésük módjára viszont lehet hatásunk. A Semmelweis Egyetem Magatartástudományi Intézetének anyaga.",
+    "classification": "Szakmai háttér"
+  },
+  {
+    "id": "resource-2",
+    "title": "Vizin Gabriella – Önegyüttérzés a klinikai gyakorlatban",
+    "type": "egyetemi előadásanyag (PDF), 2021  ",
+    "topics": "tudatos jelenlét, önegyüttérzés, szégyen és fájdalmas érzések  ",
+    "url": "https://semmelweis.hu/klinikai-pszichologia/files/2021/09/17.-Vizin-Gabriella-%C3%96negy%C3%BCtt%C3%A9rz%C3%A9s-a-klinikai-gyakorlatban-ea_2021.pdf",
+    "summary": "Az anyag az önegyüttérzés és a tudatos jelenlét kapcsolatáról szól, és arról, miért lehet fontos a kedves, elfogadó önmagunkhoz fordulás szégyen vagy más fájdalmas érzések esetén. Nem féltékenység-specifikus anyag, de jól kapcsolódik az oldal önmagunkkal szembeni együttérző hozzáállásához.",
+    "classification": "Szakmai háttér"
+  },
+  {
+    "id": "resource-3",
+    "title": "Nyitrai Erika és Takács Szabolcs – Az önmagunk iránti együttérzés és a korai maladaptív sémák kapcsolata",
+    "type": "tudományos folyóiratcikk, *Psychologia Hungarica Caroliensis*, 2020  ",
+    "topics": "önegyüttérzés, önkritika és önmagunkkal való kapcsolat  ",
+    "url": "https://real.mtak.hu/143532/1/EPA02497_psychologia_2020_02_148-173.pdf",
+    "summary": "Magyar nyelvű kutatási tanulmány az önegyüttérzés egyes összetevőiről. Haladóbb olvasmány, inkább szakmai háttérként ajánlható, mint gyakorlati útmutatóként.",
+    "classification": "Szakmai háttér"
+  },
+  {
+    "id": "resource-4",
+    "title": "Tóth László – Az irigység gazdaságpszichológiai elemzése",
+    "type": "doktori értekezés, Szegedi Tudományegyetem, 2009  ",
+    "topics": "irigység; a féltékenység és irigység fogalmi különbsége  ",
+    "url": "https://doktori.bibl.u-szeged.hu/id/eprint/851/1/disszertacio_Toth.pdf",
+    "summary": "A disszertáció függeléke külön tárgyalja az irigység és a féltékenység közötti fogalmi különbséget. A megkülönböztetéshez hasznos kiindulópont, ugyanakkor a dolgozat régebbi és gazdaságpszichológiai fókuszú. A fogalmi különbséget ezért a weboldalon gyakorlati támpontként, nem egyetlen végleges tudományos definícióként kell bemutatni.",
+    "classification": "Szakmai háttér"
+  },
+  {
+    "id": "resource-5",
+    "title": "NANE – A jól működő párkapcsolat (PDF)",
+    "type": "gyakorlati tájékoztató  ",
+    "topics": "kölcsönös tisztelet, támogatás, közös és külön töltött idő, biztonság  ",
+    "url": "https://nane.hu/wp-content/uploads/szivdobbanas.pdf",
+    "summary": "Rövid, közérthető anyag arról, hogy a jól működő kapcsolatban jelen van a kölcsönös tisztelet, támogatás, bizalom, az érzések nyílt kifejezése és az együtt töltött, illetve külön töltött idő lehetősége. Ugyanebben a kiadványban a bántalmazó kapcsolat és a segítségkérés témája is megjelenik.",
+    "classification": "Gyakorlati tájékoztató"
+  },
+  {
+    "id": "resource-6",
+    "title": "NANE – Tudnivalók a nők elleni erőszakról",
+    "type": "segítő szervezeti tájékoztató  ",
+    "topics": "a kontroll és a bántalmazás korai figyelmeztető jelei  ",
+    "url": "https://nane.hu/erintetteknek/tudnivalok-a-nok-elleni-eroszakrol/",
+    "summary": "A leírás kitér arra, amikor valaki a féltékenységére hivatkozva korlátozza partnere kapcsolatait, szabadidejét vagy döntéseit. Fontos háttér ahhoz, hogy az oldal világosan különválassza a féltékenység érzését a kontrolláló viselkedéstől.",
+    "classification": "Gyakorlati tájékoztató"
+  },
+  {
+    "id": "resource-7",
+    "title": "Egészségvonal – Lelki bántalmazás",
+    "type": "hivatalos egészségügyi tájékoztató  ",
+    "topics": "lelki bántalmazás, fenyegetés, elszigetelés, kontroll  ",
+    "url": "https://egeszsegvonal.gov.hu/egeszseg-a-z/l-ly/lelki-bantalmazas.html",
+    "summary": "Áttekinti a lelki bántalmazás több formáját, köztük a megfélemlítést, elszigetelést, követelőzést és a másik mozgásterének korlátozását. A weboldal megjelenése előtt ellenőrizni kell, hogy a hivatkozás továbbra is elérhető-e, és a tartalom változott-e.",
+    "classification": "Gyakorlati tájékoztató"
+  },
+  {
+    "id": "resource-8",
+    "title": "Egészségvonal – Segítségnyújtás bántalmazás esetén",
+    "type": "hivatalos egészségügyi tájékoztató  ",
+    "topics": "segítségkérés, kapcsolati erőszak, támogató szervezetek  ",
+    "url": "https://egeszsegvonal.gov.hu/maradj-egeszseges/lelki-egeszseg/lelkisegely/segitsegnyujtas-bantalmazas-eseten.html",
+    "summary": "A kapcsolati erőszak esetén elérhető segítségről ad tájékoztatást. A NANE és a PATENT elérhetőségeit is említi. Az elérhetőségek és szolgáltatási időpontok változhatnak, ezért mindig az adott szervezet aktuális oldalára kell irányítani a látogatót.",
+    "classification": "Segítségkérés"
+  },
+  {
+    "id": "resource-9",
+    "title": "NANE – Segélyvonal",
+    "type": "segítségkérési lehetőség  ",
+    "topics": "bántalmazás, bizonytalanság, támogatás és tájékozódás  ",
+    "url": "https://nane.hu/erintetteknek/nane-segelyvonal",
+    "summary": "A NANE segélyvonala nők elleni férfierőszakkal és kapcsolódó bántalmazással kapcsolatban nyújt anonim segítséget érintetteknek, hozzátartozóknak és segítőknek. A weboldal készítésekor ellenőrizni kell az aktuális nyitvatartást és azt, hogy a szolgáltatás célcsoportja megfelelő-e az adott látogató számára.",
+    "classification": "Segítségkérés"
+  },
+  {
+    "id": "resource-10",
+    "title": "Semmelweis Egyetem – Földelési technikák",
+    "type": "egyetemi edukációs anyag  ",
+    "topics": "megnyugvás és érzelmi önszabályozás  ",
+    "url": "https://semmelweis.hu/reziliencia-akademia/erzelemszabalyozas/",
+    "summary": "A Semmelweis Reziliencia Akadémia érzelemszabályozási anyagainak gyűjtőoldala. A konkrét földelési gyakorlatokat és letölthető segédanyagokat érdemes ellenőrizni, mielőtt egy-egy feladatra közvetlen hivatkozás kerül az oldalra.",
+    "classification": "Szakmai háttér"
+  }
+]

@@ -27,6 +27,12 @@ You are a Senior Frontend Web Developer specializing in lightweight, accessible,
 - **Accessibility:** Maintain WCAG AA contrast ratios, include descriptive `alt` attributes on images, ensure full keyboard navigability, and use visible `:focus-visible` states.
 - **Performance:** Lazy-load off-screen images (`loading="lazy"`), minimize DOM depth, and avoid render-blocking scripts.
 
+## Language
+
+- Write all user-facing website text in Hungarian.
+- Specifications may be in English or Hungarian. When editing or adding to a specification, follow the language of that document. If it uses both languages, follow the language of the section you are editing.
+- Always use English for code, including identifiers and comments, and for all communication with the user.
+
 ## Agent Boundaries & Workflow
 
 - **Always:** Check existing CSS variables and utility classes before writing new styles.

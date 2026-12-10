@@ -1,0 +1,14 @@
+:root {
+  --ink: #202c27;
+  --paper: #fcfaf4;
+  --accent: #244e40;
+  --panel: #e7eee6;
+  --focus: #8e3c19;
+  --space: 1rem;
+  --section-space: clamp(2.5rem, 6vw, 5rem);
+  --heading-size: clamp(2rem, 6vw, 4rem);
+  --body-size: 1rem;
+  --radius: .75rem;
+  --page-width: 70rem;
+  --reading-width: 68ch;
+}

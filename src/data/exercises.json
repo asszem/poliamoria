@@ -1,0 +1,218 @@
+[
+  {
+    "id": "facts-and-stories",
+    "title": "Tények és történetek",
+    "categories": [
+      "reflection"
+    ],
+    "metadata": {
+      "category": "önismeret",
+      "duration": "5–10 perc",
+      "format": "egyéni"
+    },
+    "body": "<h4>Bevezető</h4>\n<p>A féltékenység gyakran gyors értelmezésekkel és előre elképzelt forgatókönyvekkel jár. A gyakorlat segít különválasztani azt, amit biztosan tudsz, attól, amit a helyzetről gondolsz vagy feltételezel.</p>\n<h4>Lépések</h4>\n<ol><li>Írd le röviden, mi történt, lehetőleg megfigyelhető tényekkel.</li><li>Írd le, milyen történetet kezdtél mesélni magadnak erről.</li><li>Jelöld meg, mely részek biztosak, és melyek feltételezések.</li><li>Írd le, milyen érzés és szükséglet kapcsolódik hozzá.</li><li>Fogalmazz meg egy következő, vállalható lépést.</li></ol>\n\n<!-- fields -->\n<h4>Záró gondolat</h4>\n<p>A gondolataid nem feltétlenül tévesek, de érdemes megvizsgálni, milyen bizonyíték támasztja alá őket, és milyen más magyarázatok lehetségesek.</p>",
+    "fields": [
+      "Mi történt tényszerűen?",
+      "Milyen történetet meséltem magamnak?",
+      "Mit tudok biztosan, és mit feltételezek?",
+      "Mit érzek most?",
+      "Mire lenne szükségem?",
+      "Mi lehet a következő kíméletes lépés?"
+    ]
+  },
+  {
+    "id": "beneath-the-surface",
+    "title": "A jéghegy alatt",
+    "categories": [
+      "reflection"
+    ],
+    "metadata": {
+      "category": "önismeret",
+      "duration": "7–10 perc",
+      "format": "egyéni vagy páros"
+    },
+    "body": "<h4>Bevezető</h4>\n<p>A féltékenység lehet az a felszíni érzés, amely alatt több más érzés, félelem vagy szükséglet húzódik meg. A cél nem egyetlen „igazi ok” megtalálása, hanem több lehetséges réteg észrevétele.</p>\n<h4>Lépések</h4>\n<ol><li>Nevezd meg a helyzetet, amelyben féltékeny lettél.</li><li>Írd le az első automatikus gondolatodat.</li><li>Válaszd ki, milyen érzések lehetnek még jelen: félelem, szomorúság, magány, düh, szégyen, bizonytalanság, csalódottság, vágyakozás.</li><li>Kérdezd meg: „Mitől tartok?”</li><li>Kérdezd meg: „Mire lenne szükségem?”</li><li>Válaszd ki, melyik szükségletedről tudnál a partnereddel beszélni.</li></ol>\n<h4>Záró kérdések</h4>\n<ul><li>Melyik réteg lepett meg?</li><li>Van olyan szükségletem, amelyről korábban nehezen beszéltem?</li></ul>\n<!-- emotions -->",
+    "fields": [],
+    "emotions": [
+      "félelem",
+      "szomorúság",
+      "magány",
+      "düh",
+      "szégyen",
+      "bizonytalanság",
+      "csalódottság",
+      "vágyakozás"
+    ]
+  },
+  {
+    "id": "underlying-fear",
+    "title": "Mitől félek valójában?",
+    "categories": [
+      "reflection"
+    ],
+    "metadata": {
+      "category": "önismeret",
+      "duration": "5–8 perc",
+      "format": "egyéni"
+    },
+    "body": "<h4>Lépések</h4>\n<p>Egészítsd ki a következő mondatokat:</p>\n\n<!-- fields -->\n<p>Ezután olvasd végig a válaszaidat, és figyeld meg, melyik mondat mögött van olyan szükséglet, amelyről tudnál beszélni.</p>",
+    "fields": [
+      "„Attól félek, hogy…”",
+      "„Ha ez megtörténne, az számomra azt jelentené, hogy…”",
+      "„Ami ebben a legfájdalmasabb lenne…”",
+      "„Amit szeretnék megőrizni…”",
+      "„Ami most segítene…”"
+    ]
+  },
+  {
+    "id": "envy-to-desire",
+    "title": "Irigységből vágy",
+    "categories": [
+      "reflection"
+    ],
+    "metadata": {
+      "category": "önismeret",
+      "duration": "5–10 perc",
+      "format": "egyéni"
+    },
+    "body": "<h4>Bevezető</h4>\n<p>Néha a másik öröme vagy kapcsolódása olyan vágyat mutat meg, amely bennünk is él. Az irigység ebben az értelemben információt adhat arról, mire vágyunk.</p>\n<h4>Lépések</h4>\n<ol><li>Gondolj egy helyzetre, amikor irigységet éreztél.</li><li>Pontosítsd, mit kívántál meg: figyelmet, közelséget, spontaneitást, közös élményt, elismerést vagy szabadságot.</li><li>Fogalmazd át: „Én is szeretnék…”</li><li>Találj egy apró lépést, amellyel közelebb kerülhetsz ehhez a vágyhoz.</li></ol>\n<h4>Záró kérdés</h4>\n<p>Mit tudok meg a saját vágyaimról abból, amit másban irigylek?</p>",
+    "fields": [],
+    "related": [
+      {
+        "id": "resource-4",
+        "title": "Az irigység gazdaságpszichológiai elemzése"
+      }
+    ]
+  },
+  {
+    "id": "emotional-first-aid",
+    "title": "Érzelmi elsősegély",
+    "categories": [
+      "calming"
+    ],
+    "metadata": {
+      "category": "megnyugvás",
+      "duration": "2–5 perc",
+      "format": "egyéni"
+    },
+    "body": "<h4>Lépések</h4>\n<ol><li>Állj meg, és ha lehet, menj egy kicsit nyugodtabb helyre.</li><li>Nevezd meg magadban, amit érzel.</li><li>Figyeld meg, hol jelenik meg a testedben.</li><li>Lassítsd a kilégzésedet, ha ez kényelmes számodra. Ne erőltesd a légzést.</li><li>Nézz körül, és nevezz meg öt dolgot, amit látsz; négyet, amit érzel a testeddel; hármat, amit hallasz.</li><li>Kérdezd meg: „Mitől lenne a következő öt perc egy kicsit könnyebb?”</li></ol>\n<h4>Fontos megjegyzés</h4>\n<p>Ha a légzésfigyelés vagy a földelés kellemetlen, hagyd abba, és válassz más megnyugtató tevékenységet. A gyakorlat nem helyettesít szakmai segítséget.</p>",
+    "fields": [],
+    "related": [
+      {
+        "id": "resource-1",
+        "title": "Érzelemszabályozás elmélete"
+      },
+      {
+        "id": "resource-10",
+        "title": "Földelési technikák"
+      },
+      {
+        "id": "support",
+        "title": "További segítség"
+      }
+    ]
+  },
+  {
+    "id": "self-compassion",
+    "title": "Együttérző belső párbeszéd",
+    "categories": [
+      "calming",
+      "reflection"
+    ],
+    "metadata": {
+      "category": "megnyugvás és önismeret",
+      "duration": "5 perc",
+      "format": "egyéni"
+    },
+    "body": "<h4>Bevezető</h4>\n<p>Képzeld el, hogy egy hozzád közel álló barátod mondaná el ugyanezt a helyzetet. Mit mondanál neki? Próbáld meg ugyanezt a hangot magad felé is használni.</p>\n\n<!-- fields -->\n",
+    "fields": [
+      "„Érthető, hogy most nehéz, mert…”",
+      "„Sokan élnek át hasonlót…”",
+      "„Most arra lenne szükségem, hogy…”",
+      "„Nem kell rögtön megoldanom mindent…”"
+    ],
+    "related": [
+      {
+        "id": "resource-2",
+        "title": "Önegyüttérzés a klinikai gyakorlatban"
+      },
+      {
+        "id": "resource-3",
+        "title": "Az önmagunk iránti együttérzés és a korai maladaptív sémák kapcsolata"
+      }
+    ]
+  },
+  {
+    "id": "request-or-demand",
+    "title": "Kérés vagy követelés?",
+    "categories": [
+      "communication"
+    ],
+    "metadata": {
+      "category": "kommunikáció",
+      "duration": "5–10 perc",
+      "format": "egyéni, majd közös beszélgetés"
+    },
+    "body": "<h4>Bevezető</h4>\n<p>A saját szükségleteinket fontos kimondani. Kérésként megfogalmazva a másiknak marad lehetősége válaszolni és egyeztetni. A követelés ezzel szemben gyakran büntetéssel, fenyegetéssel vagy a másik döntési szabadságának elvételével jár.</p>\n<h4>Átalakítási példa</h4>\n<ul><li>Követelés: „Nem találkozhatsz többet vele.”</li><li>Kérés: „Szeretnék beszélni arról, hogyan tudnánk több biztonságot és kiszámíthatóságot kialakítani ebben a helyzetben.”</li></ul>\n\n<!-- fields -->\n<p>A gyakorlat tanítsa meg, hogy a nemet is el kell tudni fogadni; ha a helyzet elfogadhatatlan a számunkra, saját határt vagy döntést fogalmazhatunk meg.</p>",
+    "fields": [
+      "Mit szeretnék kérni?",
+      "Milyen szükséglet van a kérés mögött?",
+      "Hogyan fogalmazhatom meg világosan, fenyegetés nélkül?",
+      "Mit teszek, ha a másik nemet mond?"
+    ]
+  },
+  {
+    "id": "relationship-check-in",
+    "title": "Kapcsolati check-in",
+    "categories": [
+      "rituals"
+    ],
+    "metadata": {
+      "category": "közös kapcsolati gyakorlat",
+      "duration": "15–20 perc",
+      "format": "két vagy több ember"
+    },
+    "body": "<h4>Keret</h4>\n<p>Válasszatok nyugodt időpontot. A beszélgetés ne közvetlenül egy konfliktus csúcspontján történjen. Mindkét fél kapjon megszakítás nélküli időt.</p>\n<h4>Menet</h4>\n<ol><li>Mi működött jól a kapcsolatunkban az elmúlt időszakban?</li><li>Mikor éreztem magam közel hozzád?</li><li>Volt olyan pillanat, amikor bizonytalannak vagy háttérbe szorítottnak éreztem magam?</li><li>Mire lenne szükségem a következő időszakban?</li><li>Mi az, amit én tudok vállalni?</li><li>Van-e olyan megállapodás, amelyet pontosítani vagy újragondolni szeretnénk?</li></ol>\n<h4>Megállapodás</h4>\n<p>A beszélgetés végén legfeljebb egy-két konkrét, mindkét fél számára vállalható lépést válasszatok. Egy későbbi időpontban nézzetek rá újra, hogy működött-e.</p>",
+    "fields": []
+  },
+  {
+    "id": "design-a-ritual",
+    "title": "Biztonságot adó rituálé tervezése",
+    "categories": [
+      "rituals"
+    ],
+    "metadata": {
+      "category": "kapcsolati rituálé",
+      "duration": "10 perc",
+      "format": "közös"
+    },
+    "body": "<h4>Bevezető</h4>\n<p>Egy apró, előre egyeztetett gesztus segíthet átvészelni egy nehéz időszakot. Ilyen lehet egy rövid üzenet, egy közös reggeli, egy előre egyeztetett visszakapcsolódási idő vagy egy heti beszélgetés.</p>\n\n<!-- fields -->\n<h4>Fontos határ</h4>\n<p>A rituálé közös megállapodás, nem megfigyelési eszköz. Nem az a célja, hogy minden szorongást megszüntessen vagy folyamatos bizonyítékot szolgáltasson a másik viselkedéséről.</p>",
+    "fields": [
+      "Milyen helyzetben lenne erre szükségünk?",
+      "Milyen gesztus adna biztonságot?",
+      "Mindkettőnk számára kényelmes és vállalható?",
+      "Nem válik ellenőrzéssé vagy kötelező jelentkezéssé?",
+      "Mikor nézünk rá újra, hogy működik-e?"
+    ]
+  },
+  {
+    "id": "partner-jealous",
+    "title": "Amikor a partnerem féltékeny",
+    "categories": [
+      "communication"
+    ],
+    "metadata": {
+      "category": "kommunikáció",
+      "duration": "5–10 perc",
+      "format": "egyéni felkészülés vagy szerepjáték"
+    },
+    "body": "<h4>Mondatváz</h4>\n<ul><li>„Azt hallom, hogy…”</li><li>„Jól értem, hogy a legnehezebb most az, hogy…?”</li><li>„Szeretném komolyan venni, amit érzel.”</li><li>„Amit szívesen vállalok…”</li><li>„Ami nekem nem fér bele…”</li><li>„Keressünk olyan megoldást, ami mindkettőnk számára vállalható.”</li></ul>\n<h4>Reflexió</h4>\n<ul><li>Meghallgattam a másikat anélkül, hogy rögtön kijavítottam volna?</li><li>Világosan elmondtam, mit tudok vállalni?</li><li>Megtartottam a saját határaimat?</li></ul>",
+    "fields": [],
+    "related": [
+      {
+        "id": "support",
+        "title": "További segítség"
+      }
+    ]
+  }
+]

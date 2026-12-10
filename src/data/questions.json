@@ -1,0 +1,64 @@
+[
+  {
+    "title": "Félelmek",
+    "questions": [
+      "Mitől félek ebben a helyzetben a leginkább?",
+      "Mit jelentene számomra, ha ez a félelem valóra válna?",
+      "Mennyire a jelen helyzetről szól ez az érzés, és mennyire korábbi tapasztalatokról?",
+      "Milyen bizonyíték támasztja alá az aggodalmamat, és mi az, amit csak feltételezek?"
+    ]
+  },
+  {
+    "title": "Önbecsülés és összehasonlítás",
+    "questions": [
+      "Milyen mérce alapján hasonlítom össze magam a másik emberrel?",
+      "Mit gondolok, miben vagyok kevés?",
+      "Milyen tulajdonságaimat vagy értékeimet felejtem el ilyenkor észrevenni?",
+      "Mit mondanék egy barátomnak, aki ugyanezt gondolja magáról?"
+    ]
+  },
+  {
+    "title": "Kötődés és biztonság",
+    "questions": [
+      "Mikor érzem magam biztonságban egy kapcsolatban?",
+      "Milyen gesztusokból érzem, hogy fontos vagyok?",
+      "Milyen kiszámíthatóságra van szükségem?",
+      "Tudok-e segítséget vagy megnyugtatást kérni?"
+    ]
+  },
+  {
+    "title": "Szükségletek",
+    "questions": [
+      "Mi hiányzik most?",
+      "Több közös időre, figyelemre, érintésre, megerősítésre vagy őszinteségre vágyom?",
+      "Melyik szükségletemet tudom saját magam is támogatni?",
+      "Melyikhez van szükségem a partnerem együttműködésére?"
+    ]
+  },
+  {
+    "title": "Határok és megállapodások",
+    "questions": [
+      "Mi az, amiben megállapodtunk?",
+      "Mi az, ami ténylegesen sérült, és mi az, amitől csak tartok?",
+      "Milyen saját határt szeretnék megfogalmazni?",
+      "Milyen kérésnél marad valódi választási lehetősége a másiknak?"
+    ]
+  },
+  {
+    "title": "Vágyak és irigység",
+    "questions": [
+      "Mit látok a másik életében vagy kapcsolatában, amire én is vágyom?",
+      "Mit árul el ez a saját vágyaimról?",
+      "Van-e mód arra, hogy ezt a vágyat a saját életemben is tápláljam?"
+    ]
+  },
+  {
+    "title": "Tanulás és következő lépések",
+    "questions": [
+      "Mit tudtam meg magamról ebből a helyzetből?",
+      "Mi az, amit legközelebb másként szeretnék kipróbálni?",
+      "Milyen segítséget vagy támogatást kérhetek?",
+      "Mit szeretnék most elengedni, és mi az, amivel még foglalkoznom kell?"
+    ]
+  }
+]
