@@ -157,14 +157,14 @@ button {
 @media (hover: hover) {
   :is([data-card-type], .callout, .privacy-note, .example, .signal,
       .primary-links a, .card-list a, .comparison,
-      .commitments > div, .scenarios details, .chapter-links a,
+      .commitments > div, .scenarios details,
       .answers-groups details, .answers-summary) {
     --hover-tint: var(--type-edge, var(--card-border, var(--accent)));
     transition: box-shadow var(--card-hover-duration, 0s) ease-out,
       border-color var(--card-hover-duration, 0s) ease-out;
 
     &:hover {
-      background-image: var(--card-hover-image, radial-gradient(ellipse at center, color-mix(in srgb, var(--hover-tint) 7%, transparent), transparent 75%));
+      background-image: radial-gradient(ellipse at center, color-mix(in srgb, var(--hover-tint) 7%, transparent), transparent 75%);
       box-shadow: 0 0 .85rem color-mix(in srgb, var(--hover-tint) 13%, transparent);
     }
   }
@@ -306,8 +306,8 @@ summary:has(> .card-icon) { padding-inline-end: calc(var(--card-space) + 1.5rem 
 #polyamory-support,
 #exercise-tab-polyamory-support,
 .polyamory-support-link {
-  --exercise-panel-card: var(--chapter-card);
-  --exercise-panel-edge: var(--chapter-edge);
+  --exercise-panel-card: var(--polyamory-card);
+  --exercise-panel-edge: var(--polyamory-edge);
 }
 
 .scenarios details {

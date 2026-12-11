@@ -29,31 +29,43 @@ main:has(> .chapter-links) {
 }
 
 .chapter-links a {
-  --card-border: var(--chapter-edge);
-  --chapter-gradient:
-    linear-gradient(to bottom right, transparent 34%, var(--chapter-gradient-edge) 78%),
-    linear-gradient(to top right, transparent 34%, var(--chapter-gradient-edge) 78%);
-  --card-hover-image: var(--chapter-gradient);
+  --chapter-direction: left;
+  --chapter-gradient-middle: color-mix(in srgb, var(--chapter-tint) 14%, transparent);
+  --chapter-gradient-end: color-mix(in srgb, var(--chapter-tint) 8%, transparent);
   flex: 1 1 13rem;
-  padding: var(--space);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius);
+  padding: .875rem 1.25rem;
+  padding-inline-start: 2.5rem;
+  text-align: start;
+  border: 1px solid var(--chapter-edge);
+  border-radius: .5rem;
   background-color: var(--chapter-card);
-  background-image: var(--chapter-gradient);
-  background-position: top, bottom;
-  background-size: 100% 50%;
+  background-image:
+    linear-gradient(to top var(--chapter-direction), transparent 34%, var(--chapter-gradient-middle) 54%, var(--chapter-gradient-end)),
+    linear-gradient(to bottom var(--chapter-direction), transparent 34%, var(--chapter-gradient-middle) 54%, var(--chapter-gradient-end));
+  background-position: var(--chapter-direction) top, var(--chapter-direction) bottom;
+  background-size: 18% 50%;
   background-repeat: no-repeat;
   color: var(--ink);
   font-weight: 650;
 }
 
 .chapter-links .chapter-next {
-  --chapter-gradient:
-    linear-gradient(to bottom left, transparent 34%, var(--chapter-gradient-edge) 78%),
-    linear-gradient(to top left, transparent 34%, var(--chapter-gradient-edge) 78%);
+  --chapter-direction: right;
+  padding-inline: 1.25rem 2.5rem;
+  text-align: end;
 }
 
-.chapter-links a:hover { background-color: var(--chapter-card-hover); }
+.chapter-links a:hover {
+  --chapter-gradient-middle: color-mix(in srgb, var(--chapter-tint) 34%, transparent);
+  --chapter-gradient-end: color-mix(in srgb, var(--chapter-highlight) 14%, transparent);
+  background-color: var(--chapter-card-hover);
+  border-color: var(--chapter-highlight);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chapter-links a { transition: border-color 120ms ease-out; }
+}
+
 .chapter-links span { display: block; color: var(--chapter-label); font-size: var(--meta-size); }
 
 :is(.primary-links a, .card-list a,

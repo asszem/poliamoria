@@ -46,10 +46,13 @@
   --technique-edge: #80c4c0;
   --plum-card: #372b3c;
   --plum-edge: #ba95bc;
-  --chapter-card: #392725;
-  --chapter-card-hover: #49312d;
-  --chapter-edge: #c78872;
-  --chapter-gradient-edge: #964c3d;
+  --polyamory-card: #392725;
+  --polyamory-edge: #c78872;
+  --chapter-card: #1c1c19;
+  --chapter-card-hover: #20201d;
+  --chapter-edge: #57423d;
+  --chapter-tint: #9e3b24;
+  --chapter-highlight: #ffb4a3;
   --chapter-label: #ffe2d5;
 }
 
