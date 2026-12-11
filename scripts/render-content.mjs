@@ -34,9 +34,11 @@ export function renderExercises(exercises) {
     const caption = [metadata.duration, metadata.format].map(escape).join(' · ');
     return `<details class="exercise" id="${escape(id)}" data-categories="${tags.map(escape).join(' ')}">
       <summary>
-        <strong>${escape(title)}</strong>
-        <span class="exercise-meta"><span class="tag">${escape(metadata.category)}</span> · ${caption}</span>
-        <span class="exercise-purpose">${escape(preview)}</span>
+        <h2>
+          ${escape(title)}
+          <span class="exercise-meta"><span class="tag">${escape(metadata.category)}</span> · ${caption}</span>
+          <span class="exercise-purpose">${escape(preview)}</span>
+        </h2>
       </summary>
       <div class="exercise-body">${content}${copyControls}${relatedLinks}</div>
     </details>`;
@@ -66,7 +68,7 @@ export function renderResources(resources) {
     const title = titleParts.join(' – ');
     return `<article id="${escape(resource.id)}">
       <p class="resource-kind" data-kind="${escape(resource.classification)}">${escape(resource.classification)}</p>
-      <h3>${escape(title || author)}</h3>
+      <h2>${escape(title || author)}</h2>
       <p class="resource-type">${title ? escape(author) + ' · ' : ''}${escape(resource.type)}</p>
       <p>${escape(resource.summary)}</p>
       <p class="tag">${escape(resource.topics)}</p>

@@ -8,7 +8,8 @@ after editing to refresh the output while the server is running.
 The site uses Hungarian copy from the
 [content specification](docs/specification/feltekenyseg-weboldal-tartalmi-specifikacio.md).
 Edit the section fragments in `src/sections/` or the content records in
-`src/data/`. The build inlines the core content into `dist/index.html`.
+`src/data/`. The build generates the homepage at `dist/index.html` and puts
+each topic in its own directory, such as `dist/exercises/index.html`.
 
 ## Release
 
