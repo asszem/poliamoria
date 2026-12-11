@@ -205,14 +205,6 @@ li + li { margin-block-start: .4em; }
 
 .quick-link:hover { color: var(--ink); }
 
-.author-note {
-  padding: var(--space) var(--card-space);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  margin-block: var(--card-space);
-}
-
 blockquote {
   margin: var(--card-space) 0;
   padding: var(--space) var(--card-space);

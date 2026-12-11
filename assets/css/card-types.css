@@ -106,3 +106,33 @@ button {
   color: var(--warning);
   cursor: default;
 }
+
+.home-entry, .home-help, .home-steps {
+  display: grid;
+  gap: var(--card-space);
+}
+
+.home-entry { align-items: start; }
+.home-entry .hero-lead { max-width: 46ch; }
+.home-help .callout { margin: 0; }
+.home-help h2 { font-size: var(--lead-size); }
+.home-help p { margin-block-end: var(--space-xs); }
+.home-help-link { display: inline-block; padding-block: .35rem; font-weight: 650; }
+.home-help .callout .home-help-link { color: var(--warning); }
+.home-help .callout .home-help-link:hover { color: var(--ink); }
+.home-safety { border: 1px solid var(--border); }
+
+.home-walkthrough { margin-block-start: var(--card-space); }
+.home-steps {
+  max-width: none;
+  padding: 0;
+  list-style: none;
+}
+.home-steps > li { margin: 0; padding: var(--card-space); }
+.home-topic-links { padding: 0; margin: 0; list-style: none; }
+.home-topic-links a, .home-steps > li > a { display: inline-block; padding-block: .2rem; font-weight: 650; }
+
+@media (min-width: 48rem) {
+  .home-entry { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .home-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
