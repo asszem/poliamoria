@@ -137,8 +137,8 @@ function renderAnswers() {
   progress.hidden = total === 0;
 
   const answeredCards = new Set(answers.map(({ card }) => card));
+  const answeredKeys = new Set(answers.map(({ card, id }) => `${card}:${id}`));
   if (expandedQuestions.size) {
-    const answeredKeys = new Set(answers.map(({ card, id }) => `${card}:${id}`));
     for (const [card, { route, title, prompts }] of Object.entries(catalog)) {
       if (!expandedQuestions.has(card) || !answeredCards.has(card)) continue;
       for (const [index, question] of prompts.entries()) {
@@ -184,19 +184,25 @@ function renderAnswers() {
       group.append(title, list);
       const actions = document.createElement('div');
       actions.className = 'answers-card-actions';
-      const toggle = document.createElement('button');
-      toggle.type = 'button';
-      toggle.className = 'answers-show-unanswered';
-      toggle.textContent = copy.showUnanswered;
-      toggle.setAttribute('aria-pressed', String(expandedQuestions.has(card)));
-      toggle.disabled = !expandedQuestions.has(card) && answeredCount >= questionCount;
-      toggle.addEventListener('click', () => {
-        if (expandedQuestions.has(card)) expandedQuestions.delete(card);
-        else expandedQuestions.add(card);
-        renderAnswers();
-        groups.querySelector(`[data-card="${card}"] .answers-show-unanswered`)?.focus({ preventScroll: true });
-      });
-      actions.append(clearCard, toggle);
+      actions.append(clearCard);
+      const hasUnanswered = catalog[card]?.prompts.some((_, index) =>
+        !answeredKeys.has(`${card}:${index + 1}`));
+      if (hasUnanswered) {
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'answers-show-unanswered';
+        toggle.textContent = copy.showUnanswered;
+        toggle.setAttribute('aria-pressed', String(expandedQuestions.has(card)));
+        toggle.addEventListener('click', () => {
+          if (expandedQuestions.has(card)) expandedQuestions.delete(card);
+          else expandedQuestions.add(card);
+          renderAnswers();
+          groups.querySelector(`[data-card="${card}"] .answers-show-unanswered`)?.focus({ preventScroll: true });
+        });
+        actions.append(toggle);
+      } else {
+        expandedQuestions.delete(card);
+      }
       group.append(actions);
       byCard.set(card, { group, list });
     }

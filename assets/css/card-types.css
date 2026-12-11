@@ -254,7 +254,7 @@ summary:has(> .card-icon) { padding-inline-end: calc(var(--card-space) + 1.5rem 
   gap: .25rem;
   width: 100%;
   padding: .5rem .75rem;
-  border-color: color-mix(in srgb, var(--type-edge, var(--control-border)) 35%, transparent);
+  border-color: transparent;
   border-radius: var(--radius);
   background: transparent;
   text-align: start;
@@ -264,7 +264,6 @@ summary:has(> .card-icon) { padding-inline-end: calc(var(--card-space) + 1.5rem 
 }
 
 .answer-bubble:hover {
-  border-color: var(--type-edge, var(--control-border));
   background: color-mix(in srgb, var(--ink) 4%, transparent);
 }
 

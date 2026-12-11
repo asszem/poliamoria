@@ -132,7 +132,8 @@ main p > a, main .related-links > li > a { font-weight: 650; }
 
 .mobile-nav a + a { border-block-start: 1px solid var(--border); }
 
-.site-header a[aria-current]:not(.site-title),
+.site-header nav a[aria-current],
+#my-answers-link[aria-current] > .answers-link-label,
 .exercise-tabs > button[aria-selected="true"] {
   color: var(--ink);
   text-decoration: underline;
