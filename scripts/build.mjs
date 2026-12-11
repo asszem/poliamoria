@@ -1,6 +1,6 @@
 import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 
-import { renderExercises, renderQuestions, renderResources } from './render-content.mjs';
+import { escape, unescape, renderExercises, renderQuestions, renderResources } from './render-content.mjs';
 
 import { renderJourney } from './render-journey.mjs';
 
@@ -8,22 +8,44 @@ const root = new URL('../', import.meta.url);
 const output = new URL('dist/', root);
 const sectionsDirectory = new URL('src/sections/', root);
 const read = (file) => readFile(file, 'utf8');
+const loadData = async (name) => JSON.parse(await read(new URL(`content/${name}.json`, root)));
+
+async function loadContentTemplate(source, content, name) {
+  const [template, values] = await Promise.all([
+    read(new URL(`src/${source}/${name}.html`, root)),
+    loadData(`${content}/${name}`),
+  ]);
+  if (!values || typeof values !== 'object' || Array.isArray(values)) {
+    throw new Error(`Expected an object in content/${content}/${name}.json`);
+  }
+  return template.replace(/\{\{([\w.-]+)\}\}/g, (_, key) => {
+    if (!Object.hasOwn(values, key) || typeof values[key] !== 'string') {
+      throw new Error(`Missing text for "${key}" in content/${content}/${name}.json`);
+    }
+    return escape(values[key]);
+  });
+}
 
 const files = (await readdir(sectionsDirectory)).filter((file) => file.endsWith('.html')).sort();
-const sections = await Promise.all(files.map((file) => read(new URL(file, sectionsDirectory))));
+const sections = await Promise.all(files.map((file) => loadContentTemplate('sections', 'pages', file.slice(0, -5))));
 const template = await read(new URL('index.html', root));
-const loadData = async (name) => JSON.parse(await read(new URL(`src/data/${name}.json`, root)));
-const [exercises, questions, resources] = await Promise.all([
-  loadData('exercises'), loadData('questions'), loadData('resources'),
+const [exerciseRecords, questions, resources, steps, copy] = await Promise.all([
+  loadData('exercises'), loadData('questions'), loadData('resources'), loadData('journey'), loadData('site-copy'),
 ]);
+const exercises = await Promise.all(exerciseRecords.map(async (exercise) => {
+  if (!/^[a-z0-9-]+$/.test(exercise.id)) throw new Error(`Invalid exercise ID: ${exercise.id}`);
+  const body = await loadContentTemplate('exercise-bodies', 'exercise-bodies', exercise.id);
+  return { ...exercise, body: body.replace(/\r?\n$/, '') };
+}));
+const siteCopyData = JSON.stringify(copy).replaceAll('<', '\\u003c');
 
 const home = 'home';
-const siteTitle = 'Féltékenység';
+const siteTitle = copy.siteTitle;
 const siteUrl = 'https://asszem.github.io/poliamoria/';
 const route = (id) => id === home ? '' : `${id}/`;
 const pages = sections.map((section) => {
   const [, id] = section.match(/^<section id="([^"]+)"/);
-  const title = id === home ? siteTitle : section.match(/<h2\b[^>]*>([^<]+)<\/h2>/)[1];
+  const title = id === home ? siteTitle : unescape(section.match(/<h2\b[^>]*>([^<]+)<\/h2>/)[1]);
   return { id, title, section };
 });
 
@@ -40,7 +62,7 @@ const exerciseIds = new Set(exercises.map(({ id }) => id));
 const exerciseSources = new Map();
 for (const section of sections) {
   for (const [, id, body] of section.matchAll(/<article id="([^"]+)"[^>]*data-card-type="information"[^>]*>([\s\S]*?)<\/article>/g)) {
-    const title = body.match(/<h3>([\s\S]*?)<\/h3>/)[1].replace(/<[^>]+>/g, '').trim();
+    const title = unescape(body.match(/<h3>([\s\S]*?)<\/h3>/)[1].replace(/<[^>]+>/g, '').trim());
     const targets = new Set([...body.matchAll(/href="#([^"]+)"/g)].map(([, target]) => target));
     for (const target of targets) {
       if (!exerciseIds.has(target)) continue;
@@ -51,8 +73,8 @@ for (const section of sections) {
 }
 
 const content = new Map([
-  ['exercises', () => renderExercises(exercises, exerciseSources, resources).replace(/<(\/?)h4>/g, '<$1h3>')],
-  ['resources', () => renderResources(resources)],
+  ['exercises', () => renderExercises(exercises, exerciseSources, resources, copy).replace(/<(\/?)h4>/g, '<$1h3>')],
+  ['resources', () => renderResources(resources, copy)],
 ]);
 const anchorPages = new Map([['main', null]]);
 for (const page of pages) {
@@ -64,7 +86,7 @@ for (const page of pages) {
   }
   const render = content.get(page.id);
   if (render) page.section = page.section.replace(`<!-- ${page.id} -->`, render);
-  if (page.id === 'exercises') page.section = page.section.replace('<!-- reflection -->', () => renderQuestions(questions));
+  if (page.id === 'exercises') page.section = page.section.replace('<!-- reflection -->', () => renderQuestions(questions, copy));
   for (const [, anchor] of page.section.matchAll(/\sid="([a-z0-9-]+)"/g)) {
     if (anchorPages.has(anchor)) throw new Error(`Duplicate anchor: ${anchor}`);
     anchorPages.set(anchor, page.id);
@@ -79,7 +101,7 @@ for (const page of pages) {
     (_, heading, content, id, title) => {
       const number = Object.keys(reflectionSections).length + 1;
       reflectionSections[id] = number;
-      reflectionTitles[id] = title;
+      reflectionTitles[id] = unescape(title);
       return `${heading}${number}. ${content}`;
     },
   );
@@ -97,9 +119,9 @@ const questionCatalog = Object.fromEntries([
     .map(({ id, title, fields }) => [id, { title, route: 'exercises', prompts: fields }]),
 ]);
 for (const [, id, body] of sections.join('\n').matchAll(/<details class="reflection-card"[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/details>/g)) {
-  const prompts = [...body.matchAll(/<label class="answer-field"><span>([^<]+)<\/span>/g)].map(([, prompt]) => prompt);
+  const prompts = [...body.matchAll(/<label class="answer-field"><span>([^<]+)<\/span>/g)].map(([, prompt]) => unescape(prompt));
   questionCatalog[id] = { title: reflectionTitles[id], route: 'understanding', prompts };
-  answerExamples[id] = [...body.matchAll(/placeholder="([^"]+)"/g)].map(([, sample]) => sample);
+  answerExamples[id] = [...body.matchAll(/placeholder="([^"]+)"/g)].map(([, sample]) => unescape(sample));
 }
 const reflectionTitleData = JSON.stringify({
   titles: reflectionTitles,
@@ -109,17 +131,17 @@ const reflectionTitleData = JSON.stringify({
   total: pages.reduce((count, { section }) => count + [...section.matchAll(/data-reflection-answer=/g)].length, 0),
 }).replaceAll('<', '\\u003c');
 
-const steps = JSON.parse(await read(new URL('configuration/journey.json', root)));
 const ids = new Set(steps.map(({ id }) => id));
 if (ids.size !== steps.length || steps.length === 0 || steps.some(({ id, label }) =>
   id === home || !pages.some((page) => page.id === id) || typeof label !== 'string' || !label.trim())) {
   throw new Error('Journey steps must have unique topic IDs and nonempty labels.');
 }
-const journey = renderJourney(steps);
+const journey = renderJourney(steps, copy);
 
 function renderPage(page) {
   const prefix = page.id === home ? './' : '../';
   const pageTitle = page.id === home ? siteTitle : `${page.title} | ${siteTitle}`;
+  const templateCopy = { ...copy, pageTitle, socialTitle: page.title };
   const legacyLinks = page.id === home ? Object.fromEntries([...anchorPages]
     .filter(([, owner]) => owner && owner !== home)
     .map(([anchor, owner]) => [anchor, `./${route(owner)}${anchor === owner ? '' : `#${anchor}`}`])) : null;
@@ -131,8 +153,11 @@ function renderPage(page) {
 
   return template
     .replaceAll('<!-- journey-menu -->', () => journey.menu)
-    .replace(`<title>${siteTitle}</title>`, `<title>${pageTitle}</title>`)
-    .replace(`property="og:title" content="${siteTitle}"`, `property="og:title" content="${page.title}"`)
+    .replace(/\{\{(\w+)\}\}/g, (_, key) => {
+      const value = templateCopy[key];
+      if (typeof value !== 'string') throw new Error(`Missing template copy: ${key}`);
+      return escape(value);
+    })
     .replace(`property="og:url" content="${siteUrl}"`, `property="og:url" content="${siteUrl}${route(page.id)}"`)
     .replaceAll('"./assets/', `"${prefix}assets/`)
     .replace('<!-- exercise-script -->', page.id === 'exercises' ?
@@ -146,6 +171,8 @@ function renderPage(page) {
     })
     .replace('<!-- reflection-titles -->', () =>
       `<script type="application/json" id="reflection-titles">${reflectionTitleData}</script>`)
+    .replace('<!-- site-copy -->', () =>
+      `<script type="application/json" id="site-copy">${siteCopyData}</script>`)
     .replace('<!-- sorting-assets -->', page.section.includes('class="sorting-exercise"') ?
       `<link rel="stylesheet" href="${prefix}assets/css/sorting-exercise.css">
   <script type="module" src="${prefix}assets/js/sorting-exercise.js"></script>` : '')
@@ -177,9 +204,9 @@ for (const id of mergedSections) {
   await writeFile(new URL('index.html', directory), `<!doctype html>
 <html lang="hu">
 <meta charset="utf-8">
-<title>Gyakorlatok és technikák | Féltékenység</title>
+<title>${escape(copy.legacyExerciseTitle)} | ${escape(siteTitle)}</title>
 <link rel="canonical" href="${siteUrl}exercises/">
-<p><a href="../exercises/#${id}">Ugrás a Gyakorlatok és technikák oldalra</a></p>
+<p><a href="../exercises/#${id}">${escape(copy.legacyExerciseLink)}</a></p>
 <script>location.replace('../exercises/' + location.search + (location.hash || '#${id}'));</script>
 </html>
 `);

@@ -1,0 +1,12 @@
+{
+  "title": "Rólam",
+  "portrait-url": "../assets/images/andras-profile.webp",
+  "portrait-alt": "András portréja",
+  "greeting": "Szia, András vagyok!",
+  "introduction": "Ezt az oldalt a saját poliamor tapasztalataimból és sok beszélgetésből kiindulva készítettem. Azokat a felismeréseket és gyakorlatokat gyűjtöttem össze, amelyek nekem segítettek megérteni, mit érzek, és átgondolni, hogyan szeretnék reagálni, amikor féltékeny vagyok.",
+  "editorial-note": "A tartalom nem pszichológiai diagnózis, terápia vagy személyre szabott tanácsadás. A hivatkozott anyagok szerzői és szervezetei saját szakmai tartalmukért felelnek.",
+  "portfolio-url": "https://asszem.github.io/asszem/",
+  "portfolio-label": "GitHub oldal",
+  "bluesky-url": "https://bsky.app/profile/asszem.bsky.social",
+  "bluesky-label": "Bluesky profilom"
+}

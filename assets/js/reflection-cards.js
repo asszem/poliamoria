@@ -1,3 +1,4 @@
+import { copy, message } from './site-copy.js';
 import { afterEditorExit, createAnswerActions, createAnswerBubble } from './answer-editor.js';
 import { collect, load, notifyAnswers, observeAnswers, save } from './reflection-storage.js';
 
@@ -61,7 +62,7 @@ for (const card of document.querySelectorAll('.reflection-card[id]')) {
 
     function commit(value) {
       if (!save(key, value.trim() ? value : '')) {
-        status.textContent = 'A böngésző nem tudta menteni a változtatást.';
+        status.textContent = copy.editError;
         return false;
       }
       saved = value.trim() ? value : '';
@@ -120,7 +121,7 @@ for (const card of document.querySelectorAll('.reflection-card[id]')) {
   function recordCard() {
     const route = card.closest('section[id]').id;
     const questions = fields.map(({ id, question }) => ({ id, question }));
-    if (!collect(card.id, route, questions)) status.textContent = 'A böngésző nem tudta frissíteni a válaszgyűjteményt.';
+    if (!collect(card.id, route, questions)) status.textContent = copy.collectionError;
   }
 
   function updateClear() {
@@ -137,9 +138,9 @@ for (const card of document.querySelectorAll('.reflection-card[id]')) {
     const keys = [...fields.map(({ key }) => key), card.id + ':review', 'collected:' + card.id];
     if (keys.map((key) => save(key, '')).every(Boolean)) {
       reset();
-      status.textContent = 'A kártya válaszait törölted.';
+      status.textContent = copy.cardCleared;
       card.querySelector('summary').focus();
-    } else status.textContent = 'A böngésző nem tudta törölni az összes választ ezen a kártyán.';
+    } else status.textContent = copy.clearReflectionError;
     notifyAnswers();
   });
 
@@ -155,7 +156,7 @@ for (const card of document.querySelectorAll('.reflection-card[id]')) {
   updateClear();
   function updateCount() {
     const answered = fields.filter(({ key }) => load(key)?.trim()).length;
-    count.textContent = `${answered} / ${fields.length} megválaszolva`;
+    count.textContent = message(copy.cardAnswerCount, { answered, total: fields.length });
     card.classList.toggle('is-complete', fields.length > 0 && answered === fields.length);
   }
   updateCount();
@@ -176,7 +177,7 @@ if (document.querySelector('[data-reflection-answer][placeholder]')) {
   const sampleAction = document.createElement('button');
   sampleAction.type = 'button';
   sampleAction.className = 'reflection-sample-action';
-  sampleAction.textContent = 'Kitöltés a mintaválaszokkal';
+  sampleAction.textContent = copy.debugSamples;
   sampleAction.hidden = true;
   document.body.append(sampleAction);
 

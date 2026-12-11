@@ -27,7 +27,7 @@ jobs:
           node-version: '24'
       - name: Require approved imprint
         run: |
-          if ! test -s src/sections/11-imprint.html; then
+          if ! test -s content/pages/11-imprint.json; then
             echo "Add the owner-approved imprint before deploying."
             exit 1
           fi

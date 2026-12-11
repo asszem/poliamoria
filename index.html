@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Féltékenység</title>
-  <meta name="description" content="Magyar nyelvű önismereti és kapcsolati útmutató a féltékenység megértéséhez, gyakorlatokkal és további forrásokkal.">
+  <title>{{pageTitle}}</title>
+  <meta name="description" content="{{description}}">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="hu_HU">
   <meta property="og:url" content="https://asszem.github.io/poliamoria/">
-  <meta property="og:title" content="Féltékenység">
-  <meta property="og:description" content="Magyar nyelvű önismereti és kapcsolati útmutató a féltékenység megértéséhez, gyakorlatokkal és további forrásokkal.">
+  <meta property="og:title" content="{{socialTitle}}">
+  <meta property="og:description" content="{{description}}">
   <meta property="og:image" content="https://asszem.github.io/poliamoria/assets/images/social-preview.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1734">
   <meta property="og:image:height" content="907">
-  <meta property="og:image:alt" content="Féltékenység – önismereti és kapcsolati útmutató. Két egymásba érő kör sötét háttéren.">
+  <meta property="og:image:alt" content="{{socialImageAlt}}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/images/favicon.png" type="image/png" sizes="32x32">
   <link rel="stylesheet" href="./assets/css/reset.css">
@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="./assets/css/main.css">
   <link rel="stylesheet" href="./assets/css/journey.css">
   <link rel="stylesheet" href="./assets/css/my-answers.css">
+  <!-- site-copy -->
   <!-- reflection-titles -->
   <script type="module" src="./assets/js/my-answers.js"></script>
   <link rel="stylesheet" href="./assets/css/card-types.css">
@@ -31,34 +32,34 @@
   <script type="module" src="./assets/js/navigation.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Ugrás a tartalomra</a>
+  <a class="skip-link" href="#main">{{skipLink}}</a>
   <header class="site-header">
     <div class="header-inner">
       <a class="site-title" href="#home">
         <span class="site-wordmark">
-          <img src="./assets/images/header-logo.webp" alt="Féltékenység" width="576" height="150">
+          <img src="./assets/images/header-logo.webp" alt="{{siteTitle}}" width="576" height="150">
         </span>
-        <span class="site-subtitle">Önismereti és kapcsolati útmutató</span>
+        <span class="site-subtitle">{{subtitle}}</span>
         <span class="site-mark" aria-hidden="true"></span>
       </a>
-      <nav class="desktop-nav" aria-label="Fő navigáció"><!-- journey-menu --></nav>
+      <nav class="desktop-nav" aria-label="{{mainNavigation}}"><!-- journey-menu --></nav>
       <details class="mobile-nav">
-        <summary>Menü</summary>
-        <nav aria-label="Fő navigáció"><!-- journey-menu --></nav>
+        <summary>{{menu}}</summary>
+        <nav aria-label="{{mainNavigation}}"><!-- journey-menu --></nav>
       </details>
-      <a id="my-answers-link" href="#my-answers">Válaszaim <span class="answers-badge" hidden></span></a>
+      <a id="my-answers-link" href="#my-answers">{{myAnswers}} <span class="answers-badge" hidden></span></a>
     </div>
   </header>
   <main id="main" tabindex="-1">
     <!-- sections -->
   </main>
   <footer class="site-footer">
-    <nav class="footer-nav" aria-label="Lábléc">
-      <a href="#about">Rólam</a>
-      <a href="#privacy">Adatvédelem</a>
-      <a href="mailto:olahandras78@gmail.com?subject=Visszajelz%C3%A9s">Visszajelzés küldése</a>
+    <nav class="footer-nav" aria-label="{{footerNavigation}}">
+      <a href="#about">{{about}}</a>
+      <a href="#privacy">{{privacy}}</a>
+      <a href="mailto:{{feedbackEmail}}?subject=Visszajelz%C3%A9s">{{feedback}}</a>
     </nav>
-    <p class="review-date">Utoljára frissítve: <time datetime="2026-12-10">2026. december 10.</time></p>
+    <p class="review-date">{{updatedLabel}} <time datetime="{{updatedDate}}">{{updatedDateLabel}}</time></p>
   </footer>
 </body>
 </html>

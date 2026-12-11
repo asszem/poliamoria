@@ -1,3 +1,4 @@
+import { copy } from './site-copy.js';
 const mobileMenu = document.querySelector('.mobile-nav');
 mobileMenu.addEventListener('click', (event) => {
   const link = event.target.closest('a[href]');
@@ -41,7 +42,7 @@ if (quickSupport) {
 for (const container of document.querySelectorAll('[data-warning-dismiss]')) {
   const dismiss = document.createElement('button');
   dismiss.type = 'button';
-  dismiss.textContent = 'Értem';
+  dismiss.textContent = copy.acknowledge;
   dismiss.addEventListener('click', () => {
     container.closest('.warning-card').hidden = true;
     document.querySelector('#main').focus({ preventScroll: true });

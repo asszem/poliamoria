@@ -4,7 +4,7 @@ import { test } from 'node:test';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
-const steps = JSON.parse(await read('configuration/journey.json'));
+const steps = JSON.parse(await read('content/journey.json'));
 
 test('the guide starts at the first chapter and advances through each configured step', async () => {
   const homepage = await read('dist/index.html');
@@ -107,7 +107,7 @@ test('every exercise separates internal topics from external theory', async () =
   assert.match(selfCompassion, /Kapcsolódó elmélet/);
   assert.match(selfCompassion, /href="..\/understanding\/#shame-and-jealousy"/);
   assert.match(selfCompassion, /href="..\/understanding\/#self-awareness-and-pain"/);
-  const exercises = JSON.parse(await read('src/data/exercises.json'));
+  const exercises = JSON.parse(await read('content/exercises.json'));
   for (const { id } of exercises) {
     const start = page.indexOf(`id="${id}">`);
     assert.ok(start >= 0, id);
@@ -120,7 +120,7 @@ test('every exercise separates internal topics from external theory', async () =
 
 test('the self-knowledge chapter renders every question group as an answerable reflection card', async () => {
   const page = await read('dist/exercises/index.html');
-  const groups = JSON.parse(await read('src/data/questions.json'));
+  const groups = JSON.parse(await read('content/questions.json'));
   assert.match(page, /class="reflection-grid"/);
   assert.match(page, /assets\/js\/reflection-cards\.js/);
   assert.equal([...page.matchAll(/data-reflection-answer=/g)].length,
@@ -153,7 +153,7 @@ test('all written answer fields on the guide pages have sample placeholders', as
 
 test('all written exercises expose answer fields and saving', async () => {
   const page = await read('dist/exercises/index.html');
-  const exercises = JSON.parse(await read('src/data/exercises.json'));
+  const exercises = JSON.parse(await read('content/exercises.json'));
   for (const { id, fields, examples } of exercises) {
     if (id === 'sort-feeling-and-reaction') continue;
     assert.ok(fields.length > 0, id);

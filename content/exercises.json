@@ -1,0 +1,336 @@
+[
+  {
+    "id": "facts-and-stories",
+    "title": "Tények és történetek",
+    "categories": [
+      "reflection"
+    ],
+    "metadata": {
+      "category": "önismeret",
+      "duration": "5–10 perc",
+      "format": "egyéni"
+    },
+    "fields": [
+      "Mi történt tényszerűen?",
+      "Milyen történetet meséltem magamnak?",
+      "Mit tudok biztosan, és mit feltételezek?",
+      "Mit érzek most?",
+      "Mire lenne szükségem?",
+      "Mi lehet a következő kíméletes lépés?"
+    ],
+    "examples": [
+      "A párom este jelezte, hogy később ér haza.",
+      "Arra gondoltam, hogy szívesebben marad másokkal.",
+      "A késés biztos. Az indokait még nem ismerem.",
+      "Feszült vagyok, és egy kicsit szomorú.",
+      "Most kiszámíthatóságra és néhány perc nyugalomra lenne szükségem.",
+      "Megvárhatom, amíg megnyugszom, aztán rákérdezhetek a tervre."
+    ],
+    "preview": "A gyakorlat segít különválasztani azt, amit biztosan tudsz, attól, amit a helyzetről gondolsz vagy feltételezel.",
+    "related": [
+      {
+        "id": "resource-1",
+        "title": "Érzelemszabályozás elmélete"
+      }
+    ]
+  },
+  {
+    "id": "beneath-the-surface",
+    "title": "A jéghegy alatt",
+    "categories": [
+      "reflection"
+    ],
+    "metadata": {
+      "category": "önismeret",
+      "duration": "7–10 perc",
+      "format": "egyéni vagy páros"
+    },
+    "fields": [
+      "Mitől tartok?",
+      "Mire lenne szükségem?",
+      "Melyik réteg lepett meg?",
+      "Van olyan szükségletem, amelyről korábban nehezen beszéltem?"
+    ],
+    "examples": [
+      "Attól, hogy ritkábban lesz kettesben töltött időnk.",
+      "Előre egyeztetett közös idő segítene.",
+      "Meglepett, hogy a düh mögött inkább magányt éreztem.",
+      "Nehéz volt kimondanom, hogy több kezdeményezésre vágyom."
+    ],
+    "preview": "A cél nem egyetlen „igazi ok” megtalálása, hanem több lehetséges réteg észrevétele.",
+    "related": [
+      {
+        "id": "resource-1",
+        "title": "Érzelemszabályozás elmélete"
+      }
+    ]
+  },
+  {
+    "id": "underlying-fear",
+    "title": "Mitől félek valójában?",
+    "topics": [
+      {
+        "id": "jealousy-as-signal",
+        "title": "A féltékenység mint jelzés"
+      }
+    ],
+    "categories": [
+      "reflection"
+    ],
+    "metadata": {
+      "category": "önismeret",
+      "duration": "5–8 perc",
+      "format": "egyéni"
+    },
+    "fields": [
+      "„Attól félek, hogy…”",
+      "„Ha ez megtörténne, az számomra azt jelentené, hogy…”",
+      "„Ami ebben a legfájdalmasabb lenne…”",
+      "„Amit szeretnék megőrizni…”",
+      "„Ami most segítene…”"
+    ],
+    "examples": [
+      "Attól félek, hogy elmaradnak a közös estéink.",
+      "Úgy érezném, hogy kevésbé számíthatok a közös időre.",
+      "Az lenne a legfájdalmasabb, hogy hiányozna a közelség.",
+      "Szeretném megőrizni a hétvégi beszélgetéseinket.",
+      "Segítene, ha keresnénk egy másik alkalmat erre a hétre."
+    ],
+    "preview": "Figyeld meg, melyik mondat mögött van olyan szükséglet, amelyről tudnál beszélni.",
+    "related": [
+      {
+        "id": "resource-1",
+        "title": "Érzelemszabályozás elmélete"
+      }
+    ]
+  },
+  {
+    "id": "envy-to-desire",
+    "title": "Irigységből vágy",
+    "categories": [
+      "reflection"
+    ],
+    "metadata": {
+      "category": "önismeret",
+      "duration": "5–10 perc",
+      "format": "egyéni"
+    },
+    "fields": [
+      "Mikor éreztem irigységet, és mi keltette fel a figyelmemet?",
+      "Mit tudok meg a saját vágyaimról abból, amit másban irigylek?",
+      "Mi lehet az első apró lépésem efelé?"
+    ],
+    "related": [
+      {
+        "id": "resource-4",
+        "title": "Az irigység gazdaságpszichológiai elemzése"
+      }
+    ],
+    "preview": "Mit tudok meg a saját vágyaimról abból, amit másban irigylek?",
+    "examples": [
+      "Amikor a párom egy spontán hétvégi kirándulásról mesélt, irigyeltem azt a szabadságot, amellyel belevágtak.",
+      "Én is szeretnék több olyan programot, ahol együtt fedezünk fel valamit, különösebb tervezés nélkül.",
+      "Megkérdezhetem egy barátomat, volna-e kedve a hétvégén sétálni egy olyan környéken, ahol még nem jártunk."
+    ]
+  },
+  {
+    "id": "emotional-first-aid",
+    "title": "Érzelmi elsősegély",
+    "topics": [
+      {
+        "id": "quick-support",
+        "title": "Most nagyon erős a féltékenység"
+      }
+    ],
+    "categories": [
+      "calming"
+    ],
+    "metadata": {
+      "category": "megnyugvás",
+      "duration": "2–5 perc",
+      "format": "egyéni"
+    },
+    "fields": [
+      "Mit érzek most, és hol érzem a testemben?",
+      "Mi segített egy kicsit megállni vagy visszatalálni a jelenbe?",
+      "Mitől lenne a következő öt perc egy kicsit könnyebb?"
+    ],
+    "related": [
+      {
+        "id": "resource-1",
+        "title": "Érzelemszabályozás elmélete"
+      },
+      {
+        "id": "resource-10",
+        "title": "Földelési technikák"
+      }
+    ],
+    "preview": "Mitől lenne a következő öt perc egy kicsit könnyebb?",
+    "examples": [
+      "Félelmet és feszültséget érzek. Összeszorult a gyomrom, és észrevettem, hogy felhúztam a vállam.",
+      "Letettem a telefont, megéreztem a talpam alatt a padlót, és figyeltem az ablakon túlról beszűrődő hangokra.",
+      "Iszom egy pohár vizet, és pár percig ülök az ablaknál. Utána eldöntöm, szeretnék-e most válaszolni az üzenetre."
+    ]
+  },
+  {
+    "id": "self-compassion",
+    "title": "Együttérző belső párbeszéd",
+    "categories": [
+      "calming",
+      "reflection"
+    ],
+    "metadata": {
+      "category": "megnyugvás és önismeret",
+      "duration": "5 perc",
+      "format": "egyéni"
+    },
+    "fields": [
+      "„Érthető, hogy most nehéz, mert…”",
+      "„Sokan élnek át hasonlót…”",
+      "„Most arra lenne szükségem, hogy…”",
+      "„Nem kell rögtön megoldanom mindent…”"
+    ],
+    "examples": [
+      "Érthető, hogy most nehéz, mert nagyon vártam ezt a találkozót.",
+      "Mások is érezhetnek bizonytalanságot, amikor megváltozik egy fontos terv.",
+      "Most arra lenne szükségem, hogy pihenjek egy kicsit.",
+      "Nem kell rögtön megoldanom mindent. Holnap is visszatérhetek rá."
+    ],
+    "related": [
+      {
+        "id": "resource-2",
+        "title": "Önegyüttérzés a klinikai gyakorlatban"
+      },
+      {
+        "id": "resource-3",
+        "title": "Az önmagunk iránti együttérzés és a korai maladaptív sémák kapcsolata"
+      }
+    ],
+    "preview": "Próbáld meg ugyanezt a hangot magad felé is használni."
+  },
+  {
+    "id": "sort-feeling-and-reaction",
+    "title": "Érzés vagy reakció?",
+    "categories": [
+      "reflection"
+    ],
+    "metadata": {
+      "category": "önismeret",
+      "duration": "3–5 perc",
+      "format": "egyéni"
+    },
+    "fields": [],
+    "preview": "Válogasd szét a példákat aszerint, hogy belső élményt vagy reakciót írnak le.",
+    "related": [
+      {
+        "id": "resource-1",
+        "title": "Érzelemszabályozás elmélete"
+      }
+    ]
+  },
+  {
+    "id": "request-or-demand",
+    "title": "Hogyan fogalmazzak meg egy kérést?",
+    "categories": [
+      "communication"
+    ],
+    "metadata": {
+      "category": "kommunikáció",
+      "duration": "5–10 perc",
+      "format": "egyéni, majd közös beszélgetés"
+    },
+    "fields": [
+      "Mit szeretnék kérni?",
+      "Milyen szükséglet van a kérés mögött?",
+      "Hogyan fogalmazhatom meg világosan, fenyegetés nélkül?",
+      "Mit teszek, ha a másik nemet mond?"
+    ],
+    "examples": [
+      "Szeretnék előre egyeztetni egy közös estét.",
+      "A közös idő kiszámíthatósága fontos nekem.",
+      "Jó lenne keddre vagy csütörtökre megbeszélnünk egy vacsorát. Neked melyik fér bele?",
+      "Megkérdezem, hogy másik nap jobb lenne-e neki."
+    ],
+    "preview": "Kérésként megfogalmazva a másiknak marad lehetősége válaszolni és egyeztetni.",
+    "related": [
+      {
+        "id": "resource-5",
+        "title": "A jól működő párkapcsolat"
+      }
+    ]
+  },
+  {
+    "id": "design-a-ritual",
+    "title": "Biztonságot adó rituálé tervezése",
+    "topics": [
+      {
+        "id": "together",
+        "title": "Közös kapcsolati rituálék és beszélgetések"
+      }
+    ],
+    "categories": [
+      "rituals"
+    ],
+    "metadata": {
+      "category": "kapcsolati rituálé",
+      "duration": "10 perc",
+      "format": "közös"
+    },
+    "fields": [
+      "Milyen helyzetben lenne erre szükségünk?",
+      "Milyen gesztus adna biztonságot?",
+      "Mindkettőnk számára kényelmes és vállalható?",
+      "Nem válik ellenőrzéssé vagy kötelező jelentkezéssé?",
+      "Mikor nézünk rá újra, hogy működik-e?"
+    ],
+    "examples": [
+      "Ha valamelyikünk több napra elutazik.",
+      "Jólesne egy rövid esti üzenet, amikor mindkettőnknek belefér.",
+      "Kipróbálhatjuk, ha mindketten szívesen vállaljuk.",
+      "Egy kihagyott üzenet miatt nem kérünk magyarázatot.",
+      "A következő hétvégén megbeszéljük, jól esett-e mindkettőnknek."
+    ],
+    "preview": "Egy apró, előre egyeztetett gesztus segíthet átvészelni egy nehéz időszakot.",
+    "related": [
+      {
+        "id": "resource-5",
+        "title": "A jól működő párkapcsolat"
+      }
+    ]
+  },
+  {
+    "id": "partner-jealous",
+    "title": "Amikor a partnerem féltékeny",
+    "topics": [
+      {
+        "id": "when-partner-is-jealous",
+        "title": "Ha a partnerem féltékeny"
+      }
+    ],
+    "categories": [
+      "communication"
+    ],
+    "metadata": {
+      "category": "kommunikáció",
+      "duration": "5–10 perc",
+      "format": "egyéni felkészülés vagy szerepjáték"
+    },
+    "fields": [
+      "Meghallgattam a másikat anélkül, hogy rögtön kijavítottam volna?",
+      "Világosan elmondtam, mit tudok vállalni?",
+      "Megtartottam a saját határaimat?"
+    ],
+    "related": [
+      {
+        "id": "resource-5",
+        "title": "A jól működő párkapcsolat"
+      }
+    ],
+    "preview": "Világosan elmondtam, mit tudok vállalni?",
+    "examples": [
+      "Eleinte magyarázni akartam, miért késtem. Aztán megkérdeztem, jól értem-e, hogy az elmaradt üzenet volt neki a legnehezebb.",
+      "Azt tudom vállalni, hogy szólok, ha a közös tervünk megváltozik. Megkérdeztem, hogy ez segítene-e neki.",
+      "Elmondtam, hogy szívesen beszélek arról, mi történt, de a telefonom üzeneteit szeretném megtartani magamnak."
+    ]
+  }
+]

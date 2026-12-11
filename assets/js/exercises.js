@@ -1,3 +1,4 @@
+import { copy } from './site-copy.js';
 import './exercise-tabs.js';
 import { createAnswerActions, createAnswerBubble } from './answer-editor.js';
 import { clearAnswerCard, editAnswer, getAnswers, notifyAnswers, observeAnswers, saveExercise } from './reflection-storage.js';
@@ -41,10 +42,10 @@ for (const button of document.querySelectorAll('.save-exercise-answers')) {
     clear.hidden = !fields.some((field) => field.value.length) && !savedValues.some(Boolean);
     button.disabled = !complete;
     exercise.classList.toggle('is-complete', complete);
-    indicator.setAttribute('aria-label', complete ? 'Befejezve' : 'Nincs befejezve');
+    indicator.setAttribute('aria-label', complete ? copy.complete : copy.incomplete);
     button.textContent = button.disabled
-      ? 'A mentéshez válaszolj minden kérdésre'
-      : 'Válaszaim mentése';
+      ? copy.saveBlocked
+      : copy.saveAnswers;
   }
 
   const editors = fields.map((field, index) => {
@@ -93,7 +94,7 @@ for (const button of document.querySelectorAll('.save-exercise-answers')) {
     });
     remove.addEventListener('click', () => {
       if (savedValues[index] && !editAnswer({ card: exercise.id, route: 'exercises', id: index + 1 }, '')) {
-        status.textContent = 'A böngésző nem tudta törölni a választ.';
+        status.textContent = copy.removeAnswerError;
         return;
       }
       field.value = '';
@@ -131,11 +132,11 @@ for (const button of document.querySelectorAll('.save-exercise-answers')) {
 
   clear.addEventListener('click', () => {
     if (!clearAnswerCard({ card: exercise.id, route: 'exercises' })) {
-      status.textContent = 'A böngésző nem tudta törölni a kártya válaszait.';
+      status.textContent = copy.clearExerciseError;
       return;
     }
     for (const field of fields) field.value = '';
-    status.textContent = 'A kártya válaszait törölted.';
+    status.textContent = copy.cardCleared;
     notifyAnswers();
     fields[0]?.focus({ preventScroll: true });
   });
@@ -154,7 +155,7 @@ for (const button of document.querySelectorAll('.save-exercise-answers')) {
       notifyAnswers();
       answersLink.focus({ preventScroll: true });
       updateReviews();
-    } else status.textContent = 'A böngésző nem tudta menteni a válaszokat.';
+    } else status.textContent = copy.saveError;
   });
 }
 

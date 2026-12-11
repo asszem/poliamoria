@@ -1,19 +1,21 @@
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const escape = (text) => text.replace(/[&<>"']/g, (character) => entities[character]);
+const characters = Object.fromEntries(Object.entries(entities).map(([character, entity]) => [entity, character]));
+export const unescape = (text) => text.replace(/&(amp|lt|gt|quot|#39);/g, (entity) => characters[entity]);
 
 const cardIcon = '<span class="card-icon" aria-hidden="true"></span>';
 
-export function renderExercises(exercises, sources, resources) {
+export function renderExercises(exercises, sources, resources, copy) {
   const resourceUrls = new Map(resources.map(({ id, url }) => [id, url]));
   const cards = exercises.map(({ id, title, metadata, preview, body, fields, examples = [], related = [], topics = [] }) => {
     const fieldMarkup = fields.map((prompt, index) =>
       `<label class="answer-field"><span>${escape(prompt)}</span><textarea rows="3" autocomplete="off" placeholder="${escape(examples[index])}"></textarea></label>`
     ).join('\n');
     const saveControls = fields.length ? `
-      <button type="button" class="save-exercise-answers" disabled hidden>A mentéshez válaszolj minden kérdésre</button>
-      <p class="exercise-saved" role="status" hidden>A válaszokat megtalálod a <a href="#my-answers">Válaszaim</a> menüben.</p>
+      <button type="button" class="save-exercise-answers" disabled hidden>${escape(copy.saveBlocked)}</button>
+      <p class="exercise-saved" role="status" hidden>${escape(copy.savedBeforeLink)} <a href="#my-answers">${escape(copy.myAnswers)}</a> ${escape(copy.savedAfterLink)}</p>
       <div class="exercise-clear-row">
-        <button class="reflection-clear exercise-clear" type="button" hidden>Válaszok törlése ezen a kártyán</button>
+        <button class="reflection-clear exercise-clear" type="button" hidden>${escape(copy.clearCard)}</button>
       </div>
       <p class="copy-status" role="status"></p>` : '';
     const content = body.replace('<!-- fields -->', () => fieldMarkup);
@@ -33,8 +35,8 @@ export function renderExercises(exercises, sources, resources) {
       </div>`;
     const references = `
       <div class="related-card-links">
-        ${relatedBlock('information', 'Kapcsolódó témák', topicLinks.map((link) => linkMarkup(link)))}
-        ${relatedBlock('resource', 'Kapcsolódó elmélet', theoryLinks.map((link) => linkMarkup(link, resourceUrls.get(link.id))))}
+        ${relatedBlock('information', escape(copy.relatedTopics), topicLinks.map((link) => linkMarkup(link)))}
+        ${relatedBlock('resource', escape(copy.relatedTheory), theoryLinks.map((link) => linkMarkup(link, resourceUrls.get(link.id))))}
       </div>`;
     const relatedLinks = otherLinks.length ? `<ul class="related-links">${otherLinks.map((link) =>
       `<li>${linkMarkup(link)}</li>`).join('')}</ul>` : '';
@@ -42,10 +44,10 @@ export function renderExercises(exercises, sources, resources) {
     return `<details class="exercise" data-card-type="exercise" id="${escape(id)}">
       <summary>
         <h2>
-          <span class="reflection-label">Gyakorlat</span>
+          <span class="reflection-label">${escape(copy.exerciseLabel)}</span>
           <span class="exercise-title-row">
             <span class="exercise-title">${escape(title)}</span>
-            <span class="card-icon exercise-completion" role="img" aria-label="Nincs befejezve"></span>
+            <span class="card-icon exercise-completion" role="img" aria-label="${escape(copy.incomplete)}"></span>
           </span>
           <span class="exercise-meta">${caption}</span>
           <span class="exercise-purpose">${escape(preview)}</span>
@@ -58,15 +60,15 @@ export function renderExercises(exercises, sources, resources) {
   return `<div class="exercise-list">${cards.join('\n')}</div>`;
 }
 
-export function renderQuestions(groups) {
+export function renderQuestions(groups, copy) {
   const cards = groups.map(({ id, title, questions, examples }, position) =>
     `<details class="reflection-card" data-card-type="reflection" id="${escape(id)}" style="--reflection-position: ${position + 1}">
-      <summary>${cardIcon}<span class="reflection-label">Önismereti kérdések</span><strong>${escape(title)}</strong></summary>
+      <summary>${cardIcon}<span class="reflection-label">${escape(copy.reflectionLabel)}</span><strong>${escape(title)}</strong></summary>
       <div class="reflection-body">
         <p class="reflection-status" role="status"></p>
         ${questions.map((question, index) => `<label class="answer-field"><span>${escape(question)}</span><textarea rows="3" data-reflection-answer="${index + 1}" autocomplete="off" placeholder="${escape(examples[index])}"></textarea></label>`).join('\n')}
         <div class="reflection-actions">
-          <button class="reflection-clear" type="button" hidden>Válaszok törlése ezen a kártyán</button>
+          <button class="reflection-clear" type="button" hidden>${escape(copy.clearCard)}</button>
         </div>
       </div>
     </details>`
@@ -76,7 +78,7 @@ export function renderQuestions(groups) {
   return `<div class="reflection-grid">${columns.join('\n')}</div>`;
 }
 
-export function renderResources(resources) {
+export function renderResources(resources, copy) {
   return `<div class="resource-list">${resources.map((resource) => {
     const [author, ...titleParts] = resource.title.split(' – ');
     const title = titleParts.join(' – ');
@@ -86,7 +88,7 @@ export function renderResources(resources) {
       <p class="resource-type">${title ? escape(author) + ' · ' : ''}${escape(resource.type)}</p>
       <p>${escape(resource.summary)}</p>
       <p class="tag">${escape(resource.topics)}</p>
-      <div><a class="resource-link" href="${escape(resource.url)}" aria-label="Forrás megnyitása: ${escape(resource.title)}">Forrás megnyitása <span aria-hidden="true">↗</span></a></div>
+      <div><a class="resource-link" href="${escape(resource.url)}" aria-label="${escape(copy.openResource)}: ${escape(resource.title)}">${escape(copy.openResource)} <span aria-hidden="true">↗</span></a></div>
     </article>`;
   }).join('\n')}</div>`;
 }

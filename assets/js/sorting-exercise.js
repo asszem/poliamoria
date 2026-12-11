@@ -1,3 +1,4 @@
+import { copy, message } from './site-copy.js';
 const exercise = document.querySelector('.sorting-exercise');
 const pool = exercise.querySelector('.sort-pool');
 const cards = [...pool.querySelectorAll('.sort-card')];
@@ -9,7 +10,7 @@ const indicator = card.querySelector('.exercise-completion');
 
 function setCompletion(complete) {
   card.classList.toggle('is-complete', complete);
-  indicator.setAttribute('aria-label', complete ? 'Befejezve' : 'Nincs befejezve');
+  indicator.setAttribute('aria-label', complete ? copy.complete : copy.incomplete);
 }
 let selected = null;
 let dragged = null;
@@ -27,11 +28,11 @@ function report(message, result) {
 
 function place(card, zone, moveFocus) {
   if (!card) {
-    report('Először válassz ki egy példát.', '');
+    report(copy.sortingSelect, '');
     return;
   }
   if (card.dataset.category !== zone.dataset.zone) {
-    report(`Nem helyes: „${card.textContent}” — próbáld meg a másik kategóriát.`, 'incorrect');
+    report(message(copy.sortingIncorrect, { example: card.textContent }), 'incorrect');
     return;
   }
 
@@ -42,7 +43,7 @@ function place(card, zone, moveFocus) {
   zone.querySelector('.sort-matches').append(match);
   reset.hidden = false;
   const remaining = cards.find((item) => !item.hidden);
-  report(remaining ? `Helyes: „${card.textContent}”` : 'Helyes! Minden példát besoroltál.', 'correct');
+  report(remaining ? message(copy.sortingCorrect, { example: card.textContent }) : copy.sortingDone, 'correct');
   setCompletion(!remaining);
   if (moveFocus) (remaining ?? reset).focus();
 }

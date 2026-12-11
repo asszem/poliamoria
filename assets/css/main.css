@@ -1,9 +1,15 @@
 body {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
   background: var(--bg);
   color: var(--ink);
   font: var(--body-size)/var(--body-leading) var(--font-body);
   overflow-wrap: anywhere;
 }
+
+main { flex: 1 0 auto; }
 
 a {
   color: var(--accent);

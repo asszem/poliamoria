@@ -1,7 +1,8 @@
+import { copy } from './site-copy.js';
 export function createAnswerActions() {
   const actions = document.createElement('div');
   actions.className = 'answer-editor-actions';
-  const [done, cancel, remove] = ['Kész', 'Mégse', 'Válasz törlése'].map((label) => {
+  const [done, cancel, remove] = [copy.done, copy.cancel, copy.removeAnswer].map((label) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = label;

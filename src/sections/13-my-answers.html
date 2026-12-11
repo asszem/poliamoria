@@ -1,32 +1,32 @@
 <section id="my-answers">
-  <h2>Válaszaim</h2>
-  <p>Itt találod az önismereti kérdésekre és a gyakorlatokra adott válaszaidat. A szerkesztéshez kattints a válasz szövegére.</p>
-  <div class="answers-tabs" role="group" aria-label="Válaszok típusa">
-    <button type="button" data-answers-view="reflection" aria-pressed="true">Mi a féltékenység?</button>
-    <button type="button" id="exercise-answers" data-answers-view="exercises" aria-pressed="false">Gyakorlatválaszok</button>
+  <h2>{{my-answers.heading-1}}</h2>
+  <p>{{my-answers.paragraph-1}}</p>
+  <div class="answers-tabs" role="group" aria-label="{{my-answers.aria-label-1}}">
+    <button type="button" data-answers-view="reflection" aria-pressed="true">{{my-answers.button-1}}</button>
+    <button type="button" id="exercise-answers" data-answers-view="exercises" aria-pressed="false">{{exercise-answers.button-1}}</button>
   </div>
   <div class="answers-layout">
     <div>
-      <p class="answers-empty">Itt jelennek meg az önismereti válaszaid, miután a Kész gombbal mentetted őket.</p>
+      <p class="answers-empty">{{my-answers.paragraph-2}}</p>
       <div class="answers-groups"></div>
     </div>
     <aside class="answers-summary" aria-labelledby="answers-summary-title">
-      <h3 id="answers-summary-title">Összesítés</h3>
+      <h3 id="answers-summary-title">{{answers-summary-title.heading-1}}</h3>
       <p class="answers-count"></p>
-      <progress class="answers-progress" aria-label="Megválaszolt kérdések" hidden></progress>
-      <button class="answers-proceed" type="button" disabled>Tovább az értékeléshez</button>
-      <p class="answers-note">Az értékelés még nem érhető el.</p>
-      <a class="answers-return" href="#understanding">Vissza az önismereti kérdésekhez</a>
-      <button class="answers-clear" type="button" hidden>Összes válaszom törlése</button>
+      <progress class="answers-progress" aria-label="{{my-answers.aria-label-2}}" hidden></progress>
+      <button class="answers-proceed" type="button" disabled>{{my-answers.button-2}}</button>
+      <p class="answers-note">{{my-answers.paragraph-3}}</p>
+      <a class="answers-return" href="{{my-answers.href-1}}">{{my-answers.link-label-1}}</a>
+      <button class="answers-clear" type="button" hidden>{{my-answers.button-3}}</button>
       <p class="answers-status" role="status"></p>
     </aside>
   </div>
   <dialog id="clear-answers-confirmation" class="answers-dialog" aria-labelledby="clear-answers-title">
-    <h3 id="clear-answers-title">Törlöd az összes válaszodat?</h3>
-    <p>A mentett önismereti és gyakorlatválaszaid is törlődnek ebből a böngészőből.</p>
+    <h3 id="clear-answers-title">{{clear-answers-title.heading-1}}</h3>
+    <p>{{clear-answers-confirmation.paragraph-1}}</p>
     <form method="dialog" class="answers-heading">
-      <button value="cancel" autofocus>Mégse</button>
-      <button value="clear">Válaszok törlése</button>
+      <button value="cancel" autofocus>{{clear-answers-confirmation.button-1}}</button>
+      <button value="clear">{{clear-answers-confirmation.button-2}}</button>
     </form>
   </dialog>
 </section>

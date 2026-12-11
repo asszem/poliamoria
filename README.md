@@ -5,11 +5,29 @@ Run `./run-local.sh` from the repository root, then open
 the site into `dist/` and serves it on loopback. Run `node scripts/build.mjs`
 after editing to refresh the output while the server is running.
 
-The site uses Hungarian copy from the
-[content specification](docs/specification/feltekenyseg-weboldal-tartalmi-specifikacio.md).
-Edit the section fragments in `src/sections/` or the content records in
-`src/data/`. The build generates the homepage at `dist/index.html` and puts
-each topic in its own directory, such as `dist/exercises/index.html`.
+## Edit the site content
+
+Edit the Hungarian copy in [`content/`](content/). The
+[content specification](docs/specification/feltekenyseg-weboldal-tartalmi-specifikacio.md)
+provides editorial background.
+
+| File or folder | What to edit |
+|---|---|
+| `content/pages/*.json` | Page titles, introductions, cards, warnings, and embedded questions. Start with `10-about.json` for the **Rólam** page |
+| `content/exercise-bodies/*.json` | Exercise instructions, examples, and sorting cards, one file per exercise |
+| `content/exercises.json` | Exercise titles, durations, prompts, sample answers, and related links |
+| `content/questions.json` | Standalone self-knowledge question groups and sample answers |
+| `content/resources.json` | Resource titles, descriptions, and URLs |
+| `content/journey.json` | Header labels and guide chapter order |
+| `content/site-copy.json` | Header and footer text, update date, metadata, buttons, status messages, and accessible labels |
+
+Edit the JSON values. Keep the keys, existing IDs, question order, and tokens
+such as `{answered}` and `{total}`. Pair each prompt with a sample answer in
+the same position. Some passages have separate values for emphasized words or
+links. The HTML templates in `src/` control those placements.
+
+Run `node scripts/build.mjs` after saving your changes. The generated
+homepage is `dist/index.html`, with each topic in its own subdirectory.
 
 ## Release
 
@@ -23,10 +41,10 @@ Follow the run in the repository's Actions tab.
 
 Before each publication, recheck the resource links and the audience, hours,
 and contact channels for the support providers against their official pages.
-Record the actual review date in the footer. The last review was
+Update the displayed footer date in `content/site-copy.json`. The last source review was
 December 10, 2026. All public HTTPS links returned HTTP 200 on that date.
 
-The Hungarian imprint in `src/sections/11-imprint.html` contains the contact
+The Hungarian imprint in `content/pages/11-imprint.json` contains the contact
 details approved by the site owner. The deployment workflow checks that the
 imprint fragment exists before publishing.
 
@@ -35,7 +53,7 @@ imprint fragment exists before publishing.
 Run `node scripts/build.mjs` followed by `node tests/guide-build.test.mjs`
 for the guide build regression checks.
 
-`configuration/journey.json` sets the chapter order and labels for the menus,
+`content/journey.json` sets the chapter order and labels for the menus,
 homepage start link, and previous/next links. Set `showInMenu` to `false` to omit a chapter from the header menu while keeping it in the guide sequence. The build rejects duplicate or unknown
 chapter IDs and empty labels. Keep existing section IDs stable for bookmarks.
 The `exercises/` page includes the self-knowledge questions and shared

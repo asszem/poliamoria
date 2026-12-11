@@ -429,7 +429,7 @@ Preserve the current lightweight architecture and project conventions.
 - `assets/css/reset.css` — retain a small reset; add only necessary foundation rules.
 - `index.html` — update the header/navigation structure and semantic metadata while preserving the static entry point and skip link.
 - `src/sections/01-home.html` — refine hero hierarchy and move secondary content into clearer positions.
-- `src/sections/02-understanding.html` through `11-imprint.html` — add only the structural classes/hooks required for the new component system; preserve content and IDs.
+- `src/sections/02-understanding.json` through `11-imprint.html` — add only the structural classes/hooks required for the new component system; preserve content and IDs.
 - `assets/js/exercises.js` — update only where needed for the redesigned filter, menu, active nav and status behaviour.
 - `scripts/build.mjs` and `scripts/render-content.mjs` — avoid unnecessary changes; preserve build-time generation and static output.
 

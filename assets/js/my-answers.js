@@ -1,3 +1,4 @@
+import { copy, message } from './site-copy.js';
 import { afterEditorExit, createAnswerActions, createAnswerBubble } from './answer-editor.js';
 import { clearAnswerCard, clearAnswers, collect, getAnswers, notifyAnswers, observeAnswers, editAnswer } from './reflection-storage.js';
 
@@ -60,7 +61,7 @@ function createAnswer({ card, route, id, question, answer, title }) {
       const ready = !isNew || route === 'exercises' || !prompts ||
         collect(card, route, prompts.map((question, index) => ({ id: index + 1, question })));
       if (value !== answer && (!ready || !editAnswer({ card, route, id, question, title }, value))) {
-        status.textContent = 'A böngésző nem tudta menteni a választ.';
+        status.textContent = copy.saveAnswerError;
         return;
       }
       closed = true;
@@ -103,11 +104,11 @@ function renderAnswers() {
   const exerciseView = view === 'exercises';
   const empty = page.querySelector('.answers-empty');
   empty.hidden = answers.length > 0;
-  empty.textContent = exerciseView ? 'Még nincs mentett gyakorlatválasz.' : 'Még nincs mentett önismereti válasz.';
+  empty.textContent = exerciseView ? copy.emptyExercises : copy.emptyReflection;
   const returnLink = page.querySelector('.answers-return');
   returnLink.href = exerciseView ? '../exercises/' : '../understanding/';
-  returnLink.textContent = exerciseView ? 'Vissza a gyakorlatokhoz' : 'Vissza az önismereti kérdésekhez';
-  page.querySelector('.answers-count').textContent = exerciseView ? `${answers.length} mentett gyakorlatválasz` : `${answers.length} / ${total} kérdés megválaszolva`;
+  returnLink.textContent = exerciseView ? copy.backToExercises : copy.backToReflection;
+  page.querySelector('.answers-count').textContent = exerciseView ? message(copy.exerciseAnswerCount, { answers: answers.length }) : message(copy.reflectionAnswerCount, { answers: answers.length, total });
   const progress = page.querySelector('.answers-progress');
   progress.max = total || 1;
   progress.value = answers.length;
@@ -143,21 +144,21 @@ function renderAnswers() {
       const sourceRoute = answer.route === 'reflection' ? 'exercises' : answer.route;
       source.href = new URL(`../../${sourceRoute}/#${card}`, import.meta.url).href;
       source.className = 'answers-jump';
-      source.textContent = 'Ugrás a kártyához';
-      const name = exerciseView ? answer.title : titles[card] ?? 'Önismereti kérdések';
-      source.setAttribute('aria-label', `Ugrás a kártyához: ${name}`);
+      source.textContent = copy.jumpToCard;
+      const name = exerciseView ? answer.title : titles[card] ?? copy.reflectionLabel;
+      source.setAttribute('aria-label', message(copy.jumpToNamedCard, { name }));
       title.textContent = sections[card] ? `${sections[card]}. ${name}` : name;
       const answeredCount = allAnswers.filter((entry) => entry.card === card).length;
       const questionCount = catalog[card]?.prompts.length ?? answeredCount;
       const count = document.createElement('span');
       count.className = 'reflection-count';
-      count.textContent = `${answeredCount} / ${questionCount} megválaszolva`;
+      count.textContent = message(copy.cardAnswerCount, { answered: answeredCount, total: questionCount });
       title.append(count, source);
       list.className = 'answers-list';
       const clearCard = document.createElement('button');
       clearCard.type = 'button';
       clearCard.className = 'reflection-clear answers-card-clear';
-      clearCard.textContent = 'A kártya összes válaszának törlése';
+      clearCard.textContent = copy.clearGroup;
       clearCard.addEventListener('click', () => openClearConfirmation(answer));
       group.append(title, list);
       const actions = document.createElement('div');
@@ -165,7 +166,7 @@ function renderAnswers() {
       const toggle = document.createElement('button');
       toggle.type = 'button';
       toggle.className = 'answers-show-unanswered';
-      toggle.textContent = 'Megválaszolatlan kérdések megjelenítése';
+      toggle.textContent = copy.showUnanswered;
       toggle.setAttribute('aria-pressed', String(expandedQuestions.has(card)));
       toggle.disabled = !expandedQuestions.has(card) && answeredCount >= questionCount;
       toggle.addEventListener('click', () => {
@@ -186,10 +187,10 @@ function renderAnswers() {
 function openClearConfirmation(answer = null) {
   cardToClear = answer;
   const dialog = page.querySelector('#clear-answers-confirmation');
-  dialog.querySelector('h2').textContent = answer ? 'Törlöd a kártya összes válaszát?' : 'Törlöd az összes válaszodat?';
+  dialog.querySelector('h2').textContent = answer ? copy.confirmClearGroup : copy.confirmClearAll;
   dialog.querySelector('p').textContent = answer
-    ? 'A kártya mentett válaszai törlődnek ebből a böngészőből.'
-    : 'A mentett önismereti és gyakorlatválaszaid törlődnek ebből a böngészőből.';
+    ? copy.clearGroupDescription
+    : copy.clearAllDescription;
   dialog.showModal();
 }
 
@@ -215,10 +216,10 @@ if (page) {
     if (removed) {
       if (cardToClear) expandedQuestions.delete(cardToClear.card);
       else expandedQuestions.clear();
-      status.textContent = cardToClear ? 'A kártya válaszait törölted.' : 'A válaszaid törölve.';
+      status.textContent = cardToClear ? copy.cardCleared : copy.answersCleared;
       notifyAnswers();
       clear.focus({ preventScroll: true });
-    } else status.textContent = 'A böngésző nem tudta törölni a válaszokat.';
+    } else status.textContent = copy.clearAnswersError;
   });
 }
 
