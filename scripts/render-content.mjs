@@ -77,7 +77,7 @@ export function renderExercises(exercises, actions) {
 
 export function renderQuestions(groups) {
   return `<div class="question-list">${groups.map(({ title, questions }) =>
-    `<details data-card-type="reflection"><summary>${cardIcon}${escape(title)}</summary><ul>${questions.map((question) =>
+    `<details data-card-type="reflection" open><summary>${cardIcon}${escape(title)}</summary><ul>${questions.map((question) =>
       `<li>${escape(question)}</li>`).join('')}</ul></details>`
   ).join('\n')}</div>`;
 }

@@ -32,30 +32,38 @@ test('each exercise answer control has a suggestion and the plan has a jump link
   assert.match(page, /id="exercise-plan"/);
 });
 
-test('the opening chapter separates the example from three optional reflection cards', async () => {
+test('each information card has an optional reflection card', async () => {
   const page = await read('dist/understanding/index.html');
-  assert.match(page, /id="jealousy-example"[\s\S]*?<\/article>\s*<aside class="privacy-note reflection-intro"[\s\S]*?<\/aside>\s*<details class="reflection-card" data-card-type="reflection" id="first-feelings"/);
-  const cards = [...page.matchAll(/<details class="reflection-card" data-card-type="reflection" id="([^"]+)">([\s\S]*?)<\/details>/g)];
-  assert.equal(cards.length, 3);
+  assert.match(page, /<aside class="privacy-note reflection-intro"[\s\S]*?Értem<\/button>\s*<\/aside>\s*<h1 tabindex="-1">A féltékenység megértése<\/h1>\s*<div class="reflection-pair">\s*<article id="jealousy-introduction"[\s\S]*?id="jealousy-example"[\s\S]*?<\/article>\s*<details class="reflection-card" data-card-type="reflection" id="first-feelings"/);
+  assert.equal([...page.matchAll(/class="reflection-pair"/g)].length, 6);
+  const cards = [...page.matchAll(/<details class="reflection-card" data-card-type="reflection" id="([^"]+)" open>([\s\S]*?)<\/details>/g)];
+  assert.equal(cards.length, 6);
   for (const [, id, body] of cards) {
     const keys = [...body.matchAll(/data-reflection-answer="([^"]+)"/g)].map(([, key]) => key);
-    assert.equal(keys.length, 4, id);
+    assert.ok(keys.length >= 3, id);
     assert.equal(new Set(keys).size, keys.length, id);
     assert.equal([...body.matchAll(/placeholder="Példa: [^"]+"/g)].length, keys.length, id);
-    assert.match(body, /class="reflection-continue"/, id);
+    assert.doesNotMatch(body, /class="reflection-continue"/, id);
+    assert.match(body, /class="reflection-clear"/, id);
   }
   assert.match(page, /src="..\/assets\/js\/reflection-cards\.js"/);
 });
 
-test('My Answers and its confirmation are available across the guide', async () => {
-  for (const path of ['dist/index.html', 'dist/understanding/index.html', 'dist/exercises/index.html']) {
+test('My Answers has a dedicated page and a link from every chapter', async () => {
+  for (const [path, destination] of [
+    ['dist/index.html', './my-answers/'],
+    ['dist/understanding/index.html', '../my-answers/'],
+    ['dist/exercises/index.html', '../my-answers/'],
+  ]) {
     const page = await read(path);
-    assert.match(page, /id="my-answers-toggle"/);
-    assert.match(page, /<dialog id="my-answers"/);
+    assert.ok(page.includes(`id="my-answers-link" href="${destination}"`));
     assert.match(page, /"first-feelings":"Az első érzéseim"/);
-    assert.match(page, /<dialog id="clear-answers-confirmation"/);
-    assert.match(page, /<form method="dialog"/);
   }
+  const page = await read('dist/my-answers/index.html');
+  assert.match(page, /<section id="my-answers">/);
+  assert.match(page, /<div class="answers-groups">/);
+  assert.match(page, /<aside class="answers-summary"/);
+  assert.match(page, /<dialog id="clear-answers-confirmation"/);
 });
 
 test('the guide renders an icon and semantic type for each card family', async () => {
@@ -66,4 +74,31 @@ test('the guide renders an icon and semantic type for each card family', async (
     const page = await read(`dist/${route}/index.html`);
     assert.match(page, new RegExp(`data-card-type="${type}"[^>]*>[\\s\\S]*?class="card-icon" aria-hidden="true"`));
   }
+});
+
+test('each information card ends with an exercise and theory block', async () => {
+  const page = await read('dist/understanding/index.html');
+  const cards = [...page.matchAll(/<article\b[^>]*data-card-type="information"[^>]*>([\s\S]*?)<\/article>/g)];
+  assert.ok(cards.length > 0);
+  for (const [, body] of cards) {
+    assert.match(body, /<div class="related-card-links">[\s\S]*?data-card-type="exercise"[\s\S]*?href="\.\.\/exercises\/#/);
+    assert.match(body, /data-card-type="resource"[\s\S]*?href="\.\.\/resources\/#.*[\s\S]*?<\/div>\s*$/);
+  }
+});
+
+test('sorting has its own exercise card, linked alongside the request exercise', async () => {
+  const page = await read('dist/exercises/index.html');
+  assert.match(page, /data-card-type="exercise" id="sort-feeling-and-reaction"/);
+  assert.match(page, /Hogyan fogalmazzak meg egy kérést\?/);
+  assert.equal([...page.matchAll(/class="sort-card"/g)].length, 8);
+  assert.match(page, /data-zone="emotion"/);
+  assert.match(page, /data-zone="reaction"/);
+  assert.match(page, /class="sort-feedback" role="status"/);
+
+  const chapter = await read('dist/understanding/index.html');
+  assert.doesNotMatch(chapter, /class="sorting-exercise"/);
+  assert.match(chapter, /exercises\/#sort-feeling-and-reaction/);
+  assert.match(chapter, /exercises\/#request-or-demand/);
+  const reflection = await read('dist/reflection/index.html');
+  assert.match(reflection, /<details data-card-type="reflection" open>/);
 });

@@ -73,16 +73,18 @@ button {
   margin-block-start: var(--space);
 }
 
-.related-card-links a {
+.related-card-links > div {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-xs);
   padding: .55rem .75rem;
   color: var(--ink);
   line-height: 1.4;
 }
 
-.related-card-links a:hover { border-color: var(--type-edge); }
+.related-card-links a { display: block; font-weight: 650; }
+.related-card-links a + a { margin-block-start: var(--space-xs); }
+.related-card-links a:hover { color: var(--ink); }
 .related-card-links .card-icon { flex: none; margin: 0; }
 
 .related-card-label {

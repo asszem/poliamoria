@@ -17,11 +17,13 @@
   --danger-surface: #2a1e20;
   --font-body: "Segoe UI", "Adwaita Sans", system-ui, "Liberation Sans", Arial, sans-serif;
   --font-display: Georgia, Cambria, "Liberation Serif", "Times New Roman", serif;
-  --body-size: clamp(1rem, .96rem + .2vw, 1.125rem);
+  --body-size: 1rem;
+  --body-leading: 1.6;
   --meta-size: .875rem;
-  --title-size: clamp(2.15rem, 1.2rem + 4.5vw, 4.75rem);
-  --chapter-size: clamp(1.85rem, 1.35rem + 2vw, 3rem);
-  --subheading-size: clamp(1.2rem, 1.05rem + .5vw, 1.55rem);
+  --title-size: clamp(2rem, 1.4rem + 2.8vw, 3.75rem);
+  --chapter-size: clamp(1.65rem, 1.35rem + 1.25vw, 2.5rem);
+  --subheading-size: clamp(1.125rem, 1.06rem + .35vw, 1.375rem);
+  --lead-size: clamp(1rem, .97rem + .2vw, 1.125rem);
   --space-xs: .5rem;
   --space: 1rem;
   --card-space: clamp(1rem, 2.5vw, 1.5rem);

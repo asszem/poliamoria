@@ -25,7 +25,7 @@ const siteUrl = 'https://asszem.github.io/poliamoria/';
 const route = (id) => id === home ? '' : `${id}/`;
 const pages = sections.map((section) => {
   const [, id] = section.match(/^<section id="([^"]+)"/);
-  const title = id === home ? siteTitle : section.match(/<h2>([^<]+)<\/h2>/)[1];
+  const title = id === home ? siteTitle : section.match(/<h2\b[^>]*>([^<]+)<\/h2>/)[1];
   return { id, title, section };
 });
 
@@ -51,9 +51,12 @@ for (const page of pages) {
 }
 
 const reflectionTitles = Object.fromEntries(pages.flatMap(({ section }) =>
-  [...section.matchAll(/<details class="reflection-card" data-card-type="reflection" id="([^"]+)">\s*<summary>[^\n]*<strong>([^<]+)<\/strong>/g)]
+  [...section.matchAll(/<details class="reflection-card" data-card-type="reflection" id="([^"]+)" open>\s*<summary>[^\n]*<strong>([^<]+)<\/strong>/g)]
     .map(([, id, title]) => [id, title])));
-const reflectionTitleData = JSON.stringify(reflectionTitles).replaceAll('<', '\\u003c');
+const reflectionTitleData = JSON.stringify({
+  titles: reflectionTitles,
+  total: pages.reduce((count, { section }) => count + [...section.matchAll(/data-reflection-answer=/g)].length, 0),
+}).replaceAll('<', '\\u003c');
 
 const steps = JSON.parse(await read(new URL('configuration/journey.json', root)));
 const ids = new Set(steps.map(({ id }) => id));
@@ -88,6 +91,9 @@ function renderPage(page) {
   <script type="module" src="${prefix}assets/js/reflection-cards.js"></script>` : '')
     .replace('<!-- reflection-titles -->', () =>
       `<script type="application/json" id="reflection-titles">${reflectionTitleData}</script>`)
+    .replace('<!-- sorting-assets -->', page.section.includes('class="sorting-exercise"') ?
+      `<link rel="stylesheet" href="${prefix}assets/css/sorting-exercise.css">
+  <script type="module" src="${prefix}assets/js/sorting-exercise.js"></script>` : '')
     .replace('<!-- sections -->', () => pageContent)
     .replace(/href="#([a-z0-9-]+)"/g, (original, anchor) => {
       if (!anchorPages.has(anchor)) throw new Error(`Unknown anchor: ${anchor}`);

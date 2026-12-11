@@ -59,7 +59,7 @@
 
 :is(.primary-links a, .card-list a):hover { border-color: var(--card-border); background: var(--raised); }
 .scenarios details[open] { border-color: var(--card-border); }
-#understanding > article {
+#understanding > article, .reflection-pair > article {
   max-width: var(--reading-width);
   margin-block-end: var(--space);
   padding: var(--card-space);

@@ -1,0 +1,28 @@
+<section id="my-answers">
+  <h2>Válaszaim</h2>
+  <p>Itt találod az önreflexiós válaszaidat. A szerkesztéshez kattints a válasz szövegére.</p>
+  <div class="answers-layout">
+    <div>
+      <p class="answers-empty">Itt jelennek meg az önreflexiós válaszaid, miután a Kész gombbal mentetted őket.</p>
+      <div class="answers-groups"></div>
+    </div>
+    <aside class="answers-summary" aria-labelledby="answers-summary-title">
+      <h3 id="answers-summary-title">Összesítés</h3>
+      <p class="answers-count"></p>
+      <progress class="answers-progress" aria-label="Megválaszolt kérdések" hidden></progress>
+      <button class="answers-proceed" type="button" disabled>Tovább az értékeléshez</button>
+      <p class="answers-note">Az értékelés még nem érhető el.</p>
+      <a class="answers-return" href="#understanding">Vissza az önreflexiós kérdésekhez</a>
+      <button class="answers-clear" type="button" hidden>Összes válaszom törlése</button>
+      <p class="answers-status" role="status"></p>
+    </aside>
+  </div>
+  <dialog id="clear-answers-confirmation" class="answers-dialog" aria-labelledby="clear-answers-title">
+    <h3 id="clear-answers-title">Törlöd az összes válaszodat?</h3>
+    <p>A mentett válaszaid és a még be nem fejezett önreflexiós válaszok is törlődnek ebből a böngészőből.</p>
+    <form method="dialog" class="answers-heading">
+      <button value="cancel" autofocus>Mégse</button>
+      <button value="clear">Válaszok törlése</button>
+    </form>
+  </dialog>
+</section>

@@ -32,7 +32,7 @@ export function getAnswers() {
       if (!/^[a-z0-9-]+$/.test(card) || !/^[a-z0-9-]+$/.test(route) || !Array.isArray(questions)) continue;
       for (const { id, question } of questions) {
         const answer = load(card + ':answer:' + id);
-        if (answer?.trim()) answers.push({ card, route, question, answer });
+        if (answer?.trim()) answers.push({ card, route, id, question, answer });
       }
     }
   } catch {

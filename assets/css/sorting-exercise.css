@@ -1,0 +1,35 @@
+.sorting-exercise { margin-block: var(--space); }
+
+.sort-zones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+
+.sort-zone {
+  min-width: 0;
+  padding: var(--space-xs);
+  border: 1px dashed var(--control-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.sort-zone.is-over { border-style: solid; border-color: var(--focus); background: var(--raised); }
+.sort-target { width: 100%; color: var(--accent); }
+.sort-matches p { margin: var(--space-xs) 0 0; font-size: var(--meta-size); }
+
+.sort-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-block: var(--space-xs) var(--space);
+}
+
+.sort-card { max-width: 100%; text-align: start; cursor: grab; }
+.sort-card[aria-pressed="true"] { border-color: var(--accent); background: var(--sage-card); }
+.sort-card:active { cursor: grabbing; }
+
+.sort-feedback { margin-block: var(--space-xs); }
+.sort-feedback:empty { margin: 0; }
+.sort-feedback[data-result="correct"] { color: var(--accent); }
+.sort-feedback[data-result="incorrect"] { color: var(--danger); }

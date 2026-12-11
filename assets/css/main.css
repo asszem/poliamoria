@@ -1,7 +1,7 @@
 body {
   background: var(--bg);
   color: var(--ink);
-  font: var(--body-size)/1.7 var(--font-body);
+  font: var(--body-size)/var(--body-leading) var(--font-body);
   overflow-wrap: anywhere;
 }
 
@@ -166,7 +166,7 @@ li + li { margin-block-start: .4em; }
 
 .hero-lead {
   color: var(--muted);
-  font-size: clamp(1.05rem, .95rem + .55vw, 1.23rem);
+  font-size: var(--lead-size);
   margin-block: var(--card-space);
 }
 
@@ -193,7 +193,7 @@ li + li { margin-block-start: .4em; }
   background: var(--raised);
 }
 
-.primary-links strong { font-size: 1.16rem; }
+.primary-links strong { font-size: var(--lead-size); }
 .primary-links span { color: var(--muted); line-height: 1.45; }
 
 .quick-link {
@@ -218,7 +218,7 @@ blockquote {
   padding: var(--space) var(--card-space);
   border-inline-start: .2rem solid var(--accent);
   color: var(--accent);
-  font: 1.25rem/1.5 var(--font-display);
+  font: var(--lead-size)/1.5 var(--font-display);
 }
 
 blockquote p, .card-list p:last-child { margin: 0; }
@@ -351,7 +351,7 @@ summary:hover { color: var(--accent); }
   padding: var(--space) var(--card-space);
 }
 
-.exercise summary h2 { display: inline; font-size: 1.12rem; }
+.exercise summary h2 { display: inline; font-size: var(--subheading-size); }
 .exercise summary .exercise-meta, .exercise-purpose { display: block; margin-block-start: .45rem; }
 .exercise-meta, .exercise-purpose, .resource-type { color: var(--muted); font-size: var(--meta-size); font-weight: 400; }
 

@@ -1,72 +1,113 @@
-import { clearAnswers, getAnswers, notifyAnswers, observeAnswers } from './reflection-storage.js';
+import { clearAnswers, getAnswers, notifyAnswers, observeAnswers, save } from './reflection-storage.js';
 
-const titles = JSON.parse(document.querySelector('#reflection-titles').textContent);
-const trigger = document.querySelector('#my-answers-toggle');
-const panel = document.querySelector('#my-answers');
-const groups = panel.querySelector('.answers-groups');
-const empty = panel.querySelector('.answers-empty');
-const badge = trigger.querySelector('.answers-badge');
-const clear = panel.querySelector('.answers-clear');
-const confirmation = document.querySelector('#clear-answers-confirmation');
-const status = panel.querySelector('.answers-status');
+const { titles, total } = JSON.parse(document.querySelector('#reflection-titles').textContent);
+const badge = document.querySelector('.answers-badge');
+const page = document.querySelector('#my-answers');
+const groups = page?.querySelector('.answers-groups');
+const status = page?.querySelector('.answers-status');
+
+function createAnswer({ card, id, question, answer }) {
+  const item = document.createElement('li');
+  const label = document.createElement('label');
+  label.textContent = question;
+  const response = document.createElement('button');
+  response.type = 'button';
+  response.className = 'answers-response';
+  response.textContent = answer;
+  response.addEventListener('click', () => {
+    const form = document.createElement('form');
+    const field = document.createElement('textarea');
+    field.id = `saved-answer-${card}-${id}`;
+    field.rows = 3;
+    field.value = answer;
+    label.htmlFor = field.id;
+
+    const submit = document.createElement('button');
+    submit.textContent = 'Kész';
+    const cancel = document.createElement('button');
+    cancel.type = 'button';
+    cancel.textContent = 'Mégse';
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = 'Válasz törlése';
+    const actions = document.createElement('div');
+    actions.className = 'answers-edit-actions';
+    actions.append(submit, cancel, remove);
+    form.append(field, actions);
+    remove.addEventListener('click', () => {
+      field.value = '';
+      form.requestSubmit();
+    });
+    response.replaceWith(form);
+    field.focus();
+
+    cancel.addEventListener('click', () => {
+      label.removeAttribute('for');
+      form.replaceWith(response);
+      response.focus();
+    });
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!save(`${card}:answer:${id}`, field.value.trim() ? field.value : '')) {
+        status.textContent = 'A böngésző nem tudta menteni a választ.';
+        return;
+      }
+      status.textContent = 'A változtatást mentettük.';
+      notifyAnswers();
+      (groups.querySelector('.answers-response') ?? page.querySelector('.answers-return')).focus();
+    });
+  });
+  item.append(label, response);
+  return item;
+}
 
 function renderAnswers() {
   const answers = getAnswers();
   badge.textContent = String(answers.length);
   badge.hidden = answers.length === 0;
-  empty.hidden = answers.length > 0;
+  if (!page) return;
+
+  page.querySelector('.answers-empty').hidden = answers.length > 0;
+  page.querySelector('.answers-count').textContent = `${answers.length} / ${total} kérdés megválaszolva`;
+  const progress = page.querySelector('.answers-progress');
+  progress.max = total || 1;
+  progress.value = answers.length;
+  progress.hidden = total === 0;
+
   const byCard = new Map();
-  for (const { card, route, question, answer } of answers) {
+  for (const answer of answers) {
+    const { card } = answer;
     if (!byCard.has(card)) {
       const group = document.createElement('section');
-      const title = document.createElement('h3');
+      const title = document.createElement('h2');
       const list = document.createElement('ul');
-      title.textContent = Object.hasOwn(titles, card) ? titles[card] : 'Önreflexiós kérdések';
+      const source = document.createElement('a');
+      source.href = new URL(`../../${answer.route}/#${card}`, import.meta.url).href;
+      source.textContent = Object.hasOwn(titles, card) ? titles[card] : 'Önreflexiós kérdések';
+      title.append(source);
       list.className = 'answers-list';
       group.append(title, list);
       byCard.set(card, { group, list });
     }
-
-    const item = document.createElement('li');
-    const link = document.createElement('a');
-    const heading = document.createElement('strong');
-    const response = document.createElement('span');
-    link.href = new URL(`../../${route}/#${card}`, import.meta.url).href;
-    heading.textContent = question;
-    response.textContent = answer;
-    link.append(heading, response);
-    item.append(link);
-    byCard.get(card).list.append(item);
+    byCard.get(card).list.append(createAnswer(answer));
   }
   groups.replaceChildren(...Array.from(byCard.values(), ({ group }) => group));
 }
 
-trigger.addEventListener('click', () => {
-  renderAnswers();
-  panel.showModal();
-});
-panel.addEventListener('close', () => trigger.focus({ preventScroll: true }));
-panel.querySelector('.answers-close').addEventListener('click', () => panel.close());
-groups.addEventListener('click', (event) => {
-  const link = event.target.closest('a');
-  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  panel.close();
-  const destination = new URL(link.href);
-  if (destination.pathname === location.pathname) {
-    const card = document.getElementById(destination.hash.slice(1));
-    if (card) card.open = true;
-  }
-});
-clear.addEventListener('click', () => confirmation.showModal());
-confirmation.addEventListener('close', () => {
-  if (confirmation.returnValue !== 'clear') return;
-  confirmation.returnValue = '';
-  if (clearAnswers()) {
-    status.textContent = '';
-    notifyAnswers();
-    panel.close();
-  } else status.textContent = 'A böngésző nem tudta törölni a válaszokat.';
-});
+if (page) {
+  const clear = page.querySelector('.answers-clear');
+  const confirmation = page.querySelector('#clear-answers-confirmation');
+  clear.hidden = false;
+  clear.addEventListener('click', () => confirmation.showModal());
+  confirmation.addEventListener('close', () => {
+    if (confirmation.returnValue !== 'clear') return;
+    confirmation.returnValue = '';
+    if (clearAnswers()) {
+      status.textContent = 'A válaszaid törölve.';
+      notifyAnswers();
+    } else status.textContent = 'A böngésző nem tudta törölni a válaszokat.';
+  });
+}
+
 observeAnswers(renderAnswers);
 renderAnswers();
-trigger.hidden = false;

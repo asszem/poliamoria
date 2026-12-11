@@ -149,8 +149,23 @@
     "preview": "Próbáld meg ugyanezt a hangot magad felé is használni."
   },
   {
+    "id": "sort-feeling-and-reaction",
+    "title": "Érzés vagy reakció?",
+    "categories": [
+      "reflection"
+    ],
+    "metadata": {
+      "category": "önismeret",
+      "duration": "3–5 perc",
+      "format": "egyéni"
+    },
+    "body": "<div class=\"sorting-exercise\" hidden>\n  <p>Húzd a példát az <strong>Érzés</strong> vagy a <strong>Reakció</strong> mezőbe. Úgy is besorolhatod, hogy először kiválasztod a példát, majd a kategóriát.</p>\n  <div class=\"sort-zones\">\n    <div class=\"sort-zone\" data-zone=\"emotion\">\n      <button type=\"button\" class=\"sort-target\">Érzés</button>\n      <div class=\"sort-matches\"></div>\n    </div>\n    <div class=\"sort-zone\" data-zone=\"reaction\">\n      <button type=\"button\" class=\"sort-target\">Reakció</button>\n      <div class=\"sort-matches\"></div>\n    </div>\n  </div>\n  <p class=\"sort-feedback\" role=\"status\"></p>\n  <div class=\"sort-pool\">\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"emotion\">Félek, hogy elveszítem a partnerem.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"reaction\">Megkérem, hogy beszélgessünk a bizonytalanságomról.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"emotion\">Irigységet érzek egy közös élménye miatt.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"reaction\">Megpróbálom megérteni, mire vágyom én is.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"emotion\">Dühös vagyok.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"reaction\">Szünetet kérek, mielőtt bántóan reagálnék.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"emotion\">Szorongok, amikor nem tudom, mikor találkozunk legközelebb.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"reaction\">Közösen egyeztetünk egy számunkra vállalható tervet.</button>\n  </div>\n  <button type=\"button\" class=\"sort-reset\" hidden>Újrakezdés</button>\n</div>\n<details><summary>Példák összevetése</summary><table><thead><tr><th scope=\"col\">Belső élmény</th><th scope=\"col\">Viselkedéses reakció</th></tr></thead><tbody><tr><td>Félek, hogy elveszítem a partnerem.</td><td>Megkérem, hogy beszélgessünk a bizonytalanságomról.</td></tr>\n<tr><td>Irigységet érzek egy közös élménye miatt.</td><td>Megpróbálom megérteni, mire vágyom én is.</td></tr>\n<tr><td>Dühös vagyok.</td><td>Szünetet kérek, mielőtt bántóan reagálnék.</td></tr>\n<tr><td>Szorongok, amikor nem tudom, mikor találkozunk legközelebb.</td><td>Közösen egyeztetünk egy számunkra vállalható tervet.</td></tr></tbody></table></details>",
+    "fields": [],
+    "preview": "Válogasd szét a példákat aszerint, hogy belső élményt vagy reakciót írnak le."
+  },
+  {
     "id": "request-or-demand",
-    "title": "Kérés vagy követelés?",
+    "title": "Hogyan fogalmazzak meg egy kérést?",
     "categories": [
       "communication"
     ],
