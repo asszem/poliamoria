@@ -20,11 +20,17 @@
       <progress class="answers-progress" aria-label="{{my-answers.aria-label-2}}" hidden></progress>
       <div class="answers-summary-actions">
         <button class="answers-section-toggle" type="button" aria-controls="answer-groups" hidden></button>
+        <div class="answers-export-actions" hidden>
+          <button type="button" class="answers-copy">{{my-answers.copy}}</button>
+          <button type="button" class="answers-download">{{my-answers.download}}</button>
+          <button type="button" class="answers-print">{{my-answers.print}}</button>
+        </div>
         <button class="answers-clear" type="button" hidden>{{my-answers.button-3}}</button>
       </div>
       <p class="answers-status" role="status"></p>
     </aside>
   </div>
+  <div class="answers-toast" role="status"></div>
   <dialog id="clear-answers-confirmation" class="answers-dialog" aria-labelledby="clear-answers-title">
     <h3 id="clear-answers-title">{{clear-answers-title.heading-1}}</h3>
     <p>{{clear-answers-confirmation.paragraph-1}}</p>

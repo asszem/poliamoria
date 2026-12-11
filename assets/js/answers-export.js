@@ -1,0 +1,87 @@
+function appendText(parent, tag, text) {
+  const element = parent.ownerDocument.createElement(tag);
+  element.textContent = text;
+  parent.append(element);
+  return element;
+}
+
+export function createAnswerReport(title, cards, unansweredLabel, singleCard = false) {
+  const report = document.implementation.createHTMLDocument(title);
+  report.documentElement.lang = 'hu';
+  const charset = report.createElement('meta');
+  charset.setAttribute('charset', 'utf-8');
+  report.head.prepend(charset);
+  const viewport = report.createElement('meta');
+  viewport.name = 'viewport';
+  viewport.content = 'width=device-width, initial-scale=1';
+  report.head.append(viewport);
+  appendText(report.head, 'style', `
+    body { font: 1rem/1.5 system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; }
+    main { overflow-wrap: anywhere; }
+    section { margin-block: 1.75rem; }
+    .category { margin-block-end: 0; color: #444; }
+    h2 { margin-block-start: 0; }
+    dt { margin-block-start: .8rem; font-weight: 650; }
+    dd { margin-inline-start: 0; white-space: pre-wrap; }
+    .unanswered { color: #555; font-style: italic; }
+    @media print {
+      body { max-width: none; margin: 0; padding: 0; }
+      h1, .category, h2, dt { break-after: avoid; }
+    }
+  `);
+  const main = report.createElement('main');
+  report.body.append(main);
+  appendText(main, 'h1', title);
+  for (const { category, name, questions } of cards) {
+    const section = report.createElement('section');
+    main.append(section);
+    appendText(section, 'p', category).className = 'category';
+    if (!singleCard) appendText(section, 'h2', name);
+    const list = report.createElement('dl');
+    section.append(list);
+    for (const { label, answer } of questions) {
+      appendText(list, 'dt', label);
+      const response = appendText(list, 'dd', answer || unansweredLabel);
+      if (!answer) response.className = 'unanswered';
+    }
+  }
+  return '<!doctype html>\n' + report.documentElement.outerHTML;
+}
+
+export function downloadAnswerReport(html, title) {
+  const filename = title.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'valaszaim';
+  const url = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename + '.html';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export function createPlainTextReport(title, cards, unansweredLabel, singleCard = false) {
+  const sections = cards.map(({ category, name, questions }) => [
+    category,
+    singleCard ? title : name,
+    '',
+    questions.map(({ label, answer }) => `${label}\n${answer || unansweredLabel}`).join('\n\n'),
+  ].join('\n'));
+  return (singleCard ? sections : [title, ...sections]).join('\n\n');
+}
+
+export function printAnswerReport(html) {
+  document.querySelector('.answers-print-frame')?.remove();
+  const frame = document.createElement('iframe');
+  frame.className = 'answers-print-frame';
+  frame.setAttribute('aria-hidden', 'true');
+  frame.tabIndex = -1;
+  frame.srcdoc = html;
+  frame.addEventListener('load', () => {
+    const printWindow = frame.contentWindow;
+    printWindow.addEventListener('afterprint', () => frame.remove(), { once: true });
+    printWindow.print();
+  }, { once: true });
+  document.body.append(frame);
+}

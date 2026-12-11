@@ -65,6 +65,8 @@ test('My Answers has a dedicated page and a link from every chapter', async () =
   assert.match(page, /<section id="my-answers">/);
   assert.match(page, /<div id="answer-groups" class="answers-groups">/);
   assert.match(page, /class="answers-section-toggle" type="button" aria-controls="answer-groups"/);
+  assert.match(page, /<button type="button" class="answers-download">Letöltés<\/button>/);
+  assert.match(page, /<button type="button" class="answers-print">Nyomtatás<\/button>/);
   assert.match(page, /<aside class="answers-summary"/);
   assert.match(page, /<dialog id="clear-answers-confirmation"/);
 });

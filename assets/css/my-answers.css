@@ -57,7 +57,39 @@
   gap: var(--space-xs);
   margin-block-start: var(--space);
 }
+.answers-export-actions:not([hidden]) {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.answers-print-frame {
+  position: fixed;
+  inset: auto 0 0 auto;
+  width: 1px;
+  height: 1px;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
 .answers-status:empty { margin: 0; }
+
+.answers-toast {
+  position: fixed;
+  z-index: 5;
+  inset-block-start: var(--space);
+  inset-inline-end: var(--gutter);
+  max-inline-size: calc(100% - 2 * var(--gutter));
+  pointer-events: none;
+}
+
+.answers-toast:not(:empty) {
+  padding: var(--space-xs) var(--space);
+  border: 1px solid var(--sage-edge);
+  border-radius: var(--control-radius);
+  background: var(--sage-card);
+  color: var(--ink);
+}
 
 .answers-dialog {
   width: min(100% - 2 * var(--gutter), 37rem);
@@ -132,6 +164,11 @@
   flex-wrap: wrap;
   gap: var(--space-xs);
   margin-block-start: var(--space);
+}
+
+.answers-card-actions > .answers-export-actions {
+  margin-inline-start: auto;
+  justify-content: flex-end;
 }
 
 .answers-jump {

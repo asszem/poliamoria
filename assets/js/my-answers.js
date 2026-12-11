@@ -1,5 +1,6 @@
 import { copy, message } from './site-copy.js';
 import { afterEditorExit, createAnswerActions, createAnswerBubble } from './answer-editor.js';
+import { createAnswerReport, createPlainTextReport, downloadAnswerReport, printAnswerReport } from './answers-export.js';
 import { clearAnswerCard, clearAnswers, collect, getAnswers, notifyAnswers, observeAnswers, editAnswer } from './reflection-storage.js';
 
 const { titles, sections, examples, catalog } = JSON.parse(document.querySelector('#reflection-titles').textContent);
@@ -11,6 +12,7 @@ const tabs = [...(page?.querySelectorAll('[data-answers-view]') ?? [])];
 const summarySection = page?.querySelector('.answers-summary-section');
 const summaryLink = summarySection?.querySelector('a');
 const sectionToggle = page?.querySelector('.answers-section-toggle');
+const exportActions = page?.querySelector('.answers-export-actions');
 const clear = page?.querySelector('.answers-clear');
 const clearAllLabel = clear?.textContent;
 
@@ -18,6 +20,7 @@ let cardToClear = null;
 let sectionToClear = null;
 const expandedQuestions = new Set();
 let activeTab = tabs[0];
+let answerToastTimer;
 
 function answerSection({ card, route }) {
   return catalog[card]?.route ?? route;
@@ -28,11 +31,82 @@ function sourceUrl(route, anchor) {
   return new URL(`../../${chapter}/${anchor ? '#' + anchor : ''}`, import.meta.url).href;
 }
 
+function cardName(card, savedTitle) {
+  return catalog[card]?.title ?? savedTitle ?? titles[card] ?? copy.reflectionLabel;
+}
+
+function cardCategory(card, route) {
+  return catalog[card]?.category ?? (route === 'exercises' ? copy.exerciseLabel : copy.reflectionLabel);
+}
+
+function compareCards(a, b) {
+  return (sections[a] ?? Infinity) - (sections[b] ?? Infinity) || a.localeCompare(b);
+}
+
+function questionLabel(card, id, question) {
+  const number = catalog[card]?.numbers?.[id - 1] ?? (sections[card] ? `${sections[card]}.${id}` : '');
+  return number ? `${number}. ${question}` : question;
+}
+
+function exportAnswers(action, selectedCard, render = createAnswerReport) {
+  const view = activeTab.dataset.answersView;
+  const title = selectedCard?.name ??
+    (view === 'all' ? page.querySelector('#answers-summary-title').innerText : activeTab.textContent);
+  // Let an active answer editor finish saving when the export button takes focus.
+  setTimeout(() => {
+    const matchesExport = (card, route) => selectedCard ? card === selectedCard.id : view === 'all' || route === view;
+    const cards = new Map();
+    for (const [card, { route, title, category, prompts }] of Object.entries(catalog)) {
+      if (!matchesExport(card, route)) continue;
+      const questions = new Map(prompts.map((prompt, index) => {
+        const id = index + 1;
+        return [id, { label: questionLabel(card, id, prompt), answer: '' }];
+      }));
+      cards.set(card, { name: title, category, questions });
+    }
+    for (const { card, route, id, question, answer, title } of getAnswers()) {
+      if (!matchesExport(card, answerSection({ card, route }))) continue;
+      if (!cards.has(card)) {
+        cards.set(card, { name: cardName(card, title), category: cardCategory(card, route), questions: new Map() });
+      }
+      const { questions } = cards.get(card);
+      const label = question ? questionLabel(card, id, question) : questions.get(Number(id))?.label;
+      if (label) questions.set(Number(id), { label, answer });
+    }
+    const report = [...cards].sort(([a], [b]) => compareCards(a, b)).map(([, card]) => ({
+      ...card,
+      questions: [...card.questions].sort(([a], [b]) => a - b).map(([, entry]) => entry),
+    }));
+    action(render(title, report, copy.unansweredExport, Boolean(selectedCard)), title);
+  }, 0);
+}
+
+async function copyAnswerReport(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    status.textContent = '';
+    const toast = page.querySelector('.answers-toast');
+    toast.textContent = copy.answersCopied;
+    clearTimeout(answerToastTimer);
+    answerToastTimer = setTimeout(() => { toast.textContent = ''; }, 2500);
+  } catch {
+    status.textContent = copy.copyAnswersError;
+  }
+}
+
+function bindExportActions(container, selectedCard) {
+  container.querySelector('.answers-download').addEventListener('click', () =>
+    exportAnswers(downloadAnswerReport, selectedCard));
+  container.querySelector('.answers-print').addEventListener('click', () =>
+    exportAnswers(printAnswerReport, selectedCard));
+  container.querySelector('.answers-copy').addEventListener('click', () =>
+    exportAnswers(copyAnswerReport, selectedCard, createPlainTextReport));
+}
+
 function createAnswer({ card, route, id, question, answer, title }) {
   const item = document.createElement('li');
   const label = document.createElement('label');
-  const number = catalog[card]?.numbers?.[id - 1] ?? (sections[card] ? `${sections[card]}.${id}` : '');
-  label.textContent = number ? `${number}. ${question}` : question;
+  label.textContent = questionLabel(card, id, question);
   const { button: response, text } = createAnswerBubble(label.textContent, answer);
   response.classList.add('answers-response');
   function openEditor(focus) {
@@ -178,10 +252,7 @@ function renderAnswers() {
   empty.textContent = copy.emptyAnswers;
 
   const collapsed = new Set([...groups.querySelectorAll('details:not([open])')].map((group) => group.dataset.card));
-  answers.sort((a, b) =>
-    (sections[a.card] ?? Infinity) - (sections[b.card] ?? Infinity) ||
-    a.card.localeCompare(b.card) ||
-    Number(a.id) - Number(b.id));
+  answers.sort((a, b) => compareCards(a.card, b.card) || Number(a.id) - Number(b.id));
   const byCard = new Map();
   for (const answer of answers) {
     const { card } = answer;
@@ -195,12 +266,11 @@ function renderAnswers() {
       source.href = sourceUrl(catalog[card]?.route ?? answer.route, card);
       source.className = 'answers-jump';
       source.textContent = copy.jumpToCard;
-      const name = catalog[card]?.title ?? answer.title ?? titles[card] ?? copy.reflectionLabel;
+      const name = cardName(card, answer.title);
       source.setAttribute('aria-label', message(copy.jumpToNamedCard, { name }));
       const category = document.createElement('span');
       category.className = 'reflection-label';
-      category.textContent = catalog[card]?.category ??
-        (answer.route === 'exercises' ? copy.exerciseLabel : copy.reflectionLabel);
+      category.textContent = cardCategory(card, answer.route);
       const titleLine = document.createElement('span');
       titleLine.className = 'reflection-title-line';
       const heading = document.createElement('strong');
@@ -220,6 +290,9 @@ function renderAnswers() {
         clearCard.addEventListener('click', () => openClearConfirmation(answer));
         actions.append(clearCard);
       }
+      const cardExports = exportActions.cloneNode(true);
+      bindExportActions(cardExports, { id: card, name });
+      actions.append(cardExports);
       group.append(actions);
       byCard.set(card, { group, list });
     }
@@ -281,6 +354,8 @@ if (page) {
   });
 
   const confirmation = page.querySelector('#clear-answers-confirmation');
+  bindExportActions(exportActions);
+  exportActions.hidden = false;
   clear.hidden = false;
   clear.addEventListener('click', () => openClearConfirmation());
   confirmation.addEventListener('close', () => {
