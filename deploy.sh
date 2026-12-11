@@ -20,4 +20,4 @@ if [[ -z "$branch" ]]; then
 fi
 
 printf 'Starting GitHub Pages deployment from remote branch %s.\n' "$branch"
-exec gh workflow run pages.yml --repo asszem/poliamoria --ref="$branch"
+exec gh workflow run pages.yml --repo asszem/feltekenyseg --ref="$branch"

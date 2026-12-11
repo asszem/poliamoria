@@ -20,7 +20,7 @@ if (intro) {
 }
 
 const fillSamples = [];
-const { sections } = JSON.parse(document.querySelector('#reflection-titles').textContent);
+const { sections, catalog } = JSON.parse(document.querySelector('#reflection-titles').textContent);
 
 for (const card of document.querySelectorAll('.reflection-card[id]')) {
   const count = document.createElement('span');
@@ -40,7 +40,9 @@ for (const card of document.querySelectorAll('.reflection-card[id]')) {
     const questionLabel = label.querySelector('span');
     const question = questionLabel.textContent;
     const id = field.dataset.reflectionAnswer;
-    const numberedQuestion = sections[card.id] ? `${sections[card.id]}.${id}. ${question}` : question;
+    const number = catalog[card.id]?.numbers?.[id - 1] ??
+      (sections[card.id] ? `${sections[card.id]}.${id}` : '');
+    const numberedQuestion = number ? `${number}. ${question}` : question;
     questionLabel.textContent = numberedQuestion;
     const key = card.id + ':answer:' + id;
     let saved = load(key) ?? '';

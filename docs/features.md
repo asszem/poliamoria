@@ -1,8 +1,10 @@
 # Todo
 
-CDD migration
-Content to json files so I can edit it easily
-Favicon
+Save As Html option
+Print Option
+For every section, All my Answers section
+
+
 Social sharing image, link preview image, or most commonly the Open Graph image (OG image).
 
-Link to resources this site: https://oromvadasz-viola.readydisco256.chatgpt.site/
+Prepare own domain from github rpo

@@ -15,7 +15,8 @@ let view = location.hash === '#exercise-answers' ? 'exercises' : 'reflection';
 function createAnswer({ card, route, id, question, answer, title }) {
   const item = document.createElement('li');
   const label = document.createElement('label');
-  label.textContent = sections[card] ? `${sections[card]}.${id}. ${question}` : question;
+  const number = catalog[card]?.numbers?.[id - 1] ?? (sections[card] ? `${sections[card]}.${id}` : '');
+  label.textContent = number ? `${number}. ${question}` : question;
   const { button: response, text } = createAnswerBubble(label.textContent, answer);
   response.classList.add('answers-response');
   function openEditor(focus) {
@@ -147,7 +148,7 @@ function renderAnswers() {
       source.textContent = copy.jumpToCard;
       const name = exerciseView ? answer.title : titles[card] ?? copy.reflectionLabel;
       source.setAttribute('aria-label', message(copy.jumpToNamedCard, { name }));
-      title.textContent = sections[card] ? `${sections[card]}. ${name}` : name;
+      title.textContent = sections[card] && !catalog[card]?.numbers ? `${sections[card]}. ${name}` : name;
       const answeredCount = allAnswers.filter((entry) => entry.card === card).length;
       const questionCount = catalog[card]?.prompts.length ?? answeredCount;
       const count = document.createElement('span');

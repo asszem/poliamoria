@@ -43,7 +43,7 @@ const siteCopyData = JSON.stringify(copy).replaceAll('<', '\\u003c');
 
 const home = 'home';
 const siteTitle = copy.siteTitle;
-const siteUrl = 'https://asszem.github.io/poliamoria/';
+const siteUrl = 'https://asszem.github.io/feltekenyseg/';
 const route = (id) => id === home ? '' : `${id}/`;
 const pages = sections.map((section) => {
   const [, id] = section.match(/^<section id="([^"]+)"/);
@@ -123,9 +123,15 @@ const questionCatalog = Object.fromEntries([
   ...exercises.filter(({ fields }) => fields.length)
     .map(({ id, title, fields }) => [id, { title, route: 'exercises', prompts: fields }]),
 ]);
-for (const [, id, body] of sections.join('\n').matchAll(/<details class="reflection-card"[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/details>/g)) {
+for (const [, id, attributes, body] of sections.join('\n').matchAll(/<details class="reflection-card"[^>]*id="([^"]+)"([^>]*)>([\s\S]*?)<\/details>/g)) {
   const prompts = [...body.matchAll(/<label class="answer-field"><span>([^<]+)<\/span>/g)].map(([, prompt]) => unescape(prompt));
-  questionCatalog[id] = { title: reflectionTitles[id], route: 'understanding', prompts };
+  if (!Object.hasOwn(reflectionTitles, id)) {
+    reflectionTitles[id] = unescape(body.match(/<summary>[^\n]*<strong>([^<]+)<\/strong>/)[1]);
+    reflectionSections[id] = Object.keys(reflectionSections).length + 1;
+  }
+  const step = attributes.match(/\bdata-step="(\d+)"/)?.[1];
+  const numbers = step && prompts.map((_, index) => prompts.length === 1 ? step : `${step}.${index + 1}`);
+  questionCatalog[id] = { title: reflectionTitles[id], route: anchorPages.get(id), prompts, numbers };
   answerExamples[id] = [...body.matchAll(/placeholder="([^"]+)"/g)].map(([, sample]) => unescape(sample));
 }
 const reflectionTitleData = JSON.stringify({
@@ -146,7 +152,13 @@ const journey = renderJourney(steps, copy);
 function renderPage(page) {
   const prefix = page.id === home ? './' : '../';
   const pageTitle = page.id === home ? siteTitle : `${page.title} | ${siteTitle}`;
-  const templateCopy = { ...copy, pageTitle, socialTitle: page.title };
+  const templateCopy = {
+    ...copy,
+    pageTitle,
+    socialTitle: page.title,
+    socialUrl: siteUrl + route(page.id),
+    socialImageUrl: siteUrl + 'assets/images/social-preview.jpg',
+  };
   const legacyLinks = page.id === home ? Object.fromEntries([...anchorPages]
     .filter(([, owner]) => owner && owner !== home)
     .map(([anchor, owner]) => [anchor, `./${route(owner)}${anchor === owner ? '' : `#${anchor}`}`])) : null;
@@ -163,7 +175,6 @@ function renderPage(page) {
       if (typeof value !== 'string') throw new Error(`Missing template copy: ${key}`);
       return escape(value);
     })
-    .replace(`property="og:url" content="${siteUrl}"`, `property="og:url" content="${siteUrl}${route(page.id)}"`)
     .replaceAll('"./assets/', `"${prefix}assets/`)
     .replace('<!-- exercise-script -->', page.id === 'exercises' ?
       `<script type="module" src="${prefix}assets/js/exercises.js"></script>` : '')

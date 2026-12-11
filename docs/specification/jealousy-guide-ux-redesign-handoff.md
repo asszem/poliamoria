@@ -1,7 +1,7 @@
 # Jealousy Guide — UI/UX Redesign Handoff
 
-**Project:** https://asszem.github.io/poliamoria/  
-**Repository:** https://github.com/asszem/poliamoria  
+**Project:** https://asszem.github.io/feltekenyseg/\
+**Repository:** https://github.com/asszem/feltekenyseg\
 **Review date:** 10 December 2026  
 **Target:** Modern, mobile-first, dark-themed static website on GitHub Pages  
 **Audience:** Hungarian-speaking visitors looking for practical, non-judgmental guidance about jealousy in relationships

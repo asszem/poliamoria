@@ -1,3 +1,4 @@
+// Keep the original storage namespace so saved answers survive the repository rename.
 const prefix = 'poliamoria:reading:';
 const resetKey = 'poliamoria:answers-reset';
 

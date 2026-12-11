@@ -24,7 +24,8 @@
   margin-block: .2rem;
 }
 
-.reflection-card summary strong {
+.reflection-card summary strong,
+.personal-guide-steps > li > div > h4 {
   color: var(--ink);
   font-size: var(--subheading-size);
 }
@@ -127,4 +128,14 @@
   display: block;
   margin-block-end: .25rem;
   font-weight: 500;
+}
+
+.personal-guide-steps,
+.personal-guide-steps > li > .reflection-card { max-width: none; }
+
+.personal-guide-steps > li {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--card-space);
+  align-items: start;
 }
