@@ -25,13 +25,13 @@
 }
 
 .reflection-card summary strong,
-.personal-guide-steps > li > div > h3 {
+.guide-steps > li > div > h3 {
   color: var(--ink);
   font-size: var(--subheading-size);
 }
 
-.personal-guide-steps > li > div > h3,
-.personal-guide-steps .reflection-card summary strong {
+.guide-steps > li > div > h3,
+.guide-steps .reflection-card summary strong {
   font-weight: 900;
 }
 
@@ -135,15 +135,15 @@
   font-weight: 500;
 }
 
-.personal-guide-steps,
-.personal-guide-steps > li > .reflection-card { max-width: none; }
+.guide-steps,
+.guide-steps > li > .reflection-card { max-width: none; }
 
-.personal-guide-steps {
+.guide-steps {
   --reflection-title-gap: .2rem;
   --step-heading-leading: 1.16;
 }
 
-.personal-guide-steps > li {
+.guide-steps > li {
   --step-heading-offset: 0px;
   --step-dot-size: .55rem;
   --step-dot-center: calc(var(--space-xs) + var(--step-heading-offset) + var(--subheading-size) * var(--step-heading-leading) / 2);
@@ -155,9 +155,9 @@
     left bottom / 2px calc(100% - var(--step-dot-center)) no-repeat border-box;
 }
 
-.personal-guide-steps > li > div { padding-block-start: var(--step-heading-offset); }
+.guide-steps > li > div { padding-block-start: var(--step-heading-offset); }
 
-.personal-guide-steps > li::before {
+.guide-steps > li::before {
   inset-block-start: var(--step-dot-center);
   inset-inline-start: calc(-1px - var(--step-dot-size) / 2);
   inline-size: var(--step-dot-size);
@@ -166,13 +166,13 @@
 }
 
 @media (min-width: 40rem) {
-  .personal-guide-steps > li {
+  .guide-steps > li {
     /* Match the card border, summary padding, label line, and gap above the title. */
     --step-heading-offset: calc(1px + var(--space) + var(--body-size) * var(--body-leading) + var(--reflection-title-gap));
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .personal-guide-steps > li::after {
+  .guide-steps > li::after {
     content: "";
     position: absolute;
     inset-block-start: var(--space-xs);
@@ -186,10 +186,10 @@
   }
 }
 
-.personal-guide-steps > li > div > h3,
-.personal-guide-steps .reflection-card summary strong { line-height: var(--step-heading-leading); }
+.guide-steps > li > div > h3,
+.guide-steps .reflection-card summary strong { line-height: var(--step-heading-leading); }
 
-.personal-guide-steps .reflection-card summary > strong {
+.guide-steps .reflection-card summary > strong {
   display: block;
   margin-block: var(--reflection-title-gap);
 }

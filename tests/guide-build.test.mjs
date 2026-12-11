@@ -225,6 +225,21 @@ test('the Poliamor kapaszkodók exercise tab renders all six scenarios and their
   }
 });
 
+test('all six partner guide steps have a paired reflection card registered on their page', async () => {
+  const page = await read('dist/when-partner-is-jealous/index.html');
+  const copy = JSON.parse(await read('content/pages/04-partner-guide.json'));
+  const { catalog } = JSON.parse(page.match(/<script type="application\/json" id="reflection-titles">([^<]+)<\/script>/)[1]);
+  const pairs = [...page.matchAll(/<li><div><h3>([^<]+)<\/h3>[\s\S]*?<\/div>\s*<details class="reflection-card" data-card-type="reflection" id="(partner-step-\d+)" data-step="(\d+)" open>([\s\S]*?)<\/details>\s*<\/li>/g)];
+  assert.equal(pairs.length, 6);
+  for (const [index, [, title, id, step, card]] of pairs.entries()) {
+    assert.equal(step, String(index + 1));
+    assert.equal(title, copy[`when-partner-is-jealous.heading-${index + 3}`]);
+    assert.ok(card.includes(`<span class="reflection-label">${copy['when-partner-is-jealous.heading-1']}</span><strong>${title}</strong>`));
+    assert.equal([...card.matchAll(/data-reflection-answer=/g)].length, 1);
+    assert.deepEqual(catalog[id], { title, route: 'when-partner-is-jealous', prompts: [copy[id + '.prompt']], numbers: [step] });
+  }
+});
+
 test('emotional first aid includes all configured steps and a no-script continuation', async () => {
   const page = await read('dist/when-i-am-jealous/index.html');
   const homepage = await read('dist/index.html');

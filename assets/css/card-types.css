@@ -163,7 +163,7 @@ button {
       border-color var(--card-hover-duration, 0s) ease-out;
 
     &:hover {
-      background-image: radial-gradient(ellipse at center, color-mix(in srgb, var(--hover-tint) 7%, transparent), transparent 75%);
+      background-image: var(--card-hover-image, radial-gradient(ellipse at center, color-mix(in srgb, var(--hover-tint) 7%, transparent), transparent 75%));
       box-shadow: 0 0 .85rem color-mix(in srgb, var(--hover-tint) 13%, transparent);
     }
   }

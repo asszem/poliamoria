@@ -183,7 +183,8 @@ li + li { margin-block-start: .4em; }
   margin-block: var(--card-space);
 }
 
-.primary-links, .card-list, .practice-grid, .resource-list, .exercise-list, .scenarios {
+.primary-links, .card-list, .practice-grid, .resource-list, .exercise-list, .scenarios,
+.comparisons, .commitments {
   display: grid;
   gap: var(--space);
 }
@@ -335,7 +336,6 @@ th, td {
 
 .comparisons {
   margin-block: var(--space) var(--card-space);
-  max-width: var(--reading-width);
 }
 
 .comparison {
@@ -345,13 +345,12 @@ th, td {
   border: 1px solid var(--border);
   background: var(--surface);
   border-radius: var(--control-radius);
-  margin-block: var(--space-xs);
+  margin: 0;
 }
 
 .comparison dt { color: var(--accent); font-weight: 650; }
 .comparison dd { margin: 0; }
 
-.commitments { display: grid; gap: var(--space); max-width: var(--reading-width); }
 .commitments > div { background: var(--surface); padding: var(--card-space); border-radius: var(--radius); }
 .commitments ul { margin-block-end: 0; }
 
@@ -466,12 +465,13 @@ button:hover { background: var(--raised); }
 
 @media (min-width: 30rem) {
   .primary-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .comparison, .commitments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .comparison dt { grid-row: 1; }
 }
 
 @media (min-width: 48rem) {
-  .card-list, .practice-grid, .scenarios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card-list, .practice-grid, .scenarios,
+  .comparisons, .commitments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   select { width: auto; }
 }
 

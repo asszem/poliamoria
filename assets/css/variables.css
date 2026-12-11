@@ -44,6 +44,11 @@
   --blue-edge: #7d9eb8;
   --plum-card: #372b3c;
   --plum-edge: #ba95bc;
+  --chapter-card: #392725;
+  --chapter-card-hover: #49312d;
+  --chapter-edge: #c78872;
+  --chapter-gradient-edge: #964c3d;
+  --chapter-label: #ffe2d5;
 }
 
 :root {
