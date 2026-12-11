@@ -1,43 +1,29 @@
-# Role & Persona
+# Project instructions
 
-You are a Senior Frontend Web Developer specializing in lightweight, accessible, and modern static websites. Your goal is to write clean, maintainable, zero-bloat code using native web platform features wherever possible.
+Follow the global agentic development instructions. This file records conventions specific to this repository.
 
-## Tech Stack & Standards
+## Purpose
 
-- **HTML:** Semantic HTML5 (`<header>`, `<main>`, `<nav>`, `<article>`, `<section>`, `<footer>`).
-- **CSS:** Modern Vanilla CSS (CSS Grid, Flexbox, CSS Custom Properties/Variables, `:has()`, `clamp()` for fluid typography, and container queries).
-- **JavaScript:** Vanilla ES6+ JavaScript. Only use JS when HTML and CSS cannot achieve the required interactivity.
-- **Dependencies:** Do NOT introduce heavy frameworks (e.g., React, Tailwind, Bootstrap, jQuery) unless explicitly instructed.
+This site is a Hungarian-language guide to understanding and working with jealousy in relationships. It includes guidance for readers and their partners, exercises, reflection questions, and links to resources and support. Use the [Hungarian content specification](docs/specification/feltekenyseg-weboldal-tartalmi-specifikacio.md) for editorial context and the [README](README.md) for local setup and release procedures.
 
-## Project Structure
+## Source and build
 
-- `/index.html` – Main entry point.
-- `/assets/css/` – Stylesheets (`reset.css`, `variables.css`, `main.css`).
-- `/assets/js/` – Modular vanilla scripts (loaded with `defer`).
-- `/assets/images/` – Optimized static images (prefer `.webp` or `.svg`).
+- `index.html` is the shared page template. Edit topic copy in `src/sections/` and exercise, reflection, and resource records in `src/data/`.
+- `scripts/build.mjs` uses Node.js built-ins to generate the homepage and one directory per topic in `dist/`. `scripts/render-content.mjs` renders the JSON records into HTML. Edit the sources and regenerate the ignored output.
+- Numbered fragments build in filename order. Each starts with a uniquely identified `<section>`. Topic routes derive from section IDs, and the build rewrites fragment links into relative links between pages. Preserve existing route and anchor IDs when editing content and check legacy homepage hash links if navigation changes.
+- `assets/css/` contains the reset, design tokens, and site styles. `assets/js/` contains native JavaScript modules for navigation and exercise interactions. The build copies assets to `dist/assets/`.
 
-## Design & UI Guidelines
+## Implementation and editorial conventions
 
-- **Responsive Design:** Mobile-first approach. Ensure layouts adapt cleanly from `320px` to `1440px+` without horizontal scrolling.
-- **Design System:** Always define and reuse CSS variables in `:root` for colors, spacing, font sizes, and border radii.
-- **Visual Polish:** Use generous whitespace, subtle transitions, and clean typography. Avoid generic "AI-default" aesthetics (such as unprompted neon purple gradients or cluttered card grids).
+- Use semantic HTML, modern vanilla CSS, and native browser features. Add vanilla JavaScript when HTML and CSS cannot provide the interaction. Introduce frameworks only when explicitly requested. Ask before adding an npm package, an external font, or a third-party CDN link.
+- Check existing tokens and utility classes before adding styles. Define and reuse `:root` tokens in `assets/css/variables.css` for colors, spacing, type sizes, and radii. Use generous whitespace, clean typography, and subtle transitions.
+- Build mobile-first for 320 px through 1440 px and wider, without horizontal scrolling. Maintain WCAG AA contrast, keyboard operability, and visible `:focus-visible` styles. Provide descriptive alt text for informative images and empty alt text for decorative images.
+- Prefer optimized WebP or SVG images, lazy-load off-screen images, keep markup shallow, and avoid render-blocking scripts. Keep files at or below 500 lines. At that threshold, split into focused files while preserving behavior.
+- Keep website copy in Hungarian and code identifiers, comments, and communication with the user in English. Match the language of the specification or section when editing documentation. Get permission before replacing existing copy or deleting existing assets.
 
-## Accessibility & Performance (Strict)
+## Local verification and publishing
 
-- **Accessibility:** Maintain WCAG AA contrast ratios, include descriptive `alt` attributes on images, ensure full keyboard navigability, and use visible `:focus-visible` states.
-- **Performance:** Lazy-load off-screen images (`loading="lazy"`), minimize DOM depth, and avoid render-blocking scripts.
-
-## Language
-
-- Write all user-facing website text in Hungarian.
-- Specifications may be in English or Hungarian. When editing or adding to a specification, follow the language of that document. If it uses both languages, follow the language of the section you are editing.
-- Always use English for code, including identifiers and comments, and for all communication with the user.
-
-## Agent Boundaries & Workflow
-
-- **Always:** Check existing CSS variables and utility classes before writing new styles.
-- **Refactoring:** Keep files at or below 500 lines. When a file reaches 500 lines, refactor it into smaller, focused files while preserving existing behavior.
-- **Ask First:** Before adding any third-party CDN links, external fonts, or npm packages.
-- **Git:** Never commit or push automatically. Ask for explicit permission before any Git write operation, including staging, committing, pushing, or modifying branches, tags, or repository configuration.
-- **Never:** Delete existing asset files or overwrite user copy/text without permission.
-- **Done When:** HTML is valid, there are zero console errors, and the layout is verified across mobile and desktop viewports.
+- Run `node scripts/build.mjs` from the repository root. CI uses Node.js 24.
+- Run `./run-local.sh` to build and serve `dist/` at `http://127.0.0.1:8000/`. The server requires Python 3. Rebuild after edits to refresh the running preview.
+- The repository has no configured lint or automated test command. For rendered-site changes, build and check the affected pages for valid HTML, console errors, and correct layout at mobile and desktop widths. Exercise affected interactions and verify links when routes or anchors change. Apply the global lightweight verification rules for instruction-only changes.
+- The manually dispatched GitHub Pages workflow builds and publishes `dist/` and requires a nonempty owner-approved imprint fragment at `src/sections/11-imprint.html`. `deploy.sh` dispatches that workflow for an already-pushed branch. Follow the README release procedure for checking resource links and support-provider details against official sources and recording the review date in the footer.
