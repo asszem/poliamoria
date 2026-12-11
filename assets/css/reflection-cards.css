@@ -16,9 +16,15 @@
   font-size: var(--meta-size);
 }
 
-.reflection-card summary strong {
-  display: block;
+.reflection-title-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-xs);
   margin-block: .2rem;
+}
+
+.reflection-card summary strong {
   color: var(--ink);
   font-size: var(--subheading-size);
 }
@@ -97,3 +103,10 @@
 }
 
 .reflection-sample-action:hover { background: var(--surface); }
+
+.reflection-count {
+  display: block;
+  color: var(--muted);
+  font-size: var(--meta-size);
+  font-weight: 500;
+}

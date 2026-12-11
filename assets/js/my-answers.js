@@ -1,6 +1,6 @@
 import { clearAnswers, getAnswers, notifyAnswers, observeAnswers, save } from './reflection-storage.js';
 
-const { titles, total } = JSON.parse(document.querySelector('#reflection-titles').textContent);
+const { titles, sections, total } = JSON.parse(document.querySelector('#reflection-titles').textContent);
 const badge = document.querySelector('.answers-badge');
 const page = document.querySelector('#my-answers');
 const groups = page?.querySelector('.answers-groups');
@@ -9,7 +9,7 @@ const status = page?.querySelector('.answers-status');
 function createAnswer({ card, id, question, answer }) {
   const item = document.createElement('li');
   const label = document.createElement('label');
-  label.textContent = question;
+  label.textContent = sections[card] ? `${sections[card]}.${id}. ${question}` : question;
   const response = document.createElement('button');
   response.type = 'button';
   response.className = 'answers-response';
@@ -74,16 +74,24 @@ function renderAnswers() {
   progress.value = answers.length;
   progress.hidden = total === 0;
 
+  const collapsed = new Set([...groups.querySelectorAll('details:not([open])')].map((group) => group.dataset.card));
+  answers.sort((a, b) =>
+    (sections[a.card] ?? Infinity) - (sections[b.card] ?? Infinity) ||
+    a.card.localeCompare(b.card) ||
+    Number(a.id) - Number(b.id));
   const byCard = new Map();
   for (const answer of answers) {
     const { card } = answer;
     if (!byCard.has(card)) {
-      const group = document.createElement('section');
-      const title = document.createElement('h2');
+      const group = document.createElement('details');
+      group.dataset.card = card;
+      group.open = !collapsed.has(card);
+      const title = document.createElement('summary');
       const list = document.createElement('ul');
       const source = document.createElement('a');
       source.href = new URL(`../../${answer.route}/#${card}`, import.meta.url).href;
       source.textContent = Object.hasOwn(titles, card) ? titles[card] : 'Önreflexiós kérdések';
+      if (sections[card]) source.prepend(`${sections[card]}. `);
       title.append(source);
       list.className = 'answers-list';
       group.append(title, list);

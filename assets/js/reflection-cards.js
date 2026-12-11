@@ -25,16 +25,27 @@ function action(text) {
 }
 
 const fillSamples = [];
+const { sections } = JSON.parse(document.querySelector('#reflection-titles').textContent);
 
 for (const card of document.querySelectorAll('.reflection-card[id]')) {
+  const count = document.createElement('span');
+  count.className = 'reflection-count';
+  const title = card.querySelector('summary strong');
+  const titleLine = document.createElement('span');
+  titleLine.className = 'reflection-title-line';
+  title.replaceWith(titleLine);
+  titleLine.append(title, count);
   const clear = card.querySelector('.reflection-clear');
   const status = card.querySelector('.reflection-status');
   const fields = [];
 
   for (const field of card.querySelectorAll('[data-reflection-answer]')) {
     const label = field.closest('label');
-    const question = label.querySelector('span').textContent;
+    const questionLabel = label.querySelector('span');
+    const question = questionLabel.textContent;
     const id = field.dataset.reflectionAnswer;
+    const numberedQuestion = sections[card.id] ? `${sections[card.id]}.${id}. ${question}` : question;
+    questionLabel.textContent = numberedQuestion;
     const key = card.id + ':answer:' + id;
     let saved = load(key) ?? '';
 
@@ -43,7 +54,7 @@ for (const card of document.querySelectorAll('.reflection-card[id]')) {
     response.className = 'reflection-answer';
     const prompt = document.createElement('p');
     prompt.className = 'reflection-answer-prompt';
-    prompt.textContent = question;
+    prompt.textContent = numberedQuestion;
     const entry = document.createElement('div');
     entry.className = 'reflection-response';
     entry.append(prompt, response);
@@ -149,7 +160,12 @@ for (const card of document.querySelectorAll('.reflection-card[id]')) {
 
   if (fields.some(({ hasAnswer }) => hasAnswer())) recordCard();
   updateClear();
-  observeAnswers(() => {}, reset);
+  function updateCount() {
+    const answered = fields.filter(({ key }) => load(key)?.trim()).length;
+    count.textContent = `${answered} / ${fields.length} megválaszolva`;
+  }
+  updateCount();
+  observeAnswers(updateCount, reset);
 
   function openLinkedCard() {
     if (location.hash === '#' + card.id) card.open = true;

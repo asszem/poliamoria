@@ -28,7 +28,7 @@
   padding-block-start: var(--card-space);
 }
 
-.answers-groups section, .answers-summary {
+.answers-groups details, .answers-summary {
   min-width: 0;
   padding: var(--card-space);
   border: 1px solid var(--border);
@@ -36,8 +36,9 @@
   background: var(--surface);
 }
 
-.answers-groups section + section { margin-block-start: var(--space); }
-.answers-groups h2 { color: var(--accent); }
+.answers-groups details + details { margin-block-start: var(--space); }
+.answers-groups summary { color: var(--accent); min-height: 2rem; }
+.answers-groups details[open] summary { margin-block-end: var(--space-xs); }
 .answers-list { max-width: none; padding: 0; margin: 0; list-style: none; }
 .answers-list li + li { margin-block-start: var(--space); }
 .answers-list label { display: block; font-weight: 650; }

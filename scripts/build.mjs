@@ -50,11 +50,22 @@ for (const page of pages) {
   }
 }
 
-const reflectionTitles = Object.fromEntries(pages.flatMap(({ section }) =>
-  [...section.matchAll(/<details class="reflection-card" data-card-type="reflection" id="([^"]+)" open>\s*<summary>[^\n]*<strong>([^<]+)<\/strong>/g)]
-    .map(([, id, title]) => [id, title])));
+const reflectionTitles = {};
+const reflectionSections = {};
+for (const page of pages) {
+  page.section = page.section.replace(
+    /(<div class="reflection-pair">\s*<article[^>]*>\s*<h2><span class="card-icon" aria-hidden="true"><\/span>)([\s\S]*?<details class="reflection-card" data-card-type="reflection" id="([^"]+)" open>\s*<summary>[^\n]*<strong>([^<]+)<\/strong>)/g,
+    (_, heading, content, id, title) => {
+      const number = Object.keys(reflectionSections).length + 1;
+      reflectionSections[id] = number;
+      reflectionTitles[id] = title;
+      return `${heading}${number}. ${content}`;
+    },
+  );
+}
 const reflectionTitleData = JSON.stringify({
   titles: reflectionTitles,
+  sections: reflectionSections,
   total: pages.reduce((count, { section }) => count + [...section.matchAll(/data-reflection-answer=/g)].length, 0),
 }).replaceAll('<', '\\u003c');
 
