@@ -10,8 +10,8 @@
   "footerNavigation": "Lábléc",
   "about": "Rólam",
   "privacy": "Adatvédelem",
+  "footerSupport": "További segítség",
   "feedback": "Visszajelzés küldése",
-  "feedbackEmail": "olahandras78@gmail.com",
   "updatedLabel": "Utoljára frissítve:",
   "updatedDate": "2026-12-10",
   "updatedDateLabel": "2026. december 10.",
@@ -66,7 +66,7 @@
   "previous": "← Előző",
   "next": "Következő",
   "journeyEnd": "Az útmutató vége",
-  "homeAgain": "Vissza a kezdőlapra →",
+  "homeAgain": "Vissza a kezdőlapra",
   "home": "Kezdőlap",
   "legacyExerciseTitle": "Gyakorlatok és technikák",
   "legacyExerciseLink": "Ugrás a Gyakorlatok és technikák oldalra"

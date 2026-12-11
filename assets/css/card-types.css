@@ -129,8 +129,9 @@ button {
 }
 
 .home-entry { align-items: start; }
-.home-entry .hero-lead { max-width: 46ch; }
+.home-entry .hero-lead { max-width: none; }
 .home-help .callout { margin: 0; }
+.home-safety { border: 1px solid var(--border); }
 .home-help h2 { font-size: var(--lead-size); }
 .home-help p { margin-block-end: var(--space-xs); }
 .home-help-link { display: inline-block; padding-block: .35rem; font-weight: 650; }
@@ -178,12 +179,10 @@ button {
 .home-motto {
   max-width: none;
   margin-block: 0 var(--card-space);
-  padding-block: var(--space-xs);
   font: 550 var(--body-size)/1.45 var(--font-body);
 }
 
-.home-motto p { max-width: none; text-wrap: pretty; }
-.motto-ending { white-space: nowrap; }
+.home-motto p { max-width: none; margin-block: 0; text-wrap: pretty; }
 
 .exercise-completion::before { content: ""; }
 
@@ -279,8 +278,6 @@ summary:has(> .card-icon) { padding-inline-end: calc(var(--card-space) + 1.5rem 
   font-weight: 500;
 }
 
-.quick-support-card { margin-inline: auto; }
-.quick-support-card > summary { text-align: center; }
 
 #exercises:has(> .exercise-tabs:not([hidden])) { padding-block-start: var(--space); }
 

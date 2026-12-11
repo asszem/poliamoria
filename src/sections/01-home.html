@@ -1,5 +1,5 @@
 <section id="home" class="hero">
-  <blockquote id="principles" class="home-motto"><p>{{principles.paragraph-1}} <span class="motto-ending">{{principles.text-1}}</span></p></blockquote>
+  <blockquote id="principles" class="home-motto"><p>{{principles.paragraph-1}}</p></blockquote>
   <div class="hero-overview home-entry">
     <div>
       <h1>{{home.text-1}}</h1>
@@ -11,16 +11,15 @@
       <aside class="callout" aria-labelledby="home-quick-title">
         <h2 id="home-quick-title">{{home-quick-title.heading-1}}</h2>
         <p>{{home.paragraph-2}}</p>
-        <a class="home-help-link" href="{{home.href-1}}">{{home.link-label-1}} <span aria-hidden="true">→</span></a>
+        <a class="home-help-link" href="{{home.href-1}}">{{home.link-label-1}}</a>
+      </aside>
+      <aside class="privacy-note home-safety" aria-labelledby="home-safety-title">
+        <h2 id="home-safety-title">{{home-safety-title.heading-1}}</h2>
+        <p>{{home.paragraph-3}} <strong>{{home.emphasis-1}} <a href="{{home.href-2}}">{{home.link-label-2}}</a>.</strong></p>
+        <a class="home-help-link" href="{{home.href-3}}">{{home.link-label-3}}</a>
       </aside>
     </div>
   </div>
-
-  <details class="callout safety warning-card" data-warning-dismiss open>
-    <summary id="home-safety-title">{{home-safety-title.summary-1}}</summary>
-    <p>{{home.paragraph-3}} <strong>{{home.emphasis-1}} <a href="{{home.href-2}}">{{home.link-label-2}}</a>.</strong></p>
-    <a class="home-help-link" href="{{home.href-3}}">{{home.link-label-3}} <span aria-hidden="true">→</span></a>
-  </details>
 
   <section class="home-walkthrough" aria-labelledby="home-walkthrough-title">
     <h2 id="home-walkthrough-title">{{home-walkthrough-title.heading-1}}</h2>
@@ -36,7 +35,7 @@
       <li data-card-type="reflection">
         <h3><span class="card-icon" aria-hidden="true"></span>{{home.heading-2}}</h3>
         <p>{{home.paragraph-6}}</p>
-        <a href="{{home.href-6}}">{{home.link-label-6}} <span aria-hidden="true">→</span></a>
+        <a href="{{home.href-6}}">{{home.link-label-6}}</a>
       </li>
       <li data-card-type="exercise">
         <h3><span class="card-icon" aria-hidden="true"></span>{{home.heading-3}}</h3>

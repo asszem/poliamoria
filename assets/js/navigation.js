@@ -30,18 +30,10 @@ if (legacyLinks) {
   window.addEventListener('hashchange', redirect);
 }
 
-const quickSupport = document.querySelector('details#quick-support');
-if (quickSupport) {
-  function openQuickSupportLink() {
-    if (location.hash === '#quick-support') quickSupport.open = true;
-  }
-  openQuickSupportLink();
-  window.addEventListener('hashchange', openQuickSupportLink);
-}
-
 for (const container of document.querySelectorAll('[data-warning-dismiss]')) {
   const dismiss = document.createElement('button');
   dismiss.type = 'button';
+  dismiss.className = 'warning-card-dismiss';
   dismiss.textContent = copy.acknowledge;
   dismiss.addEventListener('click', () => {
     container.closest('.warning-card').hidden = true;

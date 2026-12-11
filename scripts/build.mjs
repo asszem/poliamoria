@@ -3,6 +3,7 @@ import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { escape, unescape, renderExercises, renderQuestions, renderResources } from './render-content.mjs';
 
 import { renderJourney } from './render-journey.mjs';
+import { renderFirstAid } from './render-first-aid.mjs';
 
 const root = new URL('../', import.meta.url);
 const output = new URL('dist/', root);
@@ -29,8 +30,9 @@ async function loadContentTemplate(source, content, name) {
 const files = (await readdir(sectionsDirectory)).filter((file) => file.endsWith('.html')).sort();
 const sections = await Promise.all(files.map((file) => loadContentTemplate('sections', 'pages', file.slice(0, -5))));
 const template = await read(new URL('index.html', root));
-const [exerciseRecords, questions, resources, steps, copy] = await Promise.all([
+const [exerciseRecords, questions, resources, steps, copy, firstAid] = await Promise.all([
   loadData('exercises'), loadData('questions'), loadData('resources'), loadData('journey'), loadData('site-copy'),
+  loadData('emotional-first-aid'),
 ]);
 const exercises = await Promise.all(exerciseRecords.map(async (exercise) => {
   if (!/^[a-z0-9-]+$/.test(exercise.id)) throw new Error(`Invalid exercise ID: ${exercise.id}`);
@@ -86,6 +88,9 @@ for (const page of pages) {
   }
   const render = content.get(page.id);
   if (render) page.section = page.section.replace(`<!-- ${page.id} -->`, render);
+  if (page.id === 'when-i-am-jealous') {
+    page.section = page.section.replace('<!-- emotional-first-aid -->', () => renderFirstAid(firstAid));
+  }
   if (page.id === 'exercises') page.section = page.section.replace('<!-- reflection -->', () => renderQuestions(questions, copy));
   for (const [, anchor] of page.section.matchAll(/\sid="([a-z0-9-]+)"/g)) {
     if (anchorPages.has(anchor)) throw new Error(`Duplicate anchor: ${anchor}`);
@@ -162,6 +167,9 @@ function renderPage(page) {
     .replaceAll('"./assets/', `"${prefix}assets/`)
     .replace('<!-- exercise-script -->', page.id === 'exercises' ?
       `<script type="module" src="${prefix}assets/js/exercises.js"></script>` : '')
+    .replace('<!-- first-aid-assets -->', page.id === 'when-i-am-jealous' ?
+      `<link rel="stylesheet" href="${prefix}assets/css/emotional-first-aid.css">
+  <script type="module" src="${prefix}assets/js/emotional-first-aid.js"></script>` : '')
     .replace('<!-- reflection-assets -->', () => {
       const hasReflection = page.section.includes('data-reflection-answer=');
       const styles = hasReflection || page.id === 'exercises'

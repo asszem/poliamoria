@@ -1,0 +1,179 @@
+.first-aid-entry {
+  margin-block: var(--card-space);
+  padding: var(--card-space);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.first-aid-entry > p { max-width: none; }
+.first-aid-entry > summary { font-size: var(--subheading-size); }
+.first-aid-entry[open] > summary { margin-block-end: var(--space-xs); }
+.first-aid-start { background: var(--sage-card); }
+
+.first-aid-dialog {
+  box-sizing: border-box;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: var(--card-space);
+  overflow: auto;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.first-aid-dialog[open] { display: flex; }
+.first-aid-dialog::backdrop { background: rgb(0 0 0 / .96); }
+html:has(.first-aid-dialog[open]) { overflow: hidden; }
+
+.first-aid-panel { margin-block-start: var(--card-space); }
+
+.first-aid-dialog > .first-aid-panel {
+  width: min(100%, 47rem);
+  margin: auto;
+  padding: var(--card-space);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.first-aid-panel [hidden],
+.first-aid-start[hidden] { display: none; }
+
+.first-aid-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.first-aid-toolbar { color: var(--muted); font-size: var(--meta-size); }
+.first-aid-count { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+
+.first-aid-progress {
+  display: flex;
+  gap: .3rem;
+  margin-block: var(--space-xs) var(--card-space);
+}
+
+.first-aid-progress > span {
+  flex: 1;
+  block-size: .2rem;
+  border-radius: 1rem;
+  background: var(--border);
+}
+
+.first-aid-progress > .is-reached { background: var(--accent-strong); }
+
+/* The tallest step sizes the panel, while only the current step is interactive. */
+.first-aid-dialog .first-aid-steps { display: grid; }
+.first-aid-dialog .first-aid-step { grid-area: 1 / 1; align-self: center; min-inline-size: 0; }
+.first-aid-dialog .first-aid-step > h3:focus { outline: none; }
+.first-aid-step[inert],
+.first-aid-pace[inert] { visibility: hidden; }
+
+.first-aid-dialog .first-aid-step,
+.first-aid-pace,
+.first-aid-check-in { text-align: center; }
+
+.first-aid-step > p,
+.first-aid-check-in > p {
+  max-inline-size: 58ch;
+  margin-inline: auto;
+  margin-block-end: .75rem;
+  text-wrap: pretty;
+}
+
+.first-aid-breath {
+  width: 5.75rem;
+  aspect-ratio: 1;
+  margin: var(--card-space) auto;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--sage-edge) 23%, var(--border) 24% 40%, var(--raised) 41% 58%, var(--sage-card) 59%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .first-aid-step:not([inert]) .first-aid-breath {
+    animation: first-aid-breath-pulse 4.8s ease-in-out;
+  }
+}
+
+@keyframes first-aid-breath-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+.first-aid-pace {
+  color: var(--muted);
+  font-size: var(--meta-size);
+  margin: var(--space) auto;
+}
+
+.first-aid-controls {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(44px, auto));
+  gap: var(--space-xs);
+  margin-block-start: var(--space);
+}
+
+.first-aid-back { grid-area: 2 / 1; }
+.first-aid-close {
+  grid-area: 2 / 2;
+  padding: 0 var(--space-xs);
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 500;
+}
+.first-aid-close:hover { background: transparent; color: var(--ink); text-decoration: underline; }
+.first-aid-next { grid-area: 2 / 3; }
+.first-aid-controls.is-first-step > .first-aid-next { grid-area: 1 / 1 / 2 / -1; }
+.first-aid-controls.is-first-step > .first-aid-close {
+  grid-area: 2 / 1 / 3 / -1;
+  justify-self: center;
+}
+
+@media (max-width: 29.99rem) {
+  .first-aid-controls:not(.is-first-step):has(.first-aid-next:not([hidden])) > .first-aid-back,
+  .first-aid-controls:not(.is-first-step):has(.first-aid-next:not([hidden])) > .first-aid-close {
+    grid-row: 1;
+  }
+  .first-aid-controls:not(.is-first-step) > .first-aid-next { grid-area: 2 / 1 / 3 / -1; }
+}
+
+.first-aid-next {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: 2rem;
+}
+.first-aid-next:hover { background: var(--accent-strong); }
+
+.first-aid-check-in {
+  display: grid;
+  gap: var(--space-xs);
+  margin-block-start: var(--space);
+  padding: var(--space);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.first-aid-check-in h4 { margin: 0; }
+
+.first-aid-continue {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-xs);
+  border: 1px solid var(--control-border);
+  border-radius: var(--control-radius);
+  background: var(--sage-card);
+  color: var(--ink);
+}
+.first-aid-continue:hover { background: var(--raised); }
+.first-aid-entry button { min-height: 44px; }

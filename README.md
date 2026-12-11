@@ -16,6 +16,7 @@ provides editorial background.
 | `content/pages/*.json` | Page titles, introductions, cards, warnings, and embedded questions. Start with `10-about.json` for the **Rólam** page |
 | `content/exercise-bodies/*.json` | Exercise instructions, examples, and sorting cards, one file per exercise |
 | `content/exercises.json` | Exercise titles, durations, prompts, sample answers, and related links |
+| `content/emotional-first-aid.json` | First-aid introduction, seven guided steps, and check-in labels |
 | `content/questions.json` | Standalone self-knowledge question groups and sample answers |
 | `content/resources.json` | Resource titles, descriptions, and URLs |
 | `content/journey.json` | Header labels and guide chapter order |

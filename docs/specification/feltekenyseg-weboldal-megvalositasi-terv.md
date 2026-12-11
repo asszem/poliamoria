@@ -14,7 +14,7 @@ A megjelenítendő szövegeket a tartalmi specifikációból kell átvenni. Az e
 | --- | --- |
 | Kezdőlap – `#home` | 0.5 és 1.1–1.5. Főcím, alcím, két elsődleges hivatkozás, kiemelt gondolat, négy eligazító kártya, a készítő nézőpontja és az öt alapelv. A három szerkezeti gyorsajánló rövid linkként vezessen a gyors kapaszkodóhoz, a partneri útmutatóhoz és az önismereti kérdésekhez. |
 | A féltékenység megértése – `#understanding` | 2.1–2.6. Hat témablokk a specifikáció magyarázataival, példáival, kérdéseivel és kiemeléseivel. A kapcsolódó gyakorlatokhoz vezessenek hivatkozások, például a jelzésektől „A jéghegy alatt”, az irigységtől az „Irigységből vágy” gyakorlathoz. Az érzés és reakció válogatófeladat, valamint a „Mit szeretnék én is?” mini gyakorlat itt kapjon helyet. |
-| Ha én vagyok féltékeny – `#when-i-am-jealous` | 3.1–3.4. Bevezető, hét számozott lépés, öt gyakori helyzet és a hatlépéses gyors kapaszkodó. Utóbbi kapjon közvetlen `#quick-support` horgonyt és jól látható linket az útmutató elején. Kapcsolódó gyakorlatok a „Tények és történetek” és az „Érzelmi elsősegély”. |
+| Ha én vagyok féltékeny – `#when-i-am-jealous` | 3.1–3.4. Bevezető, hét számozott lépés, öt gyakori helyzet és a [hétlépéses érzelmi elsősegély](erzelmi-elsosegely-implementacios-terv.md). Utóbbi kapjon közvetlen `#quick-support` horgonyt és jól látható linket az útmutató elején. Kapcsolódó gyakorlatok a „Tények és történetek” és az „Érzelmi elsősegély”. |
 | Amikor a partnerem féltékeny – `#when-partner-is-jealous` | 4.1–4.5. Bevezető, hat lépés, kommunikációs példák és két lista a vállalásokról. A kontroll figyelmeztető jelei külön, alapból látható blokkban jelenjenek meg, közvetlen linkkel a segítségkéréshez és a megadott forrásokhoz. |
 | Gyakorlatok – `#exercises` | 0.5 és 5.1–5.11. A keretező szöveg után tíz lenyitható gyakorlatkártya, kategóriaszűrővel és az űrlapos feladatoknál másolással. A V1 a megadott tíz gyakorlatot tartalmazza, így minden kategóriához és mindkét útvonalhoz jut feladat. |
 | Önismereti kérdések – `#reflection` | 6.1–6.7. Mind a 27 kérdés hét lenyitható témában, az eredeti csoportosításban. A kérdések önállóan olvashatók. |
@@ -33,7 +33,7 @@ A két fő gomb közvetlenül a két útmutatóra mutasson. A „Megérteni” k
 | 5.3. A jéghegy alatt | Önismeret | Hat lépés, választható érzelmek és két záró kérdés. |
 | 5.4. Mitől félek valójában? | Önismeret | Öt opcionális mondatbefejezés és záró reflexió. |
 | 5.5. Irigységből vágy | Önismeret | Négy lépés és záró kérdés, közvetlen hivatkozás a 2.4. pontból. |
-| 5.6. Érzelmi elsősegély | Megnyugvás | Hat lépés és jól látható megjegyzés a gyakorlat megszakításáról. A rövid 3.4. blokk maradjon külön elérhető. |
+| 5.6. Érzelmi elsősegély | Megnyugvás | Hat lépés és jól látható megjegyzés a gyakorlat megszakításáról. A 3.4. szerinti hétlépéses, vezetett változat külön elérhető. |
 | 5.7. Együttérző belső párbeszéd | Megnyugvás, önismeret | Bevezető és négy opcionális mondatkezdés. Mindkét szűrőben jelenjen meg. |
 | 5.8. Kérés vagy követelés? | Kommunikáció | Átalakítási példa, négy feliratozott mező, másolás és a nemet elfogadó záró gondolat. |
 | 5.9. Kapcsolati check-in | Kapcsolati rituálék | Beszélgetési keret, hat kérdés és közös vállalás. |

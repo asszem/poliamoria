@@ -324,16 +324,7 @@ Ilyenkor a helyzetnek tényszerű, kapcsolati oldala is van. Érdemes tisztázni
 
 ## 3.4. Gyorssegély – „Most nagyon erős a féltékenység”
 
-Egy külön, rövid és mobilon is könnyen olvasható blokk:
-
-1. Állj meg egy pillanatra. Nem kell most azonnal döntened vagy üzenetet küldened.
-2. Nevezd meg: „Most féltékenységet, félelmet vagy bizonytalanságot érzek.”
-3. Figyeld meg, hol érzed a testedben.
-4. Nézz körül, és nevezz meg öt dolgot, amit látsz; négyet, amit érzel a testeddel; hármat, amit hallasz.
-5. Kérdezd meg: „Mi lenne a következő kíméletes, biztonságos lépés?”
-6. Ha szükséges, keress valakit, akivel beszélhetsz.
-
-A gyakorlat nem garantálja, hogy a féltékenység megszűnik. A cél az, hogy legyen némi tér az érzés és a következő reakció között.
+A `#quick-support` horgonynál hétlépéses, saját tempóban végezhető érzelmi elsősegély indul. A pontos bevezető, a gyakorlat szövege és a záró választás az [érzelmi elsősegély specifikációjában](erzelmi-elsosegely-implementacios-terv.md) szerepel. A gyakorlat bármikor bezárható. A folytatás a `#personal-guide-steps` címhez vezet.
 
 ---
 

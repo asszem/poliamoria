@@ -18,7 +18,8 @@ test('the guide starts at the first chapter and advances through each configured
     const destination = next ? `../${next.id}/` : '../';
 
     assert.doesNotMatch(page, /class="journey"/, id);
-    assert.equal(page.includes(`href="#${id}" aria-current="page"`), showInMenu !== false, id);
+    const header = page.match(/<header\b[^>]*>[\s\S]*?<\/header>/)[0];
+    assert.equal(header.includes(`href="#${id}" aria-current="page"`), showInMenu !== false, id);
     assert.ok(page.includes(`class="chapter-next" href="${destination}"`), id);
   }
 });
@@ -191,4 +192,24 @@ test('the exercise tabs precede the title and each panel has an introduction', a
   assert.match(page, /<div id="exercise-practices">\s*<p>Ezek a rövid gyakorlatok/);
   assert.match(page, /<section id="reflection"[^>]*>\s*<h2>Önismereti kérdések<\/h2>\s*<p>Ezek a kérdések/);
   assert.match(page, /<section id="together"[^>]*>\s*<h2>Közös kapcsolati technikák<\/h2>\s*<p>Ezeket a gyakorlatokat/);
+});
+
+test('emotional first aid includes all configured steps and a no-script continuation', async () => {
+  const page = await read('dist/when-i-am-jealous/index.html');
+  const homepage = await read('dist/index.html');
+  const { steps } = JSON.parse(await read('content/emotional-first-aid.json'));
+
+  assert.equal(steps.length, 7);
+  assert.match(homepage, /href="\.\/when-i-am-jealous\/#quick-support"/);
+  assert.match(page, /<details class="first-aid-entry" id="quick-support">/);
+  assert.match(page, /id="personal-guide-steps" tabindex="-1"/);
+  assert.match(page, /class="first-aid-continue" href="#personal-guide-steps"/);
+
+  const renderedSteps = [...page.matchAll(/<section class="first-aid-step" id="first-aid-([^"]+)">([\s\S]*?)<\/section>/g)];
+  assert.deepEqual(renderedSteps.map(([, id]) => id), steps.map(({ id }) => id));
+  for (const [index, [, , markup]] of renderedSteps.entries()) {
+    const { title, cue, paragraphs } = steps[index];
+    for (const text of [title, ...paragraphs]) assert.ok(markup.includes(text));
+    if (cue) assert.ok(markup.includes(`<strong>${cue}</strong>`));
+  }
 });
