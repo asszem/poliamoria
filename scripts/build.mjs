@@ -119,9 +119,11 @@ const answerExamples = Object.fromEntries([...questions, ...exercises]
   .filter(({ examples }) => examples?.length)
   .map(({ id, examples }) => [id, examples]));
 const questionCatalog = Object.fromEntries([
-  ...questions.map(({ id, title, questions: prompts }) => [id, { title, route: 'reflection', prompts }]),
+  ...questions.map(({ id, title, questions: prompts }) => [
+    id, { title, category: copy.reflectionLabel, route: 'reflection', prompts },
+  ]),
   ...exercises.filter(({ fields }) => fields.length)
-    .map(({ id, title, fields }) => [id, { title, route: 'exercises', prompts: fields }]),
+    .map(({ id, title, fields }) => [id, { title, category: copy.exerciseLabel, route: 'exercises', prompts: fields }]),
 ]);
 for (const [, id, attributes, body] of sections.join('\n').matchAll(/<details class="reflection-card"[^>]*id="([^"]+)"([^>]*)>([\s\S]*?)<\/details>/g)) {
   const prompts = [...body.matchAll(/<label class="answer-field"><span>([^<]+)<\/span>/g)].map(([, prompt]) => unescape(prompt));
@@ -131,7 +133,8 @@ for (const [, id, attributes, body] of sections.join('\n').matchAll(/<details cl
   }
   const step = attributes.match(/\bdata-step="(\d+)"/)?.[1];
   const numbers = step && prompts.map((_, index) => prompts.length === 1 ? step : `${step}.${index + 1}`);
-  questionCatalog[id] = { title: reflectionTitles[id], route: anchorPages.get(id), prompts, numbers };
+  const category = unescape(body.match(/<span class="reflection-label">([^<]+)<\/span>/)[1]);
+  questionCatalog[id] = { title: reflectionTitles[id], category, route: anchorPages.get(id), prompts, numbers };
   answerExamples[id] = [...body.matchAll(/placeholder="([^"]+)"/g)].map(([, sample]) => unescape(sample));
 }
 const answerRoutes = new Set(Object.values(questionCatalog).map(({ route }) => route));

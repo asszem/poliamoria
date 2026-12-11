@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
+import { unescape } from '../scripts/render-content.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
@@ -92,6 +93,7 @@ test('My Answers filters cover every answer field', async () => {
       if (!fields) continue;
       assert.equal(catalog[id]?.route, route, id);
       assert.equal(catalog[id]?.prompts.length, fields, id);
+      assert.equal(catalog[id]?.category, unescape(body.match(/class="reflection-label">([^<]+)<\/span>/)[1]), id);
     }
   }
 });
@@ -273,7 +275,13 @@ test('all six partner guide steps have a paired reflection card registered on th
     assert.equal(title, copy[`when-partner-is-jealous.heading-${index + 3}`]);
     assert.ok(card.includes(`<span class="reflection-label">${copy['when-partner-is-jealous.heading-1']}</span><strong>${title}</strong>`));
     assert.equal([...card.matchAll(/data-reflection-answer=/g)].length, 1);
-    assert.deepEqual(catalog[id], { title, route: 'when-partner-is-jealous', prompts: [copy[id + '.prompt']], numbers: [step] });
+    assert.deepEqual(catalog[id], {
+      title,
+      category: copy['when-partner-is-jealous.heading-1'],
+      route: 'when-partner-is-jealous',
+      prompts: [copy[id + '.prompt']],
+      numbers: [step],
+    });
   }
 });
 

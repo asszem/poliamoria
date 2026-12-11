@@ -49,7 +49,6 @@
 .answers-list label { display: block; font-weight: 650; }
 .answers-list form:not(:focus-within) .answer-editor-actions { display: none; }
 .answers-list form .answer-editor-actions { margin-block-start: var(--space-xs); }
-.answers-card-clear { color: var(--muted); }
 .answers-count { margin-block-end: 0; }
 .answers-progress { width: 100%; accent-color: var(--accent); }
 .answers-summary-actions {
@@ -58,7 +57,6 @@
   gap: var(--space-xs);
   margin-block-start: var(--space);
 }
-.answers-clear { color: var(--danger); }
 .answers-status:empty { margin: 0; }
 
 .answers-dialog {
@@ -95,20 +93,34 @@
   .site-mark { display: none; }
 }
 
-.answers-tabs { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-block-end: var(--space); }
-.answers-tabs > button {
+:where(#my-answers) :is(.answers-jump, button:not(.answer-bubble)) {
+  min-height: var(--button-target);
+  padding: .25rem var(--space-xs);
   border: 1px solid var(--control-border);
   border-radius: var(--control-radius);
-  background: var(--plum-card);
-  color: var(--accent);
+  background: var(--answers-button-background, transparent);
+  color: var(--answers-button-ink, var(--accent));
+  font-size: var(--meta-size);
+  font-weight: 400;
 }
+
+:where(#my-answers) :is(.answers-jump, button:enabled:not(.answer-bubble)):hover {
+  background: var(--answers-button-background, var(--raised));
+  color: var(--answers-button-ink, var(--ink));
+}
+
+.answers-clear { --answers-button-ink: var(--danger); }
+.answers-clear:disabled { opacity: .65; cursor: default; }
+
+.answers-tabs { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-block-end: var(--space); }
+.answers-tabs > button { --answers-button-background: var(--plum-card); }
 
 .answers-tabs > button:is(:hover, [aria-pressed="true"]) {
   border-color: var(--plum-edge);
 }
 
 .answers-tabs > button[aria-pressed="true"] {
-  color: var(--ink);
+  --answers-button-ink: var(--ink);
   box-shadow: inset 0 0 0 1px var(--plum-edge);
   text-decoration: underline;
   text-decoration-thickness: .16em;
@@ -122,18 +134,10 @@
   margin-block-start: var(--space);
 }
 
-.answers-groups summary .reflection-count { margin-inline-start: var(--space-xs); }
-
 .answers-jump {
   display: inline-flex;
   align-items: center;
-  min-height: var(--button-target);
-  padding-inline: var(--space-xs);
-  border: 1px solid var(--control-border);
-  border-radius: var(--control-radius);
-  font-size: var(--meta-size);
 }
-.answers-jump:hover { background: var(--raised); }
 
 .sample-answers-menu {
   position: fixed;

@@ -223,6 +223,24 @@ button {
 .exercise-clear-row { text-align: center; }
 .exercise-clear-row .exercise-clear { margin-inline: 0; }
 
+.reflection-label {
+  color: var(--accent);
+  font-size: var(--meta-size);
+}
+
+.reflection-title-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-xs);
+  margin-block: var(--reflection-title-gap, .2rem);
+}
+
+:is(.reflection-card, .answers-groups) summary strong {
+  color: var(--ink);
+  font-size: var(--subheading-size);
+}
+
 :is(h1, h2, h3, summary):has(> .card-icon),
 .reflection-title-line {
   position: relative;
@@ -253,8 +271,8 @@ summary:has(> .card-icon) { padding-inline-end: calc(var(--card-space) + 1.5rem 
   display: grid;
   gap: .25rem;
   width: 100%;
-  padding: .5rem .75rem;
-  border-color: transparent;
+  padding: .5rem .75rem .5rem 0;
+  border: 0;
   border-radius: var(--radius);
   background: transparent;
   text-align: start;
@@ -268,13 +286,6 @@ summary:has(> .card-icon) { padding-inline-end: calc(var(--card-space) + 1.5rem 
 }
 
 .answer-bubble-text { color: var(--accent); white-space: pre-wrap; }
-
-.reflection-count {
-  color: var(--muted);
-  font-size: var(--meta-size);
-  font-weight: 500;
-}
-
 
 #exercises:has(> .exercise-tabs:not([hidden])) { padding-block-start: var(--space); }
 

@@ -1,4 +1,4 @@
-import { copy, message } from './site-copy.js';
+import { copy } from './site-copy.js';
 import { afterEditorExit, createAnswerActions, createAnswerBubble } from './answer-editor.js';
 import { collect, load, notifyAnswers, observeAnswers, save } from './reflection-storage.js';
 
@@ -22,14 +22,12 @@ if (intro) {
 const { sections, catalog } = JSON.parse(document.querySelector('#reflection-titles').textContent);
 
 for (const card of document.querySelectorAll('.reflection-card[id]')) {
-  const count = document.createElement('span');
-  count.className = 'reflection-count';
   const title = card.querySelector('summary strong');
   const icon = card.querySelector('summary .card-icon');
   const titleLine = document.createElement('span');
   titleLine.className = 'reflection-title-line';
   title.replaceWith(titleLine);
-  titleLine.append(title, count, icon);
+  titleLine.append(title, icon);
   const clear = card.querySelector('.reflection-clear');
   const status = card.querySelector('.reflection-status');
   const fields = [];
@@ -106,7 +104,7 @@ for (const card of document.querySelectorAll('.reflection-card[id]')) {
       const control = show();
       (control === field ? card.querySelector('summary') : control).focus();
     });
-    fields.push({ id, question, key, hasAnswer: () => Boolean(saved), sync() {
+    fields.push({ id, question, key, hasAnswer: () => Boolean(saved.trim()), sync() {
       const current = load(key) ?? '';
       if (current === saved) return;
       const hasDraft = field.value !== saved;
@@ -147,15 +145,13 @@ for (const card of document.querySelectorAll('.reflection-card[id]')) {
 
   if (fields.some(({ hasAnswer }) => hasAnswer())) recordCard();
   updateClear();
-  function updateCount() {
-    const answered = fields.filter(({ key }) => load(key)?.trim()).length;
-    count.textContent = message(copy.cardAnswerCount, { answered, total: fields.length });
-    card.classList.toggle('is-complete', fields.length > 0 && answered === fields.length);
+  function updateCompletion() {
+    card.classList.toggle('is-complete', fields.length > 0 && fields.every(({ hasAnswer }) => hasAnswer()));
   }
-  updateCount();
+  updateCompletion();
   observeAnswers(() => {
     for (const field of fields) field.sync();
-    updateCount();
+    updateCompletion();
     updateClear();
   }, reset);
 

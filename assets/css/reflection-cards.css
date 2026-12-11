@@ -11,20 +11,6 @@
   min-height: 44px;
 }
 
-.reflection-label {
-  color: var(--accent);
-  font-size: var(--meta-size);
-}
-
-.reflection-title-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 var(--space-xs);
-  margin-block: var(--reflection-title-gap, .2rem);
-}
-
-.reflection-card summary strong,
 .guide-steps > li > div > h3 {
   color: var(--ink);
   font-size: var(--subheading-size);

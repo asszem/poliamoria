@@ -136,10 +136,7 @@ function renderAnswers() {
   const cardsInView = Object.entries(catalog).filter(([, { route }]) => matchesView(route));
   const total = cardsInView.reduce((sum, [, { prompts }]) => sum + prompts.length, 0);
   const answered = answers.filter(({ card, id }) => catalog[card]?.prompts[id - 1] !== undefined).length;
-  page.querySelector('.answers-count').textContent = message(
-    answered === answers.length && total ? copy.answerProgress : copy.savedAnswerCount,
-    { answers: answers.length, total },
-  );
+  page.querySelector('.answers-count').textContent = message(copy.savedAnswerCount, { answers: answers.length });
   const progress = page.querySelector('.answers-progress');
   progress.max = total || 1;
   progress.value = answered;
@@ -200,19 +197,22 @@ function renderAnswers() {
       source.textContent = copy.jumpToCard;
       const name = catalog[card]?.title ?? answer.title ?? titles[card] ?? copy.reflectionLabel;
       source.setAttribute('aria-label', message(copy.jumpToNamedCard, { name }));
-      title.textContent = sections[card] && !catalog[card]?.numbers ? `${sections[card]}. ${name}` : name;
-      const answeredCount = allAnswers.filter((entry) => entry.card === card).length;
-      const questionCount = catalog[card]?.prompts.length ?? answeredCount;
-      const count = document.createElement('span');
-      count.className = 'reflection-count';
-      count.textContent = message(copy.cardAnswerCount, { answered: answeredCount, total: questionCount });
-      title.append(count);
+      const category = document.createElement('span');
+      category.className = 'reflection-label';
+      category.textContent = catalog[card]?.category ??
+        (answer.route === 'exercises' ? copy.exerciseLabel : copy.reflectionLabel);
+      const titleLine = document.createElement('span');
+      titleLine.className = 'reflection-title-line';
+      const heading = document.createElement('strong');
+      heading.textContent = name;
+      titleLine.append(heading);
+      title.append(category, titleLine);
       list.className = 'answers-list';
       group.append(title, list);
       const actions = document.createElement('div');
       actions.className = 'answers-card-actions';
       actions.append(source);
-      if (answeredCount) {
+      if (allAnswers.some((entry) => entry.card === card)) {
         const clearCard = document.createElement('button');
         clearCard.type = 'button';
         clearCard.className = 'reflection-clear answers-card-clear';
@@ -294,7 +294,7 @@ if (page) {
       clearedMessage = copy.cardCleared;
     } else if (sectionToClear) {
       removed = clearSectionAnswers(sectionToClear.dataset.answersView);
-      clearedMessage = copy.sectionAnswersCleared;
+      clearedMessage = '';
     } else {
       removed = clearAnswers();
       if (removed) expandedQuestions.clear();
