@@ -1,64 +1,78 @@
 [
   {
+    "id": "reflection-fears",
     "title": "Félelmek",
     "questions": [
       "Mitől félek ebben a helyzetben a leginkább?",
       "Mit jelentene számomra, ha ez a félelem valóra válna?",
       "Mennyire a jelen helyzetről szól ez az érzés, és mennyire korábbi tapasztalatokról?",
       "Milyen bizonyíték támasztja alá az aggodalmamat, és mi az, amit csak feltételezek?"
-    ]
+    ],
+    "examples": ["Attól félek, hogy kevesebb közös időnk lesz.", "Úgy érezném, hogy háttérbe szorultam.", "A mai késés mellett egy régi lemondás emléke is hat rám.", "Biztosan tudom, hogy késett. Azt csak feltételezem, hogy elfelejtett."]
   },
   {
+    "id": "reflection-self-esteem",
     "title": "Önbecsülés és összehasonlítás",
     "questions": [
       "Milyen mérce alapján hasonlítom össze magam a másik emberrel?",
       "Mit gondolok, miben vagyok kevés?",
       "Milyen tulajdonságaimat vagy értékeimet felejtem el ilyenkor észrevenni?",
       "Mit mondanék egy barátomnak, aki ugyanezt gondolja magáról?"
-    ]
+    ],
+    "examples": ["Azt figyelem, ki beszél könnyebben idegenekkel.", "Attól tartok, hogy mellettem kevésbé szórakoztató egy este.", "Elfelejtem, hogy figyelmesen meg tudok hallgatni másokat.", "Egy barátomnak azt mondanám, hogy egyetlen este alapján ne ítélje meg magát."]
   },
   {
+    "id": "reflection-attachment",
     "title": "Kötődés és biztonság",
     "questions": [
       "Mikor érzem magam biztonságban egy kapcsolatban?",
       "Milyen gesztusokból érzem, hogy fontos vagyok?",
       "Milyen kiszámíthatóságra van szükségem?",
       "Tudok-e segítséget vagy megnyugtatást kérni?"
-    ]
+    ],
+    "examples": ["Amikor szólunk egymásnak, ha változik a terv.", "Sokat jelent, ha magától javasol időpontot a találkozásra.", "Jó lenne előre tudnom, mikor lesz a következő közös esténk.", "Megkérdezhetem, hogy van-e ma tíz perce beszélgetni."]
   },
   {
+    "id": "reflection-needs",
     "title": "Szükségletek",
     "questions": [
       "Mi hiányzik most?",
       "Több közös időre, figyelemre, érintésre, megerősítésre vagy őszinteségre vágyom?",
       "Melyik szükségletemet tudom saját magam is támogatni?",
       "Melyikhez van szükségem a partnerem együttműködésére?"
-    ]
+    ],
+    "examples": ["Most a nyugodt, félbeszakítás nélküli beszélgetés hiányzik.", "Most több közös időre vágyom, akár egy rövid sétára.", "Szervezhetek magamnak egy pihentető estét.", "A közös időpont megtalálásához mindkettőnk naptára kell."]
   },
   {
+    "id": "reflection-boundaries",
     "title": "Határok és megállapodások",
     "questions": [
       "Mi az, amiben megállapodtunk?",
       "Mi az, ami ténylegesen sérült, és mi az, amitől csak tartok?",
       "Milyen saját határt szeretnék megfogalmazni?",
       "Milyen kérésnél marad valódi választási lehetősége a másiknak?"
-    ]
+    ],
+    "examples": ["Abban állapodtunk meg, hogy szólunk, ha elmarad egy közös program.", "A pénteki program elmaradt. Azt még nem tudom, hogy ez ismétlődni fog-e.", "Ha feszültté válik a beszélgetés, szeretnék szünetet kérni.", "Megkérdezhetem, jó-e neki a péntek, és felajánlhatok másik napot is."]
   },
   {
+    "id": "reflection-desires",
     "title": "Vágyak és irigység",
     "questions": [
       "Mit látok a másik életében vagy kapcsolatában, amire én is vágyom?",
       "Mit árul el ez a saját vágyaimról?",
       "Van-e mód arra, hogy ezt a vágyat a saját életemben is tápláljam?"
-    ]
+    ],
+    "examples": ["Azt irigylem, hogy rendszeresen jut ideje a barátaira.", "Én is szeretnék több könnyed, közös programot.", "Meghívhatok egy barátot egy hétvégi sétára."]
   },
   {
+    "id": "reflection-next-steps",
     "title": "Tanulás és következő lépések",
     "questions": [
       "Mit tudtam meg magamról ebből a helyzetből?",
       "Mi az, amit legközelebb másként szeretnék kipróbálni?",
       "Milyen segítséget vagy támogatást kérhetek?",
       "Mit szeretnék most elengedni, és mi az, amivel még foglalkoznom kell?"
-    ]
+    ],
+    "examples": ["Rájöttem, hogy a bizonytalan időpontok különösen megterhelnek.", "Várnék néhány percet, majd rákérdeznék a tervre.", "Kérhetek egy nyugodt beszélgetést vagy egy baráti meghallgatást.", "Elengedhetem a találgatást. A közös tervezésről még szeretnék beszélni."]
   }
 ]

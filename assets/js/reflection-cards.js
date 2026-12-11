@@ -1,3 +1,4 @@
+import { afterEditorExit, createAnswerActions, createAnswerBubble } from './answer-editor.js';
 import { collect, load, notifyAnswers, observeAnswers, save } from './reflection-storage.js';
 
 const intro = document.querySelector('.reflection-intro');
@@ -17,13 +18,6 @@ if (intro) {
   observeAnswers(() => {}, () => { intro.hidden = false; });
 }
 
-function action(text) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.textContent = text;
-  return button;
-}
-
 const fillSamples = [];
 const { sections } = JSON.parse(document.querySelector('#reflection-titles').textContent);
 
@@ -31,10 +25,11 @@ for (const card of document.querySelectorAll('.reflection-card[id]')) {
   const count = document.createElement('span');
   count.className = 'reflection-count';
   const title = card.querySelector('summary strong');
+  const icon = card.querySelector('summary .card-icon');
   const titleLine = document.createElement('span');
   titleLine.className = 'reflection-title-line';
   title.replaceWith(titleLine);
-  titleLine.append(title, count);
+  titleLine.append(title, count, icon);
   const clear = card.querySelector('.reflection-clear');
   const status = card.querySelector('.reflection-status');
   const fields = [];
@@ -49,21 +44,10 @@ for (const card of document.querySelectorAll('.reflection-card[id]')) {
     const key = card.id + ':answer:' + id;
     let saved = load(key) ?? '';
 
-    const response = document.createElement('button');
-    response.type = 'button';
-    response.className = 'reflection-answer';
-    const prompt = document.createElement('p');
-    prompt.className = 'reflection-answer-prompt';
-    prompt.textContent = numberedQuestion;
-    const entry = document.createElement('div');
-    entry.className = 'reflection-response';
-    entry.append(prompt, response);
-    const actions = document.createElement('div');
-    actions.className = 'answer-editor-actions';
-    const done = action('Kész');
-    const cancel = action('Mégse');
-    const remove = action('Válasz törlése');
-    actions.append(done, cancel, remove);
+    const { button: entry, text: response } = createAnswerBubble(numberedQuestion);
+    entry.classList.add('reflection-response');
+    response.classList.add('reflection-answer');
+    const { actions, done, cancel, remove } = createAnswerActions();
     label.after(actions, entry);
 
     function show() {
@@ -72,7 +56,7 @@ for (const card of document.querySelectorAll('.reflection-card[id]')) {
       entry.hidden = !saved.trim();
       label.hidden = !entry.hidden;
       actions.hidden = true;
-      return label.hidden ? response : field;
+      return label.hidden ? entry : field;
     }
 
     function commit(value) {
@@ -85,7 +69,7 @@ for (const card of document.querySelectorAll('.reflection-card[id]')) {
       return true;
     }
 
-    response.addEventListener('click', () => {
+    entry.addEventListener('click', () => {
       entry.hidden = true;
       label.hidden = false;
       field.focus();
@@ -94,30 +78,39 @@ for (const card of document.querySelectorAll('.reflection-card[id]')) {
       actions.hidden = false;
       remove.disabled = !saved.trim() && !field.value.trim();
     }
-    function hideActionsOnExit(event) {
-      if (event.relatedTarget !== field && !actions.contains(event.relatedTarget)) {
-        actions.hidden = true;
-      }
+    function saveEdit(value, focus) {
+      if (!commit(value)) return;
+      recordCard();
+      updateClear();
+      notifyAnswers();
+      const control = show();
+      if (focus) (control === field ? card.querySelector('summary') : control).focus();
     }
-    field.addEventListener('focusout', hideActionsOnExit);
-    actions.addEventListener('focusout', hideActionsOnExit);
-    field.addEventListener('focus', openActions);
-    field.addEventListener('input', openActions);
-    for (const [button, value] of [[done, () => field.value], [remove, () => '']]) {
-      button.addEventListener('click', () => {
-        if (!commit(value())) return;
-        recordCard();
-        updateClear();
-        notifyAnswers();
-        const control = show();
-        (control === field ? card.querySelector('summary') : control).focus();
+    function commitOnExit(event) {
+      if (event.relatedTarget === field || actions.contains(event.relatedTarget) || actions.hidden) return;
+      afterEditorExit(() => {
+        if (actions.hidden || document.activeElement === field || actions.contains(document.activeElement)) return;
+        if (field.value !== saved) saveEdit(field.value, false);
+        else show();
       });
     }
+    field.addEventListener('focusout', commitOnExit);
+    actions.addEventListener('focusout', commitOnExit);
+    field.addEventListener('focus', openActions);
+    field.addEventListener('input', openActions);
+    done.addEventListener('click', () => saveEdit(field.value, true));
+    remove.addEventListener('click', () => saveEdit('', true));
     cancel.addEventListener('click', () => {
       const control = show();
       (control === field ? card.querySelector('summary') : control).focus();
     });
-    fields.push({ id, question, key, field, commit, show, hasAnswer: () => Boolean(saved), reset() {
+    fields.push({ id, question, key, field, commit, show, hasAnswer: () => Boolean(saved), sync() {
+      const current = load(key) ?? '';
+      if (current === saved) return;
+      const hasDraft = field.value !== saved;
+      saved = current;
+      if (!hasDraft) show();
+    }, reset() {
       saved = '';
       show();
     } });
@@ -163,9 +156,14 @@ for (const card of document.querySelectorAll('.reflection-card[id]')) {
   function updateCount() {
     const answered = fields.filter(({ key }) => load(key)?.trim()).length;
     count.textContent = `${answered} / ${fields.length} megválaszolva`;
+    card.classList.toggle('is-complete', fields.length > 0 && answered === fields.length);
   }
   updateCount();
-  observeAnswers(updateCount, reset);
+  observeAnswers(() => {
+    for (const field of fields) field.sync();
+    updateCount();
+    updateClear();
+  }, reset);
 
   function openLinkedCard() {
     if (location.hash === '#' + card.id) card.open = true;
@@ -174,44 +172,46 @@ for (const card of document.querySelectorAll('.reflection-card[id]')) {
   openLinkedCard();
 }
 
-const sampleAction = document.createElement('button');
-sampleAction.type = 'button';
-sampleAction.className = 'reflection-sample-action';
-sampleAction.textContent = 'Kitöltés a mintaválaszokkal';
-sampleAction.hidden = true;
-document.body.append(sampleAction);
-
-let previousFocus = null;
-document.addEventListener('contextmenu', (event) => {
-  if (event.target.closest('textarea, input, [contenteditable="true"]')) {
-    sampleAction.hidden = true;
-    return;
-  }
-  event.preventDefault();
-  previousFocus = document.activeElement;
-  sampleAction.hidden = false;
-  const anchor = event.target.getBoundingClientRect();
-  const x = event.clientX || anchor.left;
-  const y = event.clientY || anchor.bottom;
-  sampleAction.style.left = Math.max(0, Math.min(x, innerWidth - sampleAction.offsetWidth)) + 'px';
-  sampleAction.style.top = Math.max(0, Math.min(y, innerHeight - sampleAction.offsetHeight)) + 'px';
-  sampleAction.focus({ preventScroll: true });
-});
-
-function closeSampleAction() {
+if (document.querySelector('[data-reflection-answer][placeholder]')) {
+  const sampleAction = document.createElement('button');
+  sampleAction.type = 'button';
+  sampleAction.className = 'reflection-sample-action';
+  sampleAction.textContent = 'Kitöltés a mintaválaszokkal';
   sampleAction.hidden = true;
-  previousFocus?.focus({ preventScroll: true });
-}
+  document.body.append(sampleAction);
 
-sampleAction.addEventListener('click', () => {
-  for (const fill of fillSamples) fill();
-  notifyAnswers();
-  closeSampleAction();
-});
-sampleAction.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') closeSampleAction();
-});
-document.addEventListener('pointerdown', (event) => {
-  if (event.target !== sampleAction) sampleAction.hidden = true;
-});
-sampleAction.addEventListener('blur', () => { sampleAction.hidden = true; });
+  let previousFocus = null;
+  document.addEventListener('contextmenu', (event) => {
+    if (event.target.closest('textarea, input, [contenteditable="true"]')) {
+      sampleAction.hidden = true;
+      return;
+    }
+    event.preventDefault();
+    previousFocus = document.activeElement;
+    sampleAction.hidden = false;
+    const anchor = event.target.getBoundingClientRect();
+    const x = event.clientX || anchor.left;
+    const y = event.clientY || anchor.bottom;
+    sampleAction.style.left = Math.max(0, Math.min(x, innerWidth - sampleAction.offsetWidth)) + 'px';
+    sampleAction.style.top = Math.max(0, Math.min(y, innerHeight - sampleAction.offsetHeight)) + 'px';
+    sampleAction.focus({ preventScroll: true });
+  });
+
+  function closeSampleAction() {
+    sampleAction.hidden = true;
+    previousFocus?.focus({ preventScroll: true });
+  }
+
+  sampleAction.addEventListener('click', () => {
+    for (const fill of fillSamples) fill();
+    notifyAnswers();
+    closeSampleAction();
+  });
+  sampleAction.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeSampleAction();
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (event.target !== sampleAction) sampleAction.hidden = true;
+  });
+  sampleAction.addEventListener('blur', () => { sampleAction.hidden = true; });
+}

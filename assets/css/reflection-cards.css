@@ -38,30 +38,8 @@
 
 .reflection-status:empty { margin: 0; }
 
-.reflection-card textarea::placeholder { color: var(--placeholder-ink); opacity: 1; }
-.reflection-card textarea:focus::placeholder { opacity: 0; }
-
-.answer-editor-actions:not([hidden]) {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
-  margin-block-end: var(--space);
-}
-
 .reflection-response { margin-block: var(--space); }
-.reflection-answer-prompt { margin-block-end: 0; font-weight: 650; }
-.reflection-answer {
-  padding: .35rem 0;
-  border: 0;
-  background: transparent;
-  color: var(--accent);
-  text-align: start;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.reflection-answer:hover { color: var(--ink); background: transparent; }
-
-.reflection-card .answer-field[hidden] { display: none; }
+:is(.reflection-card, .exercise) .answer-field[hidden] { display: none; }
 
 @media (min-width: 64rem) {
   .reflection-pair {
@@ -104,9 +82,26 @@
 
 .reflection-sample-action:hover { background: var(--surface); }
 
-.reflection-count {
-  display: block;
-  color: var(--muted);
-  font-size: var(--meta-size);
-  font-weight: 500;
+.reflection-grid {
+  display: grid;
+  align-items: start;
+  gap: var(--card-space);
+}
+
+.reflection-column { display: contents; }
+
+.reflection-column > .reflection-card {
+  order: var(--reflection-position);
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}
+
+@media (min-width: 48rem) {
+  .reflection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reflection-column {
+    display: grid;
+    min-width: 0;
+    gap: var(--card-space);
+  }
 }

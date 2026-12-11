@@ -17,8 +17,6 @@ const [exercises, questions, resources] = await Promise.all([
   loadData('exercises'), loadData('questions'), loadData('resources'),
 ]);
 
-const actions = JSON.parse(await read(new URL('configuration/exercise-actions.json', root)));
-
 const home = 'home';
 const siteTitle = 'Féltékenység';
 const siteUrl = 'https://asszem.github.io/poliamoria/';
@@ -44,7 +42,7 @@ for (const section of sections) {
 }
 
 const content = new Map([
-  ['exercises', () => renderExercises(exercises, actions, exerciseSources, resources).replace(/<(\/?)h4>/g, '<$1h3>')],
+  ['exercises', () => renderExercises(exercises, exerciseSources, resources).replace(/<(\/?)h4>/g, '<$1h3>')],
   ['reflection', () => renderQuestions(questions)],
   ['resources', () => renderResources(resources)],
 ]);
@@ -77,8 +75,27 @@ for (const page of pages) {
     },
   );
 }
+for (const { id, title } of questions) {
+  reflectionSections[id] = Object.keys(reflectionSections).length + 1;
+  reflectionTitles[id] = title;
+}
+const answerExamples = Object.fromEntries([...questions, ...exercises]
+  .filter(({ examples }) => examples?.length)
+  .map(({ id, examples }) => [id, examples]));
+const questionCatalog = Object.fromEntries([
+  ...questions.map(({ id, title, questions: prompts }) => [id, { title, route: 'reflection', prompts }]),
+  ...exercises.filter(({ fields }) => fields.length)
+    .map(({ id, title, fields }) => [id, { title, route: 'exercises', prompts: fields }]),
+]);
+for (const [, id, body] of sections.join('\n').matchAll(/<details class="reflection-card"[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/details>/g)) {
+  const prompts = [...body.matchAll(/<label class="answer-field"><span>([^<]+)<\/span>/g)].map(([, prompt]) => prompt);
+  questionCatalog[id] = { title: reflectionTitles[id], route: 'understanding', prompts };
+  answerExamples[id] = [...body.matchAll(/placeholder="([^"]+)"/g)].map(([, sample]) => sample);
+}
 const reflectionTitleData = JSON.stringify({
   titles: reflectionTitles,
+  examples: answerExamples,
+  catalog: questionCatalog,
   sections: reflectionSections,
   total: pages.reduce((count, { section }) => count + [...section.matchAll(/data-reflection-answer=/g)].length, 0),
 }).replaceAll('<', '\\u003c');
@@ -111,9 +128,13 @@ function renderPage(page) {
     .replaceAll('"./assets/', `"${prefix}assets/`)
     .replace('<!-- exercise-script -->', page.id === 'exercises' ?
       `<script type="module" src="${prefix}assets/js/exercises.js"></script>` : '')
-    .replace('<!-- reflection-assets -->', page.section.includes('data-reflection-answer=') ?
-      `<link rel="stylesheet" href="${prefix}assets/css/reflection-cards.css">
-  <script type="module" src="${prefix}assets/js/reflection-cards.js"></script>` : '')
+    .replace('<!-- reflection-assets -->', () => {
+      const hasReflection = page.section.includes('data-reflection-answer=');
+      const styles = hasReflection || page.id === 'exercises'
+        ? `<link rel="stylesheet" href="${prefix}assets/css/reflection-cards.css">` : '';
+      return hasReflection ? `${styles}
+  <script type="module" src="${prefix}assets/js/reflection-cards.js"></script>` : styles;
+    })
     .replace('<!-- reflection-titles -->', () =>
       `<script type="application/json" id="reflection-titles">${reflectionTitleData}</script>`)
     .replace('<!-- sorting-assets -->', page.section.includes('class="sorting-exercise"') ?

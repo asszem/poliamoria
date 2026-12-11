@@ -4,6 +4,13 @@ const cards = [...pool.querySelectorAll('.sort-card')];
 const zones = exercise.querySelectorAll('.sort-zone');
 const feedback = exercise.querySelector('.sort-feedback');
 const reset = exercise.querySelector('.sort-reset');
+const card = exercise.closest('.exercise');
+const indicator = card.querySelector('.exercise-completion');
+
+function setCompletion(complete) {
+  card.classList.toggle('is-complete', complete);
+  indicator.setAttribute('aria-label', complete ? 'Befejezve' : 'Nincs befejezve');
+}
 let selected = null;
 let dragged = null;
 
@@ -36,6 +43,7 @@ function place(card, zone, moveFocus) {
   reset.hidden = false;
   const remaining = cards.find((item) => !item.hidden);
   report(remaining ? `Helyes: „${card.textContent}”` : 'Helyes! Minden példát besoroltál.', 'correct');
+  setCompletion(!remaining);
   if (moveFocus) (remaining ?? reset).focus();
 }
 
@@ -77,6 +85,7 @@ reset.addEventListener('click', () => {
   for (const card of cards) card.hidden = false;
   for (const zone of zones) zone.querySelector('.sort-matches').replaceChildren();
   report('', '');
+  setCompletion(false);
   reset.hidden = true;
   cards[0].focus();
 });

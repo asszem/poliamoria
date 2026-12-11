@@ -11,7 +11,7 @@ const categories = {
   rituals: 'Kapcsolati rituálék',
 };
 
-export function renderExercises(exercises, actions, sources, resources) {
+export function renderExercises(exercises, sources, resources) {
   const resourceUrls = new Map(resources.map(({ id, url }) => [id, url]));
   const options = Object.entries(categories).map(([key, label]) =>
     `<option value="${key}">${label}</option>`).join('');
@@ -19,24 +19,18 @@ export function renderExercises(exercises, actions, sources, resources) {
   const chips = Object.entries(categories).map(([key, label]) =>
     `<button type="button" value="${key}" aria-pressed="${key === 'all'}">${label}</button>`).join('');
 
-  const cards = exercises.map(({ id, title, categories: tags, metadata, preview, body, fields, emotions = [], related = [], topics = [] }) => {
-    const action = actions[id];
-    if ((fields.length && (!Array.isArray(action) || fields.length !== action.length ||
-      action.some((suggestion) => typeof suggestion !== 'string' || !suggestion.trim()))) ||
-      emotions.some((emotion) => typeof action?.[emotion] !== 'string' || !action[emotion].trim())) {
-      throw new Error(`Missing plan suggestion for exercise: ${id}`);
-    }
+  const cards = exercises.map(({ id, title, categories: tags, metadata, preview, body, fields, examples = [], related = [], topics = [] }) => {
     const fieldMarkup = fields.map((prompt, index) =>
-      `<label class="answer-field"><span>${escape(prompt)}</span><textarea rows="3" autocomplete="off" data-action="${escape(action[index])}"></textarea></label>`
+      `<label class="answer-field"><span>${escape(prompt)}</span><textarea rows="3" autocomplete="off" placeholder="${escape(examples[index])}"></textarea></label>`
     ).join('\n');
-    const emotionMarkup = emotions.map((emotion) =>
-      `<label><input type="checkbox" data-action="${escape(action[emotion])}" value="${escape(emotion)}"> ${escape(emotion)}</label>`).join('\n');
     const saveControls = fields.length ? `
       <button type="button" class="save-exercise-answers" disabled hidden>A mentéshez válaszolj minden kérdésre</button>
+      <p class="exercise-saved" role="status" hidden>A válaszokat megtalálod a <a href="#my-answers">Válaszaim</a> menüben.</p>
+      <div class="exercise-clear-row">
+        <button class="reflection-clear exercise-clear" type="button" hidden>Válaszok törlése ezen a kártyán</button>
+      </div>
       <p class="copy-status" role="status"></p>` : '';
-    const content = body
-      .replace('<!-- fields -->', () => fieldMarkup)
-      .replace('<!-- emotions -->', () => `<fieldset class="emotion-list"><legend>Milyen érzések lehetnek még jelen?</legend>${emotionMarkup}</fieldset>`);
+    const content = body.replace('<!-- fields -->', () => fieldMarkup);
     const topicLinks = [...new Map([...(sources.get(id) ?? []), ...topics].map((link) => [link.id, link])).values()];
     const theoryLinks = related.filter((link) => resourceUrls.has(link.id));
     const otherLinks = related.filter((link) => !resourceUrls.has(link.id));
@@ -62,7 +56,10 @@ export function renderExercises(exercises, actions, sources, resources) {
     return `<details class="exercise" data-card-type="exercise" id="${escape(id)}" data-categories="${tags.map(escape).join(' ')}">
       <summary>
         <h2>
-          ${cardIcon}<span class="exercise-title">${escape(title)}</span>
+          <span class="exercise-title-row">
+            <span class="exercise-title">${escape(title)}</span>
+            <span class="card-icon exercise-completion" role="img" aria-label="Nincs befejezve"></span>
+          </span>
           <span class="exercise-meta"><span class="tag">${escape(metadata.category)}</span> · ${caption}</span>
           <span class="exercise-purpose">${escape(preview)}</span>
         </h2>
@@ -77,28 +74,27 @@ export function renderExercises(exercises, actions, sources, resources) {
       <label for="exercise-category">Gyakorlatok kategóriája</label>
       <select id="exercise-category">${options}</select>
     </div>
-    <div class="exercise-tools">
-      <p id="exercise-count" role="status"></p>
-      <a href="#exercise-plan">Ugrás a javaslataimhoz ↓</a>
-    </div>
+    <p id="exercise-count" role="status"></p>
   </div>
-  <div class="exercise-list">${cards.join('\n')}</div>
-  <section class="exercise-plan" id="exercise-plan" aria-labelledby="plan-title" hidden>
-    <h2 id="plan-title">Személyes következő lépések</h2>
-    <p>Az itt megadott válaszaid alapján. Válaszd ki azt a lépést, amelyik most a legtöbbet segítene.</p>
-    <p id="plan-count" role="status">Adj meg legalább egy választ, vagy jelölj be egy érzést a gyakorlatokban.</p>
-    <ol id="plan-list"></ol>
-    <button class="copy-plan" type="button" hidden>Javaslatok másolása</button>
-    <p class="copy-status" id="plan-status" role="status"></p>
-    <label class="copy-fallback" id="plan-fallback" hidden>Kijelölhető javaslatok<textarea readonly rows="8"></textarea></label>
-  </section>`;
+  <div class="exercise-list">${cards.join('\n')}</div>`;
 }
 
 export function renderQuestions(groups) {
-  return `<div class="question-list">${groups.map(({ title, questions }) =>
-    `<details data-card-type="reflection" open><summary>${cardIcon}${escape(title)}</summary><ul>${questions.map((question) =>
-      `<li>${escape(question)}</li>`).join('')}</ul></details>`
-  ).join('\n')}</div>`;
+  const cards = groups.map(({ id, title, questions, examples }, position) =>
+    `<details class="reflection-card" data-card-type="reflection" id="${escape(id)}" style="--reflection-position: ${position + 1}">
+      <summary>${cardIcon}<span class="reflection-label">Önismereti kérdések</span><strong>${escape(title)}</strong></summary>
+      <div class="reflection-body">
+        <p class="reflection-status" role="status"></p>
+        ${questions.map((question, index) => `<label class="answer-field"><span>${escape(question)}</span><textarea rows="3" data-reflection-answer="${index + 1}" autocomplete="off" placeholder="${escape(examples[index])}"></textarea></label>`).join('\n')}
+        <div class="reflection-actions">
+          <button class="reflection-clear" type="button" hidden>Válaszok törlése ezen a kártyán</button>
+        </div>
+      </div>
+    </details>`
+  );
+  const columns = [0, 1].map((column) =>
+    `<div class="reflection-column">${cards.filter((_, position) => position % 2 === column).join('\n')}</div>`);
+  return `<div class="reflection-grid">${columns.join('\n')}</div>`;
 }
 
 export function renderResources(resources) {

@@ -42,18 +42,9 @@
 .answers-list { max-width: none; padding: 0; margin: 0; list-style: none; }
 .answers-list li + li { margin-block-start: var(--space); }
 .answers-list label { display: block; font-weight: 650; }
-.answers-response {
-  width: 100%;
-  margin-block-start: var(--space-xs);
-  padding: .5rem .75rem;
-  text-align: start;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  font-size: var(--body-size);
-  font-weight: 400;
-}
-.answers-list form:not(:focus-within) .answers-edit-actions { display: none; }
-.answers-list form button { margin: var(--space-xs) var(--space-xs) 0 0; }
+.answers-list form:not(:focus-within) .answer-editor-actions { display: none; }
+.answers-list form .answer-editor-actions { margin-block-start: var(--space-xs); }
+.answers-card-clear { color: var(--muted); }
 .answers-note { font-size: var(--meta-size); color: var(--muted); }
 
 .answers-count { margin-block-end: 0; }
@@ -99,3 +90,17 @@
 
 .answers-tabs { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-block-end: var(--space); }
 .answers-tabs button[aria-pressed="true"] { background: var(--sage-card); border-color: var(--sage-edge); }
+
+.answers-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-block-start: var(--space);
+}
+
+.answers-show-unanswered[aria-pressed="true"] {
+  background: var(--sage-card);
+  border-color: var(--sage-edge);
+}
+
+.answers-groups summary .reflection-count { margin-inline-start: var(--space-xs); }

@@ -27,13 +27,12 @@ export function saveExercise(card, title, questions) {
   return save('exercise:' + card, JSON.stringify({ title, questions }));
 }
 
-export function editAnswer({ card, route, id }, value) {
+export function editAnswer({ card, route, id, question, title }, value) {
   if (route !== 'exercises') return save(card + ':answer:' + id, value);
   const record = JSON.parse(load('exercise:' + card) ?? 'null');
-  if (!record) return false;
-  const questions = record.questions.map((question) =>
-    question.id === id ? { ...question, answer: value } : question);
-  return saveExercise(card, record.title, questions);
+  const questions = (record?.questions ?? []).filter((entry) => entry.id !== id);
+  if (value) questions.push({ id, question: question ?? record?.questions.find((entry) => entry.id === id)?.question, answer: value });
+  return saveExercise(card, record?.title ?? title, questions);
 }
 
 export function getAnswers() {
@@ -61,6 +60,17 @@ export function getAnswers() {
     // The collection is unavailable when browser storage is blocked.
   }
   return answers;
+}
+
+export function clearAnswerCard({ card, route }) {
+  if (route === 'exercises') return save('exercise:' + card, '');
+  try {
+    const keys = Object.keys(localStorage).filter((key) => key.startsWith(prefix + card + ':answer:'));
+    for (const key of keys) localStorage.removeItem(key);
+    return save('collected:' + card, '') && save(card + ':review', '');
+  } catch {
+    return false;
+  }
 }
 
 export function clearAnswers() {

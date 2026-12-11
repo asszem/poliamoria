@@ -23,13 +23,11 @@ test('the guide starts at the first chapter and advances through each configured
   }
 });
 
-test('each exercise answer control has a suggestion and the plan has a jump link', async () => {
+test('exercises have standalone answer controls and no suggestions panel', async () => {
   const page = await read('dist/exercises/index.html');
-  const controls = [...page.matchAll(/<textarea rows="3"[^>]*>|<input type="checkbox"[^>]*>/g)];
-  assert.ok(controls.length > 0);
-  for (const [control] of controls) assert.match(control, /data-action="[^"]+"/);
-  assert.match(page, /href="#exercise-plan"/);
-  assert.match(page, /id="exercise-plan"/);
+  assert.match(page, /class="save-exercise-answers"/);
+  assert.match(page, /id="exercise-count"/);
+  assert.doesNotMatch(page, /exercise-plan|Ugrás a javaslataimhoz|Személyes következő lépések/);
 });
 
 test('each information card has an optional reflection card', async () => {
@@ -42,7 +40,7 @@ test('each information card has an optional reflection card', async () => {
     const keys = [...body.matchAll(/data-reflection-answer="([^"]+)"/g)].map(([, key]) => key);
     assert.ok(keys.length >= 3, id);
     assert.equal(new Set(keys).size, keys.length, id);
-    assert.equal([...body.matchAll(/placeholder="Példa: [^"]+"/g)].length, keys.length, id);
+    assert.equal([...body.matchAll(/placeholder="(?!Például\s|Példa:)[^"]+"/g)].length, keys.length, id);
     assert.doesNotMatch(body, /class="reflection-continue"/, id);
     assert.match(body, /class="reflection-clear"/, id);
   }
@@ -99,8 +97,6 @@ test('sorting has its own exercise card, linked alongside the request exercise',
   assert.doesNotMatch(chapter, /class="sorting-exercise"/);
   assert.match(chapter, /exercises\/#sort-feeling-and-reaction/);
   assert.match(chapter, /exercises\/#request-or-demand/);
-  const reflection = await read('dist/reflection/index.html');
-  assert.match(reflection, /<details data-card-type="reflection" open>/);
 });
 
 test('every exercise separates internal topics from external theory', async () => {
@@ -118,5 +114,38 @@ test('every exercise separates internal topics from external theory', async () =
     const markup = page.slice(start, next < 0 ? undefined : next);
     assert.match(markup, /Kapcsolódó témák<\/span><a href="..\//, id);
     assert.match(markup, /Kapcsolódó elmélet<\/span><a href="https:\/\//, id);
+  }
+});
+
+test('the self-knowledge chapter renders every question group as an answerable reflection card', async () => {
+  const page = await read('dist/reflection/index.html');
+  const groups = JSON.parse(await read('src/data/questions.json'));
+  assert.match(page, /class="reflection-grid"/);
+  assert.match(page, /assets\/js\/reflection-cards\.js/);
+  assert.equal([...page.matchAll(/data-reflection-answer=/g)].length,
+    groups.reduce((count, { questions }) => count + questions.length, 0));
+  assert.equal([...page.matchAll(/class="reflection-column"/g)].length, 2);
+  for (const { id } of groups) {
+    const tag = page.match(new RegExp(`<details[^>]*id="${id}"[^>]*>`))?.[0];
+    assert.ok(tag, id);
+    assert.doesNotMatch(tag, /\sopen[\s>]/, id);
+  }
+});
+
+test('the iceberg exercise has four written prompts and no extra emotion checklist', async () => {
+  const page = await read('dist/exercises/index.html');
+  const card = page.match(/id="beneath-the-surface"[\s\S]*?<\/details>/)?.[0];
+  assert.ok(card);
+  assert.equal([...card.matchAll(/<textarea\b/g)].length, 4);
+  assert.match(card, /class="save-exercise-answers"/);
+  assert.doesNotMatch(card, /emotion-list|Milyen érzések lehetnek még jelen\?/);
+});
+
+test('all written answer fields on the guide pages have sample placeholders', async () => {
+  for (const route of ['understanding', 'reflection', 'exercises']) {
+    const page = await read(`dist/${route}/index.html`);
+    const fields = [...page.matchAll(/<textarea\b[^>]*>/g)];
+    assert.ok(fields.length > 0, route);
+    for (const [field] of fields) assert.match(field, /placeholder="(?!Például\s|Példa:)[^"]+"/, route);
   }
 });

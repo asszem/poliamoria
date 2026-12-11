@@ -11,7 +11,7 @@ This site is a Hungarian-language guide to understanding and working with jealou
 - `index.html` is the shared page template. Edit topic copy in `src/sections/` and exercise, reflection, and resource records in `src/data/`.
 - `scripts/build.mjs` uses Node.js built-ins to generate the homepage and one directory per topic in `dist/`. `scripts/render-content.mjs` renders the JSON records into HTML. Edit the sources and regenerate the ignored output.
 - Numbered fragments build in filename order. Each starts with a uniquely identified `<section>`. Topic routes derive from section IDs, and the build rewrites fragment links into relative links between pages. Preserve existing route and anchor IDs when editing content and check legacy homepage hash links if navigation changes.
-- `configuration/journey.json` defines chapter order and labels. `configuration/exercise-actions.json` defines exercise suggestions by prompt position or emotion label. The build validates both against the content sources. See the README for their formats. Design tokens stay in the CSS that consumes them.
+- `configuration/journey.json` defines chapter order and labels. The build validates the chapter IDs against the content sources. Design tokens stay in the CSS that consumes them.
 - `assets/css/` contains the reset, design tokens, and site styles. `assets/js/` contains native JavaScript modules for navigation and exercise interactions. The build copies assets to `dist/assets/`.
 
 ## Implementation and editorial conventions
@@ -26,5 +26,5 @@ This site is a Hungarian-language guide to understanding and working with jealou
 
 - Run `node scripts/build.mjs` from the repository root. CI uses Node.js 24.
 - Run `./run-local.sh` to build and serve `dist/` at `http://127.0.0.1:8000/`. The server requires Python 3. Rebuild after edits to refresh the running preview.
-- After building, run `node tests/guide-build.test.mjs` to check the generated chapter flow and exercise suggestion wiring. For rendered-site changes, build and check the affected pages for valid HTML, console errors, and correct layout at mobile and desktop widths. Exercise affected interactions and verify links when routes or anchors change. Apply the global lightweight verification rules for instruction-only changes.
+- After building, run `node tests/guide-build.test.mjs` to check the generated chapter flow and exercise answer controls. For rendered-site changes, build and check the affected pages for valid HTML, console errors, and correct layout at mobile and desktop widths. Exercise affected interactions and verify links when routes or anchors change. Apply the global lightweight verification rules for instruction-only changes.
 - The manually dispatched GitHub Pages workflow builds and publishes `dist/` and requires a nonempty owner-approved imprint fragment at `src/sections/11-imprint.html`. `deploy.sh` dispatches that workflow for an already-pushed branch. Follow the README release procedure for checking resource links and support-provider details against official sources and recording the review date in the footer.

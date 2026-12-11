@@ -19,6 +19,7 @@
       "Mire lenne szükségem?",
       "Mi lehet a következő kíméletes lépés?"
     ],
+    "examples": ["A párom este jelezte, hogy később ér haza.", "Arra gondoltam, hogy szívesebben marad másokkal.", "A késés biztos. Az indokait még nem ismerem.", "Feszült vagyok, és egy kicsit szomorú.", "Most kiszámíthatóságra és néhány perc nyugalomra lenne szükségem.", "Megvárhatom, amíg megnyugszom, aztán rákérdezhetek a tervre."],
     "preview": "A gyakorlat segít különválasztani azt, amit biztosan tudsz, attól, amit a helyzetről gondolsz vagy feltételezel.",
     "related": [{"id": "resource-1", "title": "Érzelemszabályozás elmélete"}]
   },
@@ -33,20 +34,21 @@
       "duration": "7–10 perc",
       "format": "egyéni vagy páros"
     },
-    "body": "<h4>Bevezető</h4>\n<p>A féltékenység lehet az a felszíni érzés, amely alatt több más érzés, félelem vagy szükséglet húzódik meg. A cél nem egyetlen „igazi ok” megtalálása, hanem több lehetséges réteg észrevétele.</p>\n<h4>Lépések</h4>\n<ol><li>Nevezd meg a helyzetet, amelyben féltékeny lettél.</li><li>Írd le az első automatikus gondolatodat.</li><li>Válaszd ki, milyen érzések lehetnek még jelen: félelem, szomorúság, magány, düh, szégyen, bizonytalanság, csalódottság, vágyakozás.</li><li>Kérdezd meg: „Mitől tartok?”</li><li>Kérdezd meg: „Mire lenne szükségem?”</li><li>Válaszd ki, melyik szükségletedről tudnál a partnereddel beszélni.</li></ol>\n<h4>Záró kérdések</h4>\n<ul><li>Melyik réteg lepett meg?</li><li>Van olyan szükségletem, amelyről korábban nehezen beszéltem?</li></ul>\n<!-- emotions -->",
-    "fields": [],
-    "emotions": [
-      "félelem",
-      "szomorúság",
-      "magány",
-      "düh",
-      "szégyen",
-      "bizonytalanság",
-      "csalódottság",
-      "vágyakozás"
+    "body": "<h4>Bevezető</h4>\n<p>A féltékenység lehet az a felszíni érzés, amely alatt több más érzés, félelem vagy szükséglet húzódik meg. A cél nem egyetlen „igazi ok” megtalálása, hanem több lehetséges réteg észrevétele.</p>\n<h4>Lépések</h4>\n<ol><li>Nevezd meg a helyzetet, amelyben féltékeny lettél.</li><li>Írd le az első automatikus gondolatodat.</li><li>Válaszd ki, milyen érzések lehetnek még jelen: félelem, szomorúság, magány, düh, szégyen, bizonytalanság, csalódottság, vágyakozás.</li><li>Kérdezd meg: „Mitől tartok?”</li><li>Kérdezd meg: „Mire lenne szükségem?”</li><li>Válaszd ki, melyik szükségletedről tudnál a partnereddel beszélni.</li></ol>\n<h4>Kérdések</h4>\n<!-- fields -->",
+    "fields": [
+      "Mitől tartok?",
+      "Mire lenne szükségem?",
+      "Melyik réteg lepett meg?",
+      "Van olyan szükségletem, amelyről korábban nehezen beszéltem?"
     ],
+    "examples": ["Attól, hogy ritkábban lesz kettesben töltött időnk.", "Előre egyeztetett közös idő segítene.", "Meglepett, hogy a düh mögött inkább magányt éreztem.", "Nehéz volt kimondanom, hogy több kezdeményezésre vágyom."],
     "preview": "A cél nem egyetlen „igazi ok” megtalálása, hanem több lehetséges réteg észrevétele.",
-    "related": [{"id": "resource-1", "title": "Érzelemszabályozás elmélete"}]
+    "related": [
+      {
+        "id": "resource-1",
+        "title": "Érzelemszabályozás elmélete"
+      }
+    ]
   },
   {
     "id": "underlying-fear",
@@ -68,6 +70,7 @@
       "„Amit szeretnék megőrizni…”",
       "„Ami most segítene…”"
     ],
+    "examples": ["Attól félek, hogy elmaradnak a közös estéink.", "Úgy érezném, hogy kevésbé számíthatok a közös időre.", "Az lenne a legfájdalmasabb, hogy hiányozna a közelség.", "Szeretném megőrizni a hétvégi beszélgetéseinket.", "Segítene, ha keresnénk egy másik alkalmat erre a hétre."],
     "preview": "Figyeld meg, melyik mondat mögött van olyan szükséglet, amelyről tudnál beszélni.",
     "related": [{"id": "resource-1", "title": "Érzelemszabályozás elmélete"}]
   },
@@ -114,10 +117,6 @@
       {
         "id": "resource-10",
         "title": "Földelési technikák"
-      },
-      {
-        "id": "support",
-        "title": "További segítség"
       }
     ],
     "preview": "Mitől lenne a következő öt perc egy kicsit könnyebb?"
@@ -141,6 +140,7 @@
       "„Most arra lenne szükségem, hogy…”",
       "„Nem kell rögtön megoldanom mindent…”"
     ],
+    "examples": ["Érthető, hogy most nehéz, mert nagyon vártam ezt a találkozót.", "Mások is érezhetnek bizonytalanságot, amikor megváltozik egy fontos terv.", "Most arra lenne szükségem, hogy pihenjek egy kicsit.", "Nem kell rögtön megoldanom mindent. Holnap is visszatérhetek rá."],
     "related": [
       {
         "id": "resource-2",
@@ -187,24 +187,8 @@
       "Hogyan fogalmazhatom meg világosan, fenyegetés nélkül?",
       "Mit teszek, ha a másik nemet mond?"
     ],
+    "examples": ["Szeretnék előre egyeztetni egy közös estét.", "A közös idő kiszámíthatósága fontos nekem.", "Jó lenne keddre vagy csütörtökre megbeszélnünk egy vacsorát. Neked melyik fér bele?", "Megkérdezem, hogy másik nap jobb lenne-e neki."],
     "preview": "Kérésként megfogalmazva a másiknak marad lehetősége válaszolni és egyeztetni.",
-    "related": [{"id": "resource-5", "title": "A jól működő párkapcsolat"}]
-  },
-  {
-    "id": "relationship-check-in",
-    "title": "Kapcsolati check-in",
-    "topics": [{"id": "together", "title": "Közös kapcsolati rituálék és beszélgetések"}],
-    "categories": [
-      "rituals"
-    ],
-    "metadata": {
-      "category": "közös kapcsolati gyakorlat",
-      "duration": "15–20 perc",
-      "format": "két vagy több ember"
-    },
-    "body": "<h4>Keret</h4>\n<p>Válasszatok nyugodt időpontot. A beszélgetés ne közvetlenül egy konfliktus csúcspontján történjen. Mindkét fél kapjon megszakítás nélküli időt.</p>\n<h4>Menet</h4>\n<ol><li>Mi működött jól a kapcsolatunkban az elmúlt időszakban?</li><li>Mikor éreztem magam közel hozzád?</li><li>Volt olyan pillanat, amikor bizonytalannak vagy háttérbe szorítottnak éreztem magam?</li><li>Mire lenne szükségem a következő időszakban?</li><li>Mi az, amit én tudok vállalni?</li><li>Van-e olyan megállapodás, amelyet pontosítani vagy újragondolni szeretnénk?</li></ol>\n<h4>Megállapodás</h4>\n<p>A beszélgetés végén legfeljebb egy-két konkrét, mindkét fél számára vállalható lépést válasszatok. Egy későbbi időpontban nézzetek rá újra, hogy működött-e.</p>",
-    "fields": [],
-    "preview": "Mindkét fél kapjon megszakítás nélküli időt.",
     "related": [{"id": "resource-5", "title": "A jól működő párkapcsolat"}]
   },
   {
@@ -227,6 +211,7 @@
       "Nem válik ellenőrzéssé vagy kötelező jelentkezéssé?",
       "Mikor nézünk rá újra, hogy működik-e?"
     ],
+    "examples": ["Ha valamelyikünk több napra elutazik.", "Jólesne egy rövid esti üzenet, amikor mindkettőnknek belefér.", "Kipróbálhatjuk, ha mindketten szívesen vállaljuk.", "Egy kihagyott üzenet miatt nem kérünk magyarázatot.", "A következő hétvégén megbeszéljük, jól esett-e mindkettőnknek."],
     "preview": "Egy apró, előre egyeztetett gesztus segíthet átvészelni egy nehéz időszakot.",
     "related": [{"id": "resource-5", "title": "A jól működő párkapcsolat"}]
   },
@@ -245,11 +230,7 @@
     "body": "<h4>Mondatváz</h4>\n<ul><li>„Azt hallom, hogy…”</li><li>„Jól értem, hogy a legnehezebb most az, hogy…?”</li><li>„Szeretném komolyan venni, amit érzel.”</li><li>„Amit szívesen vállalok…”</li><li>„Ami nekem nem fér bele…”</li><li>„Keressünk olyan megoldást, ami mindkettőnk számára vállalható.”</li></ul>\n<h4>Reflexió</h4>\n<ul><li>Meghallgattam a másikat anélkül, hogy rögtön kijavítottam volna?</li><li>Világosan elmondtam, mit tudok vállalni?</li><li>Megtartottam a saját határaimat?</li></ul>",
     "fields": [],
     "related": [
-      {"id": "resource-5", "title": "A jól működő párkapcsolat"},
-      {
-        "id": "support",
-        "title": "További segítség"
-      }
+      {"id": "resource-5", "title": "A jól működő párkapcsolat"}
     ],
     "preview": "Világosan elmondtam, mit tudok vállalni?"
   }
