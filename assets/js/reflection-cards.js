@@ -137,7 +137,6 @@ for (const card of document.querySelectorAll('.reflection-card[id]')) {
     const keys = [...fields.map(({ key }) => key), card.id + ':review', 'collected:' + card.id];
     if (keys.map((key) => save(key, '')).every(Boolean)) {
       reset();
-      status.textContent = copy.cardCleared;
       card.querySelector('summary').focus();
     } else status.textContent = copy.clearReflectionError;
     notifyAnswers();

@@ -136,7 +136,7 @@ for (const button of document.querySelectorAll('.save-exercise-answers')) {
       return;
     }
     for (const field of fields) field.value = '';
-    status.textContent = copy.cardCleared;
+    status.textContent = '';
     notifyAnswers();
     fields[0]?.focus({ preventScroll: true });
   });

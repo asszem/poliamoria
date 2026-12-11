@@ -136,7 +136,7 @@ function renderAnswers() {
   const cardsInView = Object.entries(catalog).filter(([, { route }]) => matchesView(route));
   const total = cardsInView.reduce((sum, [, { prompts }]) => sum + prompts.length, 0);
   const answered = answers.filter(({ card, id }) => catalog[card]?.prompts[id - 1] !== undefined).length;
-  page.querySelector('.answers-count').textContent = message(copy.savedAnswerCount, { answers: answers.length });
+  page.querySelector('.answers-count').textContent = message(copy.answerProgress, { completed: answered, total });
   const progress = page.querySelector('.answers-progress');
   progress.max = total || 1;
   progress.value = answered;
@@ -287,14 +287,12 @@ if (page) {
     if (confirmation.returnValue !== 'clear') return;
     confirmation.returnValue = '';
     let removed;
-    let clearedMessage;
+    let clearedMessage = '';
     if (cardToClear) {
       removed = clearAnswerCard(cardToClear);
       if (removed) expandedQuestions.delete(cardToClear.card);
-      clearedMessage = copy.cardCleared;
     } else if (sectionToClear) {
       removed = clearSectionAnswers(sectionToClear.dataset.answersView);
-      clearedMessage = '';
     } else {
       removed = clearAnswers();
       if (removed) expandedQuestions.clear();
