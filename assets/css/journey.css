@@ -15,10 +15,16 @@
 
 .start-journey:hover { background: var(--accent-strong); color: var(--accent-ink); }
 
+main:has(> .chapter-links) {
+  display: flex;
+  flex-direction: column;
+}
+
 .chapter-links {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-xs);
+  margin-block-start: auto;
   padding-block: var(--space) calc(2 * var(--space));
 }
 

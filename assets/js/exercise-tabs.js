@@ -2,13 +2,14 @@ const tablist = document.querySelector('.exercise-tabs');
 const heading = document.querySelector('#exercises > h1');
 const tabs = [...tablist.querySelectorAll('button')];
 const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
+const panelHeadings = panels.map((panel) => panel.querySelector(':scope > h2'));
 
 tablist.setAttribute('role', 'tablist');
 tabs.forEach((tab, index) => {
   tab.setAttribute('role', 'tab');
   panels[index].setAttribute('role', 'tabpanel');
   panels[index].setAttribute('aria-labelledby', tab.id);
-  const panelHeading = panels[index].querySelector(':scope > h2');
+  const panelHeading = panelHeadings[index];
   if (panelHeading) panelHeading.hidden = true;
   tab.addEventListener('click', () => {
     activate(index);
@@ -17,7 +18,7 @@ tabs.forEach((tab, index) => {
 });
 
 function activate(index) {
-  heading.textContent = tabs[index].textContent;
+  heading.textContent = panelHeadings[index]?.textContent ?? tabs[index].textContent;
   tabs.forEach((tab, position) => {
     const active = position === index;
     tab.setAttribute('aria-selected', String(active));

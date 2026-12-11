@@ -12,7 +12,7 @@ export function renderJourney(steps, copy) {
     const next = steps[position + 1];
     return `<nav class="chapter-links" aria-label="${escape(copy.journeyNavigation)}">
       <a href="#${previous.id}"><span>${escape(copy.previous)}</span>${escape(previous.label)}</a>
-      ${next ? `<a class="chapter-next" href="#${next.id}"><span>${escape(copy.next)} · ${position + 2} / ${steps.length}</span>${escape(next.label)}</a>` :
+      ${next ? `<a class="chapter-next" href="#${next.id}"><span>${escape(copy.next)}</span>${escape(next.label)}</a>` :
         `<a class="chapter-next" href="#home"><span>${escape(copy.journeyEnd)}</span>${escape(copy.homeAgain)}</a>`}
     </nav>`;
   }

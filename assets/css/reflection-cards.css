@@ -21,7 +21,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 var(--space-xs);
-  margin-block: .2rem;
+  margin-block: var(--reflection-title-gap, .2rem);
 }
 
 .reflection-card summary strong,
@@ -138,9 +138,58 @@
 .personal-guide-steps,
 .personal-guide-steps > li > .reflection-card { max-width: none; }
 
+.personal-guide-steps {
+  --reflection-title-gap: .2rem;
+  --step-heading-leading: 1.16;
+}
+
 .personal-guide-steps > li {
+  --step-heading-offset: 0px;
+  --step-dot-size: .55rem;
+  --step-dot-center: calc(var(--space-xs) + var(--step-heading-offset) + var(--subheading-size) * var(--step-heading-leading) / 2);
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--card-space);
   align-items: start;
+  border-inline-start-color: transparent;
+  background: linear-gradient(var(--control-border), var(--control-border))
+    left bottom / 2px calc(100% - var(--step-dot-center)) no-repeat border-box;
+}
+
+.personal-guide-steps > li > div { padding-block-start: var(--step-heading-offset); }
+
+.personal-guide-steps > li::before {
+  inset-block-start: var(--step-dot-center);
+  inset-inline-start: calc(-1px - var(--step-dot-size) / 2);
+  inline-size: var(--step-dot-size);
+  block-size: var(--step-dot-size);
+  transform: translateY(-50%);
+}
+
+@media (min-width: 40rem) {
+  .personal-guide-steps > li {
+    /* Match the card border, summary padding, label line, and gap above the title. */
+    --step-heading-offset: calc(1px + var(--space) + var(--body-size) * var(--body-leading) + var(--reflection-title-gap));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .personal-guide-steps > li::after {
+    content: "";
+    position: absolute;
+    inset-block-start: var(--space-xs);
+    inset-inline-start: -2px;
+    inline-size: calc(var(--card-space) + 2px);
+    block-size: calc(var(--step-dot-center) - var(--space-xs) - var(--step-dot-size) / 2);
+    border-block-start: 2px solid var(--control-border);
+    border-inline-start: 2px solid var(--control-border);
+    border-start-start-radius: 100% 100%;
+    pointer-events: none;
+  }
+}
+
+.personal-guide-steps > li > div > h3,
+.personal-guide-steps .reflection-card summary strong { line-height: var(--step-heading-leading); }
+
+.personal-guide-steps .reflection-card summary > strong {
+  display: block;
+  margin-block: var(--reflection-title-gap);
 }

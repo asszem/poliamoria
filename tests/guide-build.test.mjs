@@ -21,6 +21,7 @@ test('the guide starts at the first chapter and advances through each configured
     const header = page.match(/<header\b[^>]*>[\s\S]*?<\/header>/)[0];
     assert.equal(header.includes(`href="#${id}" aria-current="page"`), showInMenu !== false, id);
     assert.ok(page.includes(`class="chapter-next" href="${destination}"`), id);
+    if (next) assert.match(page, /class="chapter-next"[^>]*><span>Következő<\/span>/, id);
   }
 });
 
@@ -192,6 +193,36 @@ test('the exercise tabs precede the title and each panel has an introduction', a
   assert.match(page, /<div id="exercise-practices">\s*<p>Ezek a rövid gyakorlatok/);
   assert.match(page, /<section id="reflection"[^>]*>\s*<h2>Önismereti kérdések<\/h2>\s*<p>Ezek a kérdések/);
   assert.match(page, /<section id="together"[^>]*>\s*<h2>Közös kapcsolati technikák<\/h2>\s*<p>Ezeket a gyakorlatokat/);
+});
+
+test('the common scenarios tab has a description and five expandable scenarios', async () => {
+  const exercises = await read('dist/exercises/index.html');
+  const personal = await read('dist/when-i-am-jealous/index.html');
+  const copy = JSON.parse(await read('content/pages/05-exercises.json'));
+  assert.match(exercises, /aria-controls="scenario-support">Kapaszkodók<\/button>/);
+  const panel = exercises.match(/<section id="scenario-support">([\s\S]*?)<\/section>/);
+  assert.ok(panel);
+  assert.ok(panel[1].trimStart().startsWith(`<h2>${copy['scenario-support.heading-1']}</h2>\n<p>${copy['scenario-support.description']}</p>`));
+  const summaries = [...panel[1].matchAll(/<details><summary>([^<]+)<\/summary>/g)];
+  assert.deepEqual(summaries.map(([, title]) => title),
+    Array.from({ length: 5 }, (_, index) => copy[`scenario-support.summary-${index + 1}`]));
+  assert.doesNotMatch(personal, /class="scenarios"/);
+});
+
+test('the Poliamor kapaszkodók exercise tab renders all six scenarios and their lists', async () => {
+  const exercises = await read('dist/exercises/index.html');
+  const copy = JSON.parse(await read('content/pages/05-exercises.json'));
+  assert.match(exercises, /aria-controls="polyamory-support">Poliamor kapaszkodók<\/button>/);
+  const panel = exercises.match(/<section id="polyamory-support">([\s\S]*?)<\/section>/);
+  assert.ok(panel);
+  const cards = [...panel[1].matchAll(/<details><summary>([^<]+)<\/summary>\s*<ul>([\s\S]*?)<\/ul>\s*<\/details>/g)];
+  assert.equal(cards.length, 6);
+  for (const [index, [, title, list]] of cards.entries()) {
+    const scenario = index + 1;
+    assert.equal(title, copy[`polyamory-support.summary-${scenario}`]);
+    const items = [...list.matchAll(/<li>([^<]+)<\/li>/g)].map(([, item]) => item);
+    assert.deepEqual(items, Array.from({ length: 5 }, (_, item) => copy[`polyamory-support.item-${scenario}-${item + 1}`]));
+  }
 });
 
 test('emotional first aid includes all configured steps and a no-script continuation', async () => {

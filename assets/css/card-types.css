@@ -300,4 +300,6 @@ summary:has(> .card-icon) { padding-inline-end: calc(var(--card-space) + 1.5rem 
   border-block-start: 0;
 }
 
-#exercise-practices > p { max-width: none; }
+#exercise-practices > p,
+#scenario-support > p,
+#polyamory-support > p { max-width: none; }
