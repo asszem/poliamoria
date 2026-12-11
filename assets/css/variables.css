@@ -33,3 +33,23 @@
   --reading-width: 68ch;
   --header-offset: 0px;
 }
+
+:root {
+  --sage-card: #20342b;
+  --sage-edge: #719f83;
+  --blue-card: #202f3c;
+  --blue-edge: #7d9eb8;
+  --plum-card: #372b3c;
+  --plum-edge: #ba95bc;
+}
+
+:root {
+  --resource-card: #352e21;
+  --resource-edge: #d3b476;
+  --placeholder-ink: #939c98;
+  --button-target: 2rem;
+}
+
+@media (pointer: coarse) {
+  :root { --button-target: 2.75rem; }
+}

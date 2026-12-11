@@ -1,0 +1,92 @@
+[data-card-type="information"] {
+  --type-card: var(--blue-card);
+  --type-edge: var(--blue-edge);
+  --type-icon: "i";
+}
+
+[data-card-type="reflection"] {
+  --type-card: var(--plum-card);
+  --type-edge: var(--plum-edge);
+  --type-icon: "?";
+}
+
+[data-card-type="exercise"] {
+  --type-card: var(--sage-card);
+  --type-edge: var(--sage-edge);
+  --type-icon: "✓";
+}
+
+[data-card-type="resource"] {
+  --type-card: var(--resource-card);
+  --type-edge: var(--resource-edge);
+  --type-icon: "↗";
+}
+
+[data-card-type="site"] {
+  --type-card: var(--surface);
+  --type-edge: var(--muted);
+  --type-icon: "⌂";
+}
+
+[data-card-type] {
+  border: 1px solid var(--border);
+  border-inline-start: .2rem solid var(--type-edge);
+  border-radius: var(--radius);
+  background: var(--type-card);
+}
+
+details[data-card-type][open] { background: var(--type-card); }
+details[data-card-type]:hover { border-color: var(--type-edge); }
+
+main > section[data-card-type="site"] {
+  max-width: var(--reading-width);
+  margin-block: var(--card-space);
+  padding: var(--card-space);
+}
+
+.card-icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  margin-inline-end: var(--space-xs);
+  border: 1px solid var(--type-edge);
+  border-radius: 50%;
+  color: var(--ink);
+  vertical-align: .12em;
+  font: 700 .85rem/1 var(--font-body);
+}
+
+.card-icon::before { content: var(--type-icon); }
+
+button {
+  min-height: var(--button-target);
+  padding: .25rem .65rem;
+  font-size: var(--meta-size);
+  font-weight: 650;
+}
+
+.related-card-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-xs);
+  margin-block-start: var(--space);
+}
+
+.related-card-links a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: .55rem .75rem;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.related-card-links a:hover { border-color: var(--type-edge); }
+.related-card-links .card-icon { flex: none; margin: 0; }
+
+.related-card-label {
+  display: block;
+  color: var(--muted);
+  font-size: var(--meta-size);
+}

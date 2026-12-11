@@ -2,6 +2,8 @@ import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 
 import { renderExercises, renderQuestions, renderResources } from './render-content.mjs';
 
+import { renderJourney } from './render-journey.mjs';
+
 const root = new URL('../', import.meta.url);
 const output = new URL('dist/', root);
 const sectionsDirectory = new URL('src/sections/', root);
@@ -15,6 +17,8 @@ const [exercises, questions, resources] = await Promise.all([
   loadData('exercises'), loadData('questions'), loadData('resources'),
 ]);
 
+const actions = JSON.parse(await read(new URL('configuration/exercise-actions.json', root)));
+
 const home = 'home';
 const siteTitle = 'Féltékenység';
 const siteUrl = 'https://asszem.github.io/poliamoria/';
@@ -26,7 +30,7 @@ const pages = sections.map((section) => {
 });
 
 const content = new Map([
-  ['exercises', () => renderExercises(exercises).replace(/<(\/?)h4>/g, '<$1h3>')],
+  ['exercises', () => renderExercises(exercises, actions).replace(/<(\/?)h4>/g, '<$1h3>')],
   ['reflection', () => renderQuestions(questions)],
   ['resources', () => renderResources(resources)],
 ]);
@@ -34,6 +38,9 @@ const anchorPages = new Map([['main', null]]);
 for (const page of pages) {
   if (page.id !== home) {
     page.section = page.section.replace(/<(\/?)h([2-4])\b/g, (_, slash, level) => `<${slash}h${Number(level) - 1}`);
+  }
+  if (page.section.startsWith(`<section id="${page.id}" data-card-type="site">`)) {
+    page.section = page.section.replace('<h1>', '<h1><span class="card-icon" aria-hidden="true"></span>');
   }
   const render = content.get(page.id);
   if (render) page.section = page.section.replace(`<!-- ${page.id} -->`, render);
@@ -43,22 +50,18 @@ for (const page of pages) {
   }
 }
 
-const primaryPages = pages.slice(0, pages.findIndex(({ id }) => id === 'about'));
+const reflectionTitles = Object.fromEntries(pages.flatMap(({ section }) =>
+  [...section.matchAll(/<details class="reflection-card" data-card-type="reflection" id="([^"]+)">\s*<summary>[^\n]*<strong>([^<]+)<\/strong>/g)]
+    .map(([, id, title]) => [id, title])));
+const reflectionTitleData = JSON.stringify(reflectionTitles).replaceAll('<', '\\u003c');
 
-function chapterEnd(page) {
-  if (page.id === home) return '';
-  const position = primaryPages.indexOf(page);
-  const previous = position > 0 ? primaryPages[position - 1] : null;
-  const next = position > 0 ? primaryPages[position + 1] : null;
-  return `<div class="chapter-end">
-    <p>A szakasz vége</p>
-    <nav class="chapter-links" aria-label="Útmutató lapozása">
-      ${previous ? `<a href="#${previous.id}"><span>Előző</span>${previous.title}</a>` : ''}
-      ${next ? `<a href="#${next.id}"><span>Következő</span>${next.title}</a>` :
-        '<a href="#home">Vissza a kezdőlapra</a>'}
-    </nav>
-  </div>`;
+const steps = JSON.parse(await read(new URL('configuration/journey.json', root)));
+const ids = new Set(steps.map(({ id }) => id));
+if (ids.size !== steps.length || steps.length === 0 || steps.some(({ id, label }) =>
+  id === home || !pages.some((page) => page.id === id) || typeof label !== 'string' || !label.trim())) {
+  throw new Error('Journey steps must have unique topic IDs and nonempty labels.');
 }
+const journey = renderJourney(steps);
 
 function renderPage(page) {
   const prefix = page.id === home ? './' : '../';
@@ -67,14 +70,25 @@ function renderPage(page) {
     .filter(([, owner]) => owner && owner !== home)
     .map(([anchor, owner]) => [anchor, `./${route(owner)}${anchor === owner ? '' : `#${anchor}`}`])) : null;
 
+  const position = steps.findIndex(({ id }) => id === page.id);
+  const pageContent = page.id === home
+    ? page.section.replace('<!-- journey-start -->', () => journey.start)
+    : page.section + journey.chapterEnd(position);
+
   return template
+    .replaceAll('<!-- journey-menu -->', () => journey.menu)
     .replace(`<title>${siteTitle}</title>`, `<title>${pageTitle}</title>`)
     .replace(`property="og:title" content="${siteTitle}"`, `property="og:title" content="${page.title}"`)
     .replace(`property="og:url" content="${siteUrl}"`, `property="og:url" content="${siteUrl}${route(page.id)}"`)
     .replaceAll('"./assets/', `"${prefix}assets/`)
     .replace('<!-- exercise-script -->', page.id === 'exercises' ?
       `<script type="module" src="${prefix}assets/js/exercises.js"></script>` : '')
-    .replace('<!-- sections -->', () => page.section + chapterEnd(page))
+    .replace('<!-- reflection-assets -->', page.section.includes('data-reflection-answer=') ?
+      `<link rel="stylesheet" href="${prefix}assets/css/reflection-cards.css">
+  <script type="module" src="${prefix}assets/js/reflection-cards.js"></script>` : '')
+    .replace('<!-- reflection-titles -->', () =>
+      `<script type="application/json" id="reflection-titles">${reflectionTitleData}</script>`)
+    .replace('<!-- sections -->', () => pageContent)
     .replace(/href="#([a-z0-9-]+)"/g, (original, anchor) => {
       if (!anchorPages.has(anchor)) throw new Error(`Unknown anchor: ${anchor}`);
       const owner = anchorPages.get(anchor);

@@ -20,7 +20,13 @@
   <link rel="stylesheet" href="./assets/css/reset.css">
   <link rel="stylesheet" href="./assets/css/variables.css">
   <link rel="stylesheet" href="./assets/css/main.css">
+  <link rel="stylesheet" href="./assets/css/journey.css">
+  <link rel="stylesheet" href="./assets/css/my-answers.css">
+  <!-- reflection-titles -->
+  <script type="module" src="./assets/js/my-answers.js"></script>
+  <link rel="stylesheet" href="./assets/css/card-types.css">
   <!-- exercise-script -->
+  <!-- reflection-assets -->
   <script type="module" src="./assets/js/navigation.js"></script>
 </head>
 <body>
@@ -34,52 +40,41 @@
         <span class="site-subtitle">Önismereti és kapcsolati útmutató</span>
         <span class="site-mark" aria-hidden="true"></span>
       </a>
-      <nav class="desktop-nav" aria-label="Fő navigáció">
-        <a href="#understanding">Megértés</a>
-        <a href="#when-i-am-jealous">Én vagyok féltékeny</a>
-        <a href="#when-partner-is-jealous">A partnerem féltékeny</a>
-        <a href="#exercises">Gyakorlatok</a>
-        <a href="#reflection">Önismeret</a>
-        <a href="#together">Közös kapcsolódás</a>
-        <a href="#resources">Források</a>
-        <a href="#support">További segítség</a>
-      </nav>
+      <nav class="desktop-nav" aria-label="Fő navigáció"><!-- journey-menu --></nav>
       <details class="mobile-nav">
         <summary>Menü</summary>
-        <nav aria-label="Fő navigáció">
-        <a href="#understanding">Megértés</a>
-        <a href="#when-i-am-jealous">Én vagyok féltékeny</a>
-        <a href="#when-partner-is-jealous">A partnerem féltékeny</a>
-        <a href="#exercises">Gyakorlatok</a>
-        <a href="#reflection">Önismeret</a>
-        <a href="#together">Közös kapcsolódás</a>
-        <a href="#resources">Források</a>
-        <a href="#support">További segítség</a>
-        </nav>
+        <nav aria-label="Fő navigáció"><!-- journey-menu --></nav>
       </details>
+      <button id="my-answers-toggle" type="button" aria-haspopup="dialog" hidden>Válaszaim <span class="answers-badge" hidden></span></button>
     </div>
   </header>
+  <dialog id="my-answers" class="answers-dialog" aria-labelledby="answers-title">
+    <div class="answers-heading">
+      <h2 id="answers-title">Válaszaim</h2>
+      <button class="answers-close" type="button" autofocus>Bezárás</button>
+    </div>
+    <p class="answers-empty">Itt jelennek meg az önreflexiós válaszaid, miután a Tovább gombra kattintasz.</p>
+    <div class="answers-groups"></div>
+    <button class="answers-clear" type="button">Összes válaszom törlése</button>
+    <p class="answers-status" role="status"></p>
+  </dialog>
+  <dialog id="clear-answers-confirmation" class="answers-dialog" aria-labelledby="clear-answers-title">
+    <h2 id="clear-answers-title">Törlöd az összes válaszodat?</h2>
+    <p>A mentett válaszaid és a még be nem fejezett önreflexiós válaszok is törlődnek ebből a böngészőből.</p>
+    <form method="dialog" class="answers-heading">
+      <button value="cancel" autofocus>Mégse</button>
+      <button value="clear">Válaszok törlése</button>
+    </form>
+  </dialog>
   <main id="main" tabindex="-1">
     <!-- sections -->
   </main>
   <footer class="site-footer">
     <nav class="footer-nav" aria-label="Lábléc">
-      <div><h2>Témák</h2>
-        <a href="#understanding">Megértés</a>
-        <a href="#exercises">Gyakorlatok</a>
-        <a href="#reflection">Önismeret</a>
-        <a href="#together">Közös kapcsolódás</a>
-      </div>
-      <div><h2>Segítség</h2>
-        <a href="#support">További segítség</a>
-      </div>
-      <div><h2>Az oldalról</h2>
-        <a href="#about">A készítőről</a>
-        <a href="#principles">Az oldal szemlélete</a>
-        <a href="#resources">Források</a>
-        <a href="#privacy">Adatvédelem</a>
-        <a href="#imprint">Impresszum</a>
-      </div>
+      <a href="#about">A készítőről</a>
+      <a href="#principles">Az oldal szemlélete</a>
+      <a href="#privacy">Adatvédelem</a>
+      <a href="#imprint">Impresszum</a>
     </nav>
     <p class="review-date">Utolsó forrásellenőrzés: <time datetime="2026-12-10">2026. december 10.</time></p>
   </footer>

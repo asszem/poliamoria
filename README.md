@@ -29,3 +29,20 @@ December 10, 2026. All public HTTPS links returned HTTP 200 on that date.
 The Hungarian imprint in `src/sections/11-imprint.html` contains the contact
 details approved by the site owner. The deployment workflow checks that the
 imprint fragment exists before publishing.
+
+## Guide flow and exercise suggestions
+
+Run `node scripts/build.mjs` followed by `node tests/guide-build.test.mjs`
+for the guide build regression checks.
+
+`configuration/journey.json` sets the chapter order and labels for the menus,
+homepage start link, and previous/next links. The build rejects duplicate or unknown
+chapter IDs and empty labels. Keep existing section IDs stable for bookmarks.
+
+`configuration/exercise-actions.json` pairs exercises with suggested next steps.
+For text fields, provide one suggestion per field in the order defined in
+`src/data/exercises.json`. For emotion choices, use the displayed emotion labels
+as keys. The build checks that every answer field and emotion choice has a
+suggestion. The exercise page builds and copies the plan locally in the browser,
+using the last filled prompt per exercise and up to two selected emotions as
+action priorities. Answers are transient.

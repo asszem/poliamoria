@@ -1,15 +1,4 @@
 const mobileMenu = document.querySelector('.mobile-nav');
-const sectionIndex = document.querySelector('.section-index');
-
-if (sectionIndex) {
-  const mobileLayout = matchMedia('(max-width: 63.999rem)');
-  sectionIndex.open = !mobileLayout.matches;
-  mobileLayout.addEventListener('change', ({ matches }) => {
-    sectionIndex.open = !matches;
-    mobileMenu.open = false;
-  });
-}
-
 mobileMenu.addEventListener('click', (event) => {
   const link = event.target.closest('a[href]');
   if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

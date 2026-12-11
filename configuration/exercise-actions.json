@@ -1,0 +1,46 @@
+{
+  "facts-and-stories": [
+    "Válassz külön egy megfigyelhető tényt és egy feltételezést. Egy nyugodt pillanatban kérdezz rá arra, amiben bizonytalan vagy.",
+    "Válassz külön egy megfigyelhető tényt és egy feltételezést. Egy nyugodt pillanatban kérdezz rá arra, amiben bizonytalan vagy.",
+    "Válassz külön egy megfigyelhető tényt és egy feltételezést. Egy nyugodt pillanatban kérdezz rá arra, amiben bizonytalan vagy.",
+    "Nevezd meg az érzést, és figyeld meg, milyen helyzetben erősödik fel. Később nézd meg, mit tudsz biztosan a helyzetről.",
+    "Gondold végig, mit tehetsz ma ezért a szükségletért, és mi az, amiben támogatást kérnél.",
+    "Írd be a megfogalmazott lépést a naptáradba, vagy válassz egy nyugodt alkalmat, amikor megteheted."
+  ],
+  "underlying-fear": [
+    "Nevezd meg, mit szeretnél megőrizni vagy megvédeni. Válassz egy apró lépést, amely most támogat ebben.",
+    "Nevezd meg, mit szeretnél megőrizni vagy megvédeni. Válassz egy apró lépést, amely most támogat ebben.",
+    "Nevezd meg, mit szeretnél megőrizni vagy megvédeni. Válassz egy apró lépést, amely most támogat ebben.",
+    "Gondold végig, milyen konkrét gesztus segítene megőrizni azt, ami fontos neked.",
+    "Válassz egy apró, ma is elérhető dolgot abból, amit segítségként megneveztél."
+  ],
+  "self-compassion": [
+    "Válassz egyet a felismert szükségleteid közül. Adj magadnak tíz percet valami olyasmire, ami ezt támogatja.",
+    "Válassz egyet a felismert szükségleteid közül. Adj magadnak tíz percet valami olyasmire, ami ezt támogatja.",
+    "Válassz egyet a felismert szükségleteid közül. Adj magadnak tíz percet valami olyasmire, ami ezt támogatja.",
+    "Jelölj ki egy későbbi időpontot, amikor visszatérsz a helyzethez. Addig adj magadnak teret pihenni."
+  ],
+  "request-or-demand": [
+    "Fogalmazz meg egy konkrét, teljesíthető kérést. Hagyj teret a másik válaszának és egy közösen keresett megoldásnak.",
+    "Fogalmazz meg egy konkrét, teljesíthető kérést. Hagyj teret a másik válaszának és egy közösen keresett megoldásnak.",
+    "Fogalmazz meg egy konkrét, teljesíthető kérést. Hagyj teret a másik válaszának és egy közösen keresett megoldásnak.",
+    "Készülj fel arra, hogy a másik másképp látja. Kérdezd meg, milyen megoldást vállalna szívesen."
+  ],
+  "design-a-ritual": [
+    "Beszéljétek meg, melyik gesztust próbálnátok ki szívesen. Jelöljetek ki egy időpontot, amikor átbeszélitek, hogyan működött.",
+    "Beszéljétek meg, melyik gesztust próbálnátok ki szívesen. Jelöljetek ki egy időpontot, amikor átbeszélitek, hogyan működött.",
+    "Beszéljétek meg, melyik gesztust próbálnátok ki szívesen. Jelöljetek ki egy időpontot, amikor átbeszélitek, hogyan működött.",
+    "Beszéljétek át, melyik részt érzitek ellenőrzésnek. Csak azt próbáljátok ki, amit mindketten szabadon vállaltok.",
+    "Írjátok fel a megbeszélt időpontot. Akkor beszéljétek át, mi segített, és min változtatnátok."
+  ],
+  "beneath-the-surface": {
+    "félelem": "Nevezz meg egy dolgot, amitől tartasz, és egyet, ami most segítene biztonságban érezni magad.",
+    "szomorúság": "Adj magadnak egy kis időt, majd jegyezd fel, mi esne jól vagy kitől kérhetnél figyelmet.",
+    "magány": "Gondolj valakire, akivel szívesen kapcsolódnál, és kérj tőle egy rövid beszélgetést.",
+    "düh": "Adj magadnak időt a válasz előtt. Gondold végig, melyik határodról szeretnél nyugodtan beszélni.",
+    "szégyen": "Fogalmazz meg magadnak egy mondatot olyan hangon, ahogyan egy barátoddal beszélnél.",
+    "bizonytalanság": "Írj le egy dolgot, amit biztosan tudsz, és egy kérdést, amelyet tisztázni szeretnél.",
+    "csalódottság": "Nevezd meg, mire számítottál, és gondold végig, milyen egyeztetés segítene legközelebb.",
+    "vágyakozás": "Nevezd meg, mire vágysz. Válassz egy apró, vállalható lépést, amellyel közelebb kerülhetsz hozzá."
+  }
+}

@@ -1,3 +1,5 @@
+import './exercise-plan.js';
+
 const filter = document.querySelector('#exercise-category');
 const chips = document.querySelectorAll('.filter-chips button');
 const count = document.querySelector('#exercise-count');
