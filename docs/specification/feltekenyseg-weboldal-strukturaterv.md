@@ -41,7 +41,7 @@ Az első verzió egy hosszú, egyoldalas weboldal legyen, jól elkülönített s
 
 ```text
 Kezdőlap
-├── A féltékenység megértése
+├── Mi a féltékenység?
 │   ├── Mi a féltékenység?
 │   ├── A féltékenység mint jelzés
 │   ├── Érzés és reakció

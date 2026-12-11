@@ -105,11 +105,11 @@
 
 .answers-heading {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  align-items: end;
+  justify-content: center;
   flex-wrap: wrap;
   gap: var(--space-xs);
-  margin-block-end: var(--space);
+  margin-block-end: 0;
 }
 
 @media (min-width: 48rem) {
