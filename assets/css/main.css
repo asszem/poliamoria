@@ -96,6 +96,8 @@ main p > a, main .related-links > li > a { font-weight: 650; }
 
 .desktop-nav { display: none; }
 
+.mobile-nav { flex: none; }
+
 .mobile-nav summary {
   min-height: 44px;
   padding: .5rem;
@@ -115,8 +117,11 @@ main p > a, main .related-links > li > a { font-weight: 650; }
 
 .mobile-nav a {
   display: block;
-  padding-block: .5rem;
+  padding-block: .75rem;
+  font-size: 1.05rem;
 }
+
+.mobile-nav a + a { border-block-start: 1px solid var(--border); }
 
 .site-header a[aria-current]:not(.site-title) {
   color: var(--ink);
@@ -448,15 +453,38 @@ button:hover { background: var(--raised); }
 }
 
 @media (min-width: 64rem) {
-  :root { --header-offset: 6rem; }
-  .site-header { position: sticky; inset-block-start: 0; z-index: 1; }
-  .mobile-nav { display: none; }
-  .desktop-nav { display: flex; flex-wrap: wrap; justify-content: end; gap: 0 .85rem; }
-  .desktop-nav a { font-size: .82rem; padding-block: .5rem; text-decoration: none; }
   .card-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .exercise-list, .resource-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .filter-chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
   .filter-chips:not([hidden]) + .filter-select { display: none; }
+}
+
+@media (min-width: 88rem) {
+  :root { --header-offset: 6rem; }
+  .site-header { position: sticky; inset-block-start: 0; z-index: 1; }
+  .header-inner {
+    width: min(100% - 2 * var(--space), var(--header-width));
+  }
+  .site-title { flex: none; }
+  .site-subtitle { white-space: nowrap; }
+  .mobile-nav { display: none; }
+  .desktop-nav {
+    --menu-gap: clamp(.85rem, 1vw, 1.15rem);
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    gap: 0 var(--menu-gap);
+  }
+  .desktop-nav a { font-size: .94rem; padding-block: .65rem; white-space: nowrap; }
+  .desktop-nav a + a { position: relative; }
+  .desktop-nav a + a::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(-.5 * var(--menu-gap));
+    inset-block: .8rem;
+    border-inline-start: 1px solid var(--control-border);
+    opacity: .6;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -104,3 +104,15 @@
 }
 
 .answers-groups summary .reflection-count { margin-inline-start: var(--space-xs); }
+
+.answers-jump {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--button-target);
+  margin-inline-start: var(--space-xs);
+  padding-inline: var(--space-xs);
+  border: 1px solid var(--control-border);
+  border-radius: var(--control-radius);
+  font-size: var(--meta-size);
+}
+.answers-jump:hover { background: var(--raised); }

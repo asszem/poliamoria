@@ -36,8 +36,11 @@ Run `node scripts/build.mjs` followed by `node tests/guide-build.test.mjs`
 for the guide build regression checks.
 
 `configuration/journey.json` sets the chapter order and labels for the menus,
-homepage start link, and previous/next links. The build rejects duplicate or unknown
+homepage start link, and previous/next links. Set `showInMenu` to `false` to omit a chapter from the header menu while keeping it in the guide sequence. The build rejects duplicate or unknown
 chapter IDs and empty labels. Keep existing section IDs stable for bookmarks.
+The `exercises/` page includes the self-knowledge questions and shared
+relationship practices. The previous `reflection/` and `together/` URLs
+redirect to their sections on that page.
 
 Writing exercises can be saved once every writing field has an answer. Saved
 exercise answers are stored in the browser and appear in the exercise tab of

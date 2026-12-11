@@ -263,3 +263,29 @@ summary:has(> .card-icon) { padding-inline-end: calc(var(--card-space) + 1.5rem 
   font-size: var(--meta-size);
   font-weight: 500;
 }
+
+.quick-support-card { margin-inline: auto; }
+.quick-support-card > summary { text-align: center; }
+
+#exercises:has(> .exercise-tabs:not([hidden])) { padding-block-start: var(--space); }
+
+.exercise-tabs:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-block: 0 var(--card-space);
+}
+
+.exercise-tabs [aria-selected="true"] {
+  border-color: var(--accent);
+  background: var(--sage-card);
+  color: var(--ink);
+}
+
+#exercises > [role="tabpanel"] {
+  margin-block-start: var(--card-space);
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+#exercise-practices > p { max-width: none; }

@@ -28,3 +28,12 @@ if (legacyLinks) {
   redirect();
   window.addEventListener('hashchange', redirect);
 }
+
+const quickSupport = document.querySelector('details#quick-support');
+if (quickSupport) {
+  function openQuickSupportLink() {
+    if (location.hash === '#quick-support') quickSupport.open = true;
+  }
+  openQuickSupportLink();
+  window.addEventListener('hashchange', openQuickSupportLink);
+}

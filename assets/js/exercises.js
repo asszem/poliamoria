@@ -1,3 +1,4 @@
+import './exercise-tabs.js';
 import { createAnswerActions, createAnswerBubble } from './answer-editor.js';
 import { clearAnswerCard, editAnswer, getAnswers, notifyAnswers, observeAnswers, saveExercise } from './reflection-storage.js';
 

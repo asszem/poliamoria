@@ -105,3 +105,10 @@
     gap: var(--card-space);
   }
 }
+
+.exercises-reflection {
+  margin-block-start: var(--section-space);
+  padding-block-start: var(--card-space);
+  border-block-start: 1px solid var(--border);
+}
+.exercises-reflection > p { max-width: none; }

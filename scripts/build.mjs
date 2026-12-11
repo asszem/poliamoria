@@ -27,6 +27,15 @@ const pages = sections.map((section) => {
   return { id, title, section };
 });
 
+const mergedSections = ['reflection', 'together'];
+const exercisesPage = pages.find(({ id }) => id === 'exercises');
+for (const id of mergedSections) {
+  const index = pages.findIndex((page) => page.id === id);
+  const [chapter] = pages.splice(index, 1);
+  const section = chapter.section.replace(/<(\/?)h([2-4])\b/g, (_, slash, level) => `<${slash}h${Number(level) + 1}`);
+  exercisesPage.section = exercisesPage.section.replace(`<!-- ${id}-section -->`, () => section);
+}
+
 const exerciseIds = new Set(exercises.map(({ id }) => id));
 const exerciseSources = new Map();
 for (const section of sections) {
@@ -43,19 +52,19 @@ for (const section of sections) {
 
 const content = new Map([
   ['exercises', () => renderExercises(exercises, exerciseSources, resources).replace(/<(\/?)h4>/g, '<$1h3>')],
-  ['reflection', () => renderQuestions(questions)],
   ['resources', () => renderResources(resources)],
 ]);
 const anchorPages = new Map([['main', null]]);
 for (const page of pages) {
   if (page.id !== home) {
-    page.section = page.section.replace(/<(\/?)h([2-4])\b/g, (_, slash, level) => `<${slash}h${Number(level) - 1}`);
+    page.section = page.section.replace(/<(\/?)h([2-5])\b/g, (_, slash, level) => `<${slash}h${Number(level) - 1}`);
   }
   if (page.section.startsWith(`<section id="${page.id}" data-card-type="site">`)) {
     page.section = page.section.replace('<h1>', '<h1><span class="card-icon" aria-hidden="true"></span>');
   }
   const render = content.get(page.id);
   if (render) page.section = page.section.replace(`<!-- ${page.id} -->`, render);
+  if (page.id === 'exercises') page.section = page.section.replace('<!-- reflection -->', () => renderQuestions(questions));
   for (const [, anchor] of page.section.matchAll(/\sid="([a-z0-9-]+)"/g)) {
     if (anchorPages.has(anchor)) throw new Error(`Duplicate anchor: ${anchor}`);
     anchorPages.set(anchor, page.id);
@@ -160,4 +169,18 @@ for (const page of pages) {
   const directory = new URL(route(page.id), output);
   await mkdir(directory, { recursive: true });
   await writeFile(new URL('index.html', directory), renderPage(page));
+}
+
+for (const id of mergedSections) {
+  const directory = new URL(`${id}/`, output);
+  await mkdir(directory, { recursive: true });
+  await writeFile(new URL('index.html', directory), `<!doctype html>
+<html lang="hu">
+<meta charset="utf-8">
+<title>Gyakorlatok és technikák | Féltékenység</title>
+<link rel="canonical" href="${siteUrl}exercises/">
+<p><a href="../exercises/#${id}">Ugrás a Gyakorlatok és technikák oldalra</a></p>
+<script>location.replace('../exercises/' + location.search + (location.hash || '#${id}'));</script>
+</html>
+`);
 }

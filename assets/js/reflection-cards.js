@@ -118,7 +118,7 @@ for (const card of document.querySelectorAll('.reflection-card[id]')) {
   }
 
   function recordCard() {
-    const route = card.closest('main > section').id;
+    const route = card.closest('section[id]').id;
     const questions = fields.map(({ id, question }) => ({ id, question }));
     if (!collect(card.id, route, questions)) status.textContent = 'A böngésző nem tudta frissíteni a válaszgyűjteményt.';
   }

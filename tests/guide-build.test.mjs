@@ -12,13 +12,13 @@ test('the guide starts at the first chapter and advances through each configured
 
   assert.doesNotMatch(homepage, /class="journey"/);
 
-  for (const [position, { id }] of steps.entries()) {
+  for (const [position, { id, showInMenu }] of steps.entries()) {
     const page = await read(`dist/${id}/index.html`);
     const next = steps[position + 1];
     const destination = next ? `../${next.id}/` : '../';
 
     assert.doesNotMatch(page, /class="journey"/, id);
-    assert.ok(page.includes(`href="#${id}" aria-current="page"`), id);
+    assert.equal(page.includes(`href="#${id}" aria-current="page"`), showInMenu !== false, id);
     assert.ok(page.includes(`class="chapter-next" href="${destination}"`), id);
   }
 });
@@ -66,7 +66,7 @@ test('My Answers has a dedicated page and a link from every chapter', async () =
 
 test('the guide renders an icon and semantic type for each card family', async () => {
   for (const [type, route] of Object.entries({
-    information: 'understanding', reflection: 'reflection', exercise: 'exercises',
+    information: 'understanding', reflection: 'exercises', exercise: 'exercises',
     resource: 'resources', site: 'about',
   })) {
     const page = await read(`dist/${route}/index.html`);
@@ -111,14 +111,14 @@ test('every exercise separates internal topics from external theory', async () =
     const start = page.indexOf(`id="${id}" data-categories=`);
     assert.ok(start >= 0, id);
     const next = page.indexOf('class="exercise" data-card-type=', start + 1);
-    const markup = page.slice(start, next < 0 ? undefined : next);
-    assert.match(markup, /Kapcsolódó témák<\/span><a href="..\//, id);
+    const markup = page.slice(start, next < 0 ? page.indexOf('<section id="reflection"', start) : next);
+    assert.match(markup, /Kapcsolódó témák<\/span><a href="(?:\.\.\/|#)/, id);
     assert.match(markup, /Kapcsolódó elmélet<\/span><a href="https:\/\//, id);
   }
 });
 
 test('the self-knowledge chapter renders every question group as an answerable reflection card', async () => {
-  const page = await read('dist/reflection/index.html');
+  const page = await read('dist/exercises/index.html');
   const groups = JSON.parse(await read('src/data/questions.json'));
   assert.match(page, /class="reflection-grid"/);
   assert.match(page, /assets\/js\/reflection-cards\.js/);
@@ -142,10 +142,52 @@ test('the iceberg exercise has four written prompts and no extra emotion checkli
 });
 
 test('all written answer fields on the guide pages have sample placeholders', async () => {
-  for (const route of ['understanding', 'reflection', 'exercises']) {
+  for (const route of ['understanding', 'exercises']) {
     const page = await read(`dist/${route}/index.html`);
     const fields = [...page.matchAll(/<textarea\b[^>]*>/g)];
     assert.ok(fields.length > 0, route);
     for (const [field] of fields) assert.match(field, /placeholder="(?!Például\s|Példa:)[^"]+"/, route);
   }
+});
+
+test('all written exercises expose answer fields and saving', async () => {
+  const page = await read('dist/exercises/index.html');
+  const exercises = JSON.parse(await read('src/data/exercises.json'));
+  for (const { id, fields, examples } of exercises) {
+    if (id === 'sort-feeling-and-reaction') continue;
+    assert.ok(fields.length > 0, id);
+    assert.equal(examples.length, fields.length, id);
+    const start = page.indexOf(`id="${id}" data-categories=`);
+    assert.ok(start >= 0, id);
+    const next = page.indexOf('class="exercise" data-card-type=', start + 1);
+    const markup = page.slice(start, next < 0 ? page.indexOf('<section id="reflection"', start) : next);
+    assert.equal([...markup.matchAll(/<textarea\b/g)].length, fields.length, id);
+    assert.match(markup, /class="save-exercise-answers"/, id);
+  }
+});
+
+test('the header restores both personal chapters and merges reflection into Exercises', async () => {
+  const page = await read('dist/index.html');
+  const header = page.match(/<header\b[\s\S]*?<\/header>/)?.[0];
+  assert.ok(header);
+  for (const id of ['when-i-am-jealous', 'when-partner-is-jealous']) {
+    assert.ok(header.includes(`href="./${id}/"`));
+  }
+  assert.doesNotMatch(header, /href="[^"]*(?:reflection|together|support)/);
+  assert.match(header, />Gyakorlatok és technikák<\/a>/);
+  const combined = await read('dist/exercises/index.html');
+  assert.match(combined, /id="together"/);
+  assert.match(combined, /id="relationship-check-in"/);
+  for (const route of ['reflection', 'together']) {
+    const oldPage = await read(`dist/${route}/index.html`);
+    assert.match(oldPage, /location.replace\('\.\.\/exercises\//);
+  }
+});
+
+test('the exercise tabs precede the title and each panel has an introduction', async () => {
+  const page = await read('dist/exercises/index.html');
+  assert.match(page, /<section id="exercises">\s*<div class="exercise-tabs"[\s\S]*?<\/div>\s*<h1>/);
+  assert.match(page, /<div id="exercise-practices">\s*<p>Ezek a rövid gyakorlatok/);
+  assert.match(page, /<section id="reflection"[^>]*>\s*<h2>Önismereti kérdések<\/h2>\s*<p>Ezek a kérdések/);
+  assert.match(page, /<section id="together"[^>]*>\s*<h2>Közös kapcsolati technikák<\/h2>\s*<p>Ezeket a gyakorlatokat/);
 });

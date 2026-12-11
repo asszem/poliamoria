@@ -85,20 +85,34 @@
       "duration": "5–10 perc",
       "format": "egyéni"
     },
-    "body": "<h4>Bevezető</h4>\n<p>Néha a másik öröme vagy kapcsolódása olyan vágyat mutat meg, amely bennünk is él. Az irigység ebben az értelemben információt adhat arról, mire vágyunk.</p>\n<h4>Lépések</h4>\n<ol><li>Gondolj egy helyzetre, amikor irigységet éreztél.</li><li>Pontosítsd, mit kívántál meg: figyelmet, közelséget, spontaneitást, közös élményt, elismerést vagy szabadságot.</li><li>Fogalmazd át: „Én is szeretnék…”</li><li>Találj egy apró lépést, amellyel közelebb kerülhetsz ehhez a vágyhoz.</li></ol>\n<h4>Záró kérdés</h4>\n<p>Mit tudok meg a saját vágyaimról abból, amit másban irigylek?</p>",
-    "fields": [],
+    "body": "<h4>Bevezető</h4>\n<p>Néha a másik öröme vagy kapcsolódása olyan vágyat mutat meg, amely bennünk is él. Az irigység ebben az értelemben információt adhat arról, mire vágyunk.</p>\n<h4>Lépések</h4>\n<ol><li>Gondolj egy helyzetre, amikor irigységet éreztél.</li><li>Pontosítsd, mit kívántál meg: figyelmet, közelséget, spontaneitást, közös élményt, elismerést vagy szabadságot.</li><li>Fogalmazd át: „Én is szeretnék…”</li><li>Találj egy apró lépést, amellyel közelebb kerülhetsz ehhez a vágyhoz.</li></ol>\n<h4>Kérdések</h4>\n<!-- fields -->",
+    "fields": [
+      "Mikor éreztem irigységet, és mi keltette fel a figyelmemet?",
+      "Mit tudok meg a saját vágyaimról abból, amit másban irigylek?",
+      "Mi lehet az első apró lépésem efelé?"
+    ],
     "related": [
       {
         "id": "resource-4",
         "title": "Az irigység gazdaságpszichológiai elemzése"
       }
     ],
-    "preview": "Mit tudok meg a saját vágyaimról abból, amit másban irigylek?"
+    "preview": "Mit tudok meg a saját vágyaimról abból, amit másban irigylek?",
+    "examples": [
+      "Amikor a párom egy spontán hétvégi kirándulásról mesélt, irigyeltem azt a szabadságot, amellyel belevágtak.",
+      "Én is szeretnék több olyan programot, ahol együtt fedezünk fel valamit, különösebb tervezés nélkül.",
+      "Megkérdezhetem egy barátomat, volna-e kedve a hétvégén sétálni egy olyan környéken, ahol még nem jártunk."
+    ]
   },
   {
     "id": "emotional-first-aid",
     "title": "Érzelmi elsősegély",
-    "topics": [{"id": "quick-support", "title": "Most nagyon erős a féltékenység"}],
+    "topics": [
+      {
+        "id": "quick-support",
+        "title": "Most nagyon erős a féltékenység"
+      }
+    ],
     "categories": [
       "calming"
     ],
@@ -107,8 +121,12 @@
       "duration": "2–5 perc",
       "format": "egyéni"
     },
-    "body": "<h4>Lépések</h4>\n<ol><li>Állj meg, és ha lehet, menj egy kicsit nyugodtabb helyre.</li><li>Nevezd meg magadban, amit érzel.</li><li>Figyeld meg, hol jelenik meg a testedben.</li><li>Lassítsd a kilégzésedet, ha ez kényelmes számodra. Ne erőltesd a légzést.</li><li>Nézz körül, és nevezz meg öt dolgot, amit látsz; négyet, amit érzel a testeddel; hármat, amit hallasz.</li><li>Kérdezd meg: „Mitől lenne a következő öt perc egy kicsit könnyebb?”</li></ol>\n<h4>Fontos megjegyzés</h4>\n<p>Ha a légzésfigyelés vagy a földelés kellemetlen, hagyd abba, és válassz más megnyugtató tevékenységet. A gyakorlat nem helyettesít szakmai segítséget.</p>",
-    "fields": [],
+    "body": "<h4>Lépések</h4>\n<ol><li>Állj meg, és ha lehet, menj egy kicsit nyugodtabb helyre.</li><li>Nevezd meg magadban, amit érzel.</li><li>Figyeld meg, hol jelenik meg a testedben.</li><li>Lassítsd a kilégzésedet, ha ez kényelmes számodra. Ne erőltesd a légzést.</li><li>Nézz körül, és nevezz meg öt dolgot, amit látsz; négyet, amit érzel a testeddel; hármat, amit hallasz.</li><li>Kérdezd meg: „Mitől lenne a következő öt perc egy kicsit könnyebb?”</li></ol>\n<h4>Kérdések a gyakorlat után</h4>\n<!-- fields -->\n<h4>Fontos megjegyzés</h4>\n<p>Ha a légzésfigyelés vagy a földelés kellemetlen, hagyd abba, és válassz más megnyugtató tevékenységet. A gyakorlat nem helyettesít szakmai segítséget.</p>",
+    "fields": [
+      "Mit érzek most, és hol érzem a testemben?",
+      "Mi segített egy kicsit megállni vagy visszatalálni a jelenbe?",
+      "Mitől lenne a következő öt perc egy kicsit könnyebb?"
+    ],
     "related": [
       {
         "id": "resource-1",
@@ -119,7 +137,12 @@
         "title": "Földelési technikák"
       }
     ],
-    "preview": "Mitől lenne a következő öt perc egy kicsit könnyebb?"
+    "preview": "Mitől lenne a következő öt perc egy kicsit könnyebb?",
+    "examples": [
+      "Félelmet és feszültséget érzek. Összeszorult a gyomrom, és észrevettem, hogy felhúztam a vállam.",
+      "Letettem a telefont, megéreztem a talpam alatt a padlót, és figyeltem az ablakon túlról beszűrődő hangokra.",
+      "Iszom egy pohár vizet, és pár percig ülök az ablaknál. Utána eldöntöm, szeretnék-e most válaszolni az üzenetre."
+    ]
   },
   {
     "id": "self-compassion",
@@ -164,10 +187,15 @@
       "duration": "3–5 perc",
       "format": "egyéni"
     },
-    "body": "<div class=\"sorting-exercise\" hidden>\n  <p>Húzd a példát az <strong>Érzés</strong> vagy a <strong>Reakció</strong> mezőbe. Úgy is besorolhatod, hogy először kiválasztod a példát, majd a kategóriát.</p>\n  <div class=\"sort-zones\">\n    <div class=\"sort-zone\" data-zone=\"emotion\">\n      <button type=\"button\" class=\"sort-target\">Érzés</button>\n      <div class=\"sort-matches\"></div>\n    </div>\n    <div class=\"sort-zone\" data-zone=\"reaction\">\n      <button type=\"button\" class=\"sort-target\">Reakció</button>\n      <div class=\"sort-matches\"></div>\n    </div>\n  </div>\n  <p class=\"sort-feedback\" role=\"status\"></p>\n  <div class=\"sort-pool\">\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"emotion\">Félek, hogy elveszítem a partnerem.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"reaction\">Megkérem, hogy beszélgessünk a bizonytalanságomról.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"emotion\">Irigységet érzek egy közös élménye miatt.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"reaction\">Megpróbálom megérteni, mire vágyom én is.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"emotion\">Dühös vagyok.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"reaction\">Szünetet kérek, mielőtt bántóan reagálnék.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"emotion\">Szorongok, amikor nem tudom, mikor találkozunk legközelebb.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"reaction\">Közösen egyeztetünk egy számunkra vállalható tervet.</button>\n  </div>\n  <button type=\"button\" class=\"sort-reset\" hidden>Újrakezdés</button>\n</div>\n<details><summary>Példák összevetése</summary><table><thead><tr><th scope=\"col\">Belső élmény</th><th scope=\"col\">Viselkedéses reakció</th></tr></thead><tbody><tr><td>Félek, hogy elveszítem a partnerem.</td><td>Megkérem, hogy beszélgessünk a bizonytalanságomról.</td></tr>\n<tr><td>Irigységet érzek egy közös élménye miatt.</td><td>Megpróbálom megérteni, mire vágyom én is.</td></tr>\n<tr><td>Dühös vagyok.</td><td>Szünetet kérek, mielőtt bántóan reagálnék.</td></tr>\n<tr><td>Szorongok, amikor nem tudom, mikor találkozunk legközelebb.</td><td>Közösen egyeztetünk egy számunkra vállalható tervet.</td></tr></tbody></table></details>",
+    "body": "<div class=\"sorting-exercise\" hidden>\n  <p>Húzd a példát az <strong>Érzés</strong> vagy a <strong>Reakció</strong> mezőbe. Úgy is besorolhatod, hogy először kiválasztod a példát, majd a kategóriát.</p>\n  <div class=\"sort-zones\">\n    <div class=\"sort-zone\" data-zone=\"emotion\">\n      <button type=\"button\" class=\"sort-target\">Érzés</button>\n      <div class=\"sort-matches\"></div>\n    </div>\n    <div class=\"sort-zone\" data-zone=\"reaction\">\n      <button type=\"button\" class=\"sort-target\">Reakció</button>\n      <div class=\"sort-matches\"></div>\n    </div>\n  </div>\n  <p class=\"sort-feedback\" role=\"status\"></p>\n  <div class=\"sort-pool\">\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"emotion\">Félek, hogy elveszítem a partnerem.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"reaction\">Megkérem, hogy beszélgessünk a bizonytalanságomról.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"emotion\">Irigységet érzek egy közös élménye miatt.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"reaction\">Megpróbálom megérteni, mire vágyom én is.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"emotion\">Dühös vagyok.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"reaction\">Szünetet kérek, mielőtt bántóan reagálnék.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"emotion\">Szorongok, amikor nem tudom, mikor találkozunk legközelebb.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"reaction\">Közösen egyeztetünk egy számunkra vállalható tervet.</button>\n  </div>\n  <button type=\"button\" class=\"sort-reset\" hidden>Újrakezdés</button>\n</div>",
     "fields": [],
     "preview": "Válogasd szét a példákat aszerint, hogy belső élményt vagy reakciót írnak le.",
-    "related": [{"id": "resource-1", "title": "Érzelemszabályozás elmélete"}]
+    "related": [
+      {
+        "id": "resource-1",
+        "title": "Érzelemszabályozás elmélete"
+      }
+    ]
   },
   {
     "id": "request-or-demand",
@@ -218,7 +246,12 @@
   {
     "id": "partner-jealous",
     "title": "Amikor a partnerem féltékeny",
-    "topics": [{"id": "when-partner-is-jealous", "title": "Amikor a partnerem féltékeny"}],
+    "topics": [
+      {
+        "id": "when-partner-is-jealous",
+        "title": "Ha a partnerem féltékeny"
+      }
+    ],
     "categories": [
       "communication"
     ],
@@ -227,11 +260,23 @@
       "duration": "5–10 perc",
       "format": "egyéni felkészülés vagy szerepjáték"
     },
-    "body": "<h4>Mondatváz</h4>\n<ul><li>„Azt hallom, hogy…”</li><li>„Jól értem, hogy a legnehezebb most az, hogy…?”</li><li>„Szeretném komolyan venni, amit érzel.”</li><li>„Amit szívesen vállalok…”</li><li>„Ami nekem nem fér bele…”</li><li>„Keressünk olyan megoldást, ami mindkettőnk számára vállalható.”</li></ul>\n<h4>Reflexió</h4>\n<ul><li>Meghallgattam a másikat anélkül, hogy rögtön kijavítottam volna?</li><li>Világosan elmondtam, mit tudok vállalni?</li><li>Megtartottam a saját határaimat?</li></ul>",
-    "fields": [],
-    "related": [
-      {"id": "resource-5", "title": "A jól működő párkapcsolat"}
+    "body": "<h4>Mondatváz</h4>\n<ul><li>„Azt hallom, hogy…”</li><li>„Jól értem, hogy a legnehezebb most az, hogy…?”</li><li>„Szeretném komolyan venni, amit érzel.”</li><li>„Amit szívesen vállalok…”</li><li>„Ami nekem nem fér bele…”</li><li>„Keressünk olyan megoldást, ami mindkettőnk számára vállalható.”</li></ul>\n<h4>Kérdések a beszélgetés után</h4>\n<!-- fields -->",
+    "fields": [
+      "Meghallgattam a másikat anélkül, hogy rögtön kijavítottam volna?",
+      "Világosan elmondtam, mit tudok vállalni?",
+      "Megtartottam a saját határaimat?"
     ],
-    "preview": "Világosan elmondtam, mit tudok vállalni?"
+    "related": [
+      {
+        "id": "resource-5",
+        "title": "A jól működő párkapcsolat"
+      }
+    ],
+    "preview": "Világosan elmondtam, mit tudok vállalni?",
+    "examples": [
+      "Eleinte magyarázni akartam, miért késtem. Aztán megkérdeztem, jól értem-e, hogy az elmaradt üzenet volt neki a legnehezebb.",
+      "Azt tudom vállalni, hogy szólok, ha a közös tervünk megváltozik. Megkérdeztem, hogy ez segítene-e neki.",
+      "Elmondtam, hogy szívesen beszélek arról, mi történt, de a telefonom üzeneteit szeretném megtartani magamnak."
+    ]
   }
 ]

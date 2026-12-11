@@ -1,7 +1,7 @@
 import { escape } from './render-content.mjs';
 
 export function renderJourney(steps) {
-  const menu = steps.map(({ id, label }) => `<a href="#${id}">${escape(label)}</a>`).join('\n');
+  const menu = steps.filter(({ showInMenu }) => showInMenu !== false).map(({ id, label }) => `<a href="#${id}">${escape(label)}</a>`).join('\n');
 
   const first = steps[0];
   const start = `<a class="start-journey" href="#${first.id}">Kezdd itt: ${escape(first.label)} <span aria-hidden="true">→</span></a>`;
