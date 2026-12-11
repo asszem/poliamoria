@@ -25,9 +25,14 @@
 }
 
 .reflection-card summary strong,
-.personal-guide-steps > li > div > h4 {
+.personal-guide-steps > li > div > h3 {
   color: var(--ink);
   font-size: var(--subheading-size);
+}
+
+.personal-guide-steps > li > div > h3,
+.personal-guide-steps .reflection-card summary strong {
+  font-weight: 900;
 }
 
 .reflection-body { padding: 0 var(--card-space) var(--card-space); }
