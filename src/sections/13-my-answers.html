@@ -1,6 +1,10 @@
 <section id="my-answers">
   <h2>Válaszaim</h2>
-  <p>Itt találod az önreflexiós válaszaidat. A szerkesztéshez kattints a válasz szövegére.</p>
+  <p>Itt találod az önreflexiós kérdésekre és a gyakorlatokra adott válaszaidat. A szerkesztéshez kattints a válasz szövegére.</p>
+  <div class="answers-tabs" role="group" aria-label="Válaszok típusa">
+    <button type="button" data-answers-view="reflection" aria-pressed="true">Önreflexiós válaszok</button>
+    <button type="button" data-answers-view="exercises" aria-pressed="false">Gyakorlatválaszok</button>
+  </div>
   <div class="answers-layout">
     <div>
       <p class="answers-empty">Itt jelennek meg az önreflexiós válaszaid, miután a Kész gombbal mentetted őket.</p>
@@ -19,7 +23,7 @@
   </div>
   <dialog id="clear-answers-confirmation" class="answers-dialog" aria-labelledby="clear-answers-title">
     <h3 id="clear-answers-title">Törlöd az összes válaszodat?</h3>
-    <p>A mentett válaszaid és a még be nem fejezett önreflexiós válaszok is törlődnek ebből a böngészőből.</p>
+    <p>A mentett önreflexiós és gyakorlatválaszaid is törlődnek ebből a böngészőből.</p>
     <form method="dialog" class="answers-heading">
       <button value="cancel" autofocus>Mégse</button>
       <button value="clear">Válaszok törlése</button>

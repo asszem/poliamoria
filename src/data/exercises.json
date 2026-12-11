@@ -19,7 +19,8 @@
       "Mire lenne szükségem?",
       "Mi lehet a következő kíméletes lépés?"
     ],
-    "preview": "A gyakorlat segít különválasztani azt, amit biztosan tudsz, attól, amit a helyzetről gondolsz vagy feltételezel."
+    "preview": "A gyakorlat segít különválasztani azt, amit biztosan tudsz, attól, amit a helyzetről gondolsz vagy feltételezel.",
+    "related": [{"id": "resource-1", "title": "Érzelemszabályozás elmélete"}]
   },
   {
     "id": "beneath-the-surface",
@@ -44,11 +45,13 @@
       "csalódottság",
       "vágyakozás"
     ],
-    "preview": "A cél nem egyetlen „igazi ok” megtalálása, hanem több lehetséges réteg észrevétele."
+    "preview": "A cél nem egyetlen „igazi ok” megtalálása, hanem több lehetséges réteg észrevétele.",
+    "related": [{"id": "resource-1", "title": "Érzelemszabályozás elmélete"}]
   },
   {
     "id": "underlying-fear",
     "title": "Mitől félek valójában?",
+    "topics": [{"id": "jealousy-as-signal", "title": "A féltékenység mint jelzés"}],
     "categories": [
       "reflection"
     ],
@@ -65,7 +68,8 @@
       "„Amit szeretnék megőrizni…”",
       "„Ami most segítene…”"
     ],
-    "preview": "Figyeld meg, melyik mondat mögött van olyan szükséglet, amelyről tudnál beszélni."
+    "preview": "Figyeld meg, melyik mondat mögött van olyan szükséglet, amelyről tudnál beszélni.",
+    "related": [{"id": "resource-1", "title": "Érzelemszabályozás elmélete"}]
   },
   {
     "id": "envy-to-desire",
@@ -91,6 +95,7 @@
   {
     "id": "emotional-first-aid",
     "title": "Érzelmi elsősegély",
+    "topics": [{"id": "quick-support", "title": "Most nagyon erős a féltékenység"}],
     "categories": [
       "calming"
     ],
@@ -161,7 +166,8 @@
     },
     "body": "<div class=\"sorting-exercise\" hidden>\n  <p>Húzd a példát az <strong>Érzés</strong> vagy a <strong>Reakció</strong> mezőbe. Úgy is besorolhatod, hogy először kiválasztod a példát, majd a kategóriát.</p>\n  <div class=\"sort-zones\">\n    <div class=\"sort-zone\" data-zone=\"emotion\">\n      <button type=\"button\" class=\"sort-target\">Érzés</button>\n      <div class=\"sort-matches\"></div>\n    </div>\n    <div class=\"sort-zone\" data-zone=\"reaction\">\n      <button type=\"button\" class=\"sort-target\">Reakció</button>\n      <div class=\"sort-matches\"></div>\n    </div>\n  </div>\n  <p class=\"sort-feedback\" role=\"status\"></p>\n  <div class=\"sort-pool\">\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"emotion\">Félek, hogy elveszítem a partnerem.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"reaction\">Megkérem, hogy beszélgessünk a bizonytalanságomról.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"emotion\">Irigységet érzek egy közös élménye miatt.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"reaction\">Megpróbálom megérteni, mire vágyom én is.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"emotion\">Dühös vagyok.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"reaction\">Szünetet kérek, mielőtt bántóan reagálnék.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"emotion\">Szorongok, amikor nem tudom, mikor találkozunk legközelebb.</button>\n    <button class=\"sort-card\" type=\"button\" draggable=\"true\" aria-pressed=\"false\" data-category=\"reaction\">Közösen egyeztetünk egy számunkra vállalható tervet.</button>\n  </div>\n  <button type=\"button\" class=\"sort-reset\" hidden>Újrakezdés</button>\n</div>\n<details><summary>Példák összevetése</summary><table><thead><tr><th scope=\"col\">Belső élmény</th><th scope=\"col\">Viselkedéses reakció</th></tr></thead><tbody><tr><td>Félek, hogy elveszítem a partnerem.</td><td>Megkérem, hogy beszélgessünk a bizonytalanságomról.</td></tr>\n<tr><td>Irigységet érzek egy közös élménye miatt.</td><td>Megpróbálom megérteni, mire vágyom én is.</td></tr>\n<tr><td>Dühös vagyok.</td><td>Szünetet kérek, mielőtt bántóan reagálnék.</td></tr>\n<tr><td>Szorongok, amikor nem tudom, mikor találkozunk legközelebb.</td><td>Közösen egyeztetünk egy számunkra vállalható tervet.</td></tr></tbody></table></details>",
     "fields": [],
-    "preview": "Válogasd szét a példákat aszerint, hogy belső élményt vagy reakciót írnak le."
+    "preview": "Válogasd szét a példákat aszerint, hogy belső élményt vagy reakciót írnak le.",
+    "related": [{"id": "resource-1", "title": "Érzelemszabályozás elmélete"}]
   },
   {
     "id": "request-or-demand",
@@ -181,11 +187,13 @@
       "Hogyan fogalmazhatom meg világosan, fenyegetés nélkül?",
       "Mit teszek, ha a másik nemet mond?"
     ],
-    "preview": "Kérésként megfogalmazva a másiknak marad lehetősége válaszolni és egyeztetni."
+    "preview": "Kérésként megfogalmazva a másiknak marad lehetősége válaszolni és egyeztetni.",
+    "related": [{"id": "resource-5", "title": "A jól működő párkapcsolat"}]
   },
   {
     "id": "relationship-check-in",
     "title": "Kapcsolati check-in",
+    "topics": [{"id": "together", "title": "Közös kapcsolati rituálék és beszélgetések"}],
     "categories": [
       "rituals"
     ],
@@ -196,11 +204,13 @@
     },
     "body": "<h4>Keret</h4>\n<p>Válasszatok nyugodt időpontot. A beszélgetés ne közvetlenül egy konfliktus csúcspontján történjen. Mindkét fél kapjon megszakítás nélküli időt.</p>\n<h4>Menet</h4>\n<ol><li>Mi működött jól a kapcsolatunkban az elmúlt időszakban?</li><li>Mikor éreztem magam közel hozzád?</li><li>Volt olyan pillanat, amikor bizonytalannak vagy háttérbe szorítottnak éreztem magam?</li><li>Mire lenne szükségem a következő időszakban?</li><li>Mi az, amit én tudok vállalni?</li><li>Van-e olyan megállapodás, amelyet pontosítani vagy újragondolni szeretnénk?</li></ol>\n<h4>Megállapodás</h4>\n<p>A beszélgetés végén legfeljebb egy-két konkrét, mindkét fél számára vállalható lépést válasszatok. Egy későbbi időpontban nézzetek rá újra, hogy működött-e.</p>",
     "fields": [],
-    "preview": "Mindkét fél kapjon megszakítás nélküli időt."
+    "preview": "Mindkét fél kapjon megszakítás nélküli időt.",
+    "related": [{"id": "resource-5", "title": "A jól működő párkapcsolat"}]
   },
   {
     "id": "design-a-ritual",
     "title": "Biztonságot adó rituálé tervezése",
+    "topics": [{"id": "together", "title": "Közös kapcsolati rituálék és beszélgetések"}],
     "categories": [
       "rituals"
     ],
@@ -217,11 +227,13 @@
       "Nem válik ellenőrzéssé vagy kötelező jelentkezéssé?",
       "Mikor nézünk rá újra, hogy működik-e?"
     ],
-    "preview": "Egy apró, előre egyeztetett gesztus segíthet átvészelni egy nehéz időszakot."
+    "preview": "Egy apró, előre egyeztetett gesztus segíthet átvészelni egy nehéz időszakot.",
+    "related": [{"id": "resource-5", "title": "A jól működő párkapcsolat"}]
   },
   {
     "id": "partner-jealous",
     "title": "Amikor a partnerem féltékeny",
+    "topics": [{"id": "when-partner-is-jealous", "title": "Amikor a partnerem féltékeny"}],
     "categories": [
       "communication"
     ],
@@ -233,6 +245,7 @@
     "body": "<h4>Mondatváz</h4>\n<ul><li>„Azt hallom, hogy…”</li><li>„Jól értem, hogy a legnehezebb most az, hogy…?”</li><li>„Szeretném komolyan venni, amit érzel.”</li><li>„Amit szívesen vállalok…”</li><li>„Ami nekem nem fér bele…”</li><li>„Keressünk olyan megoldást, ami mindkettőnk számára vállalható.”</li></ul>\n<h4>Reflexió</h4>\n<ul><li>Meghallgattam a másikat anélkül, hogy rögtön kijavítottam volna?</li><li>Világosan elmondtam, mit tudok vállalni?</li><li>Megtartottam a saját határaimat?</li></ul>",
     "fields": [],
     "related": [
+      {"id": "resource-5", "title": "A jól működő párkapcsolat"},
       {
         "id": "support",
         "title": "További segítség"

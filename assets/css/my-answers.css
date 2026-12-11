@@ -96,3 +96,6 @@
   .site-title { grid-template-columns: minmax(0, 1fr); grid-template-areas: "wordmark" "subtitle"; }
   .site-mark { display: none; }
 }
+
+.answers-tabs { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-block-end: var(--space); }
+.answers-tabs button[aria-pressed="true"] { background: var(--sage-card); border-color: var(--sage-edge); }

@@ -102,3 +102,21 @@ test('sorting has its own exercise card, linked alongside the request exercise',
   const reflection = await read('dist/reflection/index.html');
   assert.match(reflection, /<details data-card-type="reflection" open>/);
 });
+
+test('every exercise separates internal topics from external theory', async () => {
+  const page = await read('dist/exercises/index.html');
+  const selfCompassion = page.match(/id="self-compassion"[\s\S]*?<\/details>/)?.[0];
+  assert.ok(selfCompassion);
+  assert.match(selfCompassion, /Kapcsolódó elmélet/);
+  assert.match(selfCompassion, /href="..\/understanding\/#shame-and-jealousy"/);
+  assert.match(selfCompassion, /href="..\/understanding\/#self-awareness-and-pain"/);
+  const exercises = JSON.parse(await read('src/data/exercises.json'));
+  for (const { id } of exercises) {
+    const start = page.indexOf(`id="${id}" data-categories=`);
+    assert.ok(start >= 0, id);
+    const next = page.indexOf('class="exercise" data-card-type=', start + 1);
+    const markup = page.slice(start, next < 0 ? undefined : next);
+    assert.match(markup, /Kapcsolódó témák<\/span><a href="..\//, id);
+    assert.match(markup, /Kapcsolódó elmélet<\/span><a href="https:\/\//, id);
+  }
+});

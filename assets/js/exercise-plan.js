@@ -16,7 +16,7 @@ function excerpt(value) {
 function collectSuggestions() {
   const items = [];
   for (const exercise of exerciseList.querySelectorAll('.exercise')) {
-    const title = exercise.querySelector('summary h2').firstChild.textContent.trim();
+    const title = exercise.querySelector('.exercise-title').textContent;
     const answer = [...exercise.querySelectorAll('.answer-field textarea')]
       .findLast((field) => field.value.trim());
     if (answer) {

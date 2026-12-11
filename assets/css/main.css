@@ -368,14 +368,14 @@ summary:hover { color: var(--accent); }
 .exercise-filter p { color: var(--muted); margin-block: var(--space-xs) 0; }
 
 .filter-chips { display: none; }
-.filter-chips button[aria-pressed="true"], :is(.copy-answers, .copy-plan) {
+.filter-chips button[aria-pressed="true"], :is(.save-exercise-answers, .copy-plan) {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-ink);
 }
 
 .filter-chips button[aria-pressed="true"]::before { content: "✓ "; }
-:is(.copy-answers, .copy-plan):hover { background: var(--accent-strong); }
+:is(.save-exercise-answers, .copy-plan):enabled:hover { background: var(--accent-strong); }
 
 fieldset {
   min-inline-size: 0;

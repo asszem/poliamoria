@@ -92,3 +92,17 @@ button {
   color: var(--muted);
   font-size: var(--meta-size);
 }
+
+.save-exercise-answers:not([hidden]) {
+  display: block;
+  margin-inline: auto;
+  margin-block-start: var(--space);
+}
+
+.save-exercise-answers:disabled {
+  border-style: dashed;
+  border-color: var(--warning);
+  background: var(--warning-surface);
+  color: var(--warning);
+  cursor: default;
+}

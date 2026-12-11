@@ -1,4 +1,4 @@
-import { clearAnswers, getAnswers, notifyAnswers, observeAnswers, save } from './reflection-storage.js';
+import { clearAnswers, getAnswers, notifyAnswers, observeAnswers, editAnswer } from './reflection-storage.js';
 
 const { titles, sections, total } = JSON.parse(document.querySelector('#reflection-titles').textContent);
 const badge = document.querySelector('.answers-badge');
@@ -6,7 +6,9 @@ const page = document.querySelector('#my-answers');
 const groups = page?.querySelector('.answers-groups');
 const status = page?.querySelector('.answers-status');
 
-function createAnswer({ card, id, question, answer }) {
+let view = 'reflection';
+
+function createAnswer({ card, route, id, question, answer }) {
   const item = document.createElement('li');
   const label = document.createElement('label');
   label.textContent = sections[card] ? `${sections[card]}.${id}. ${question}` : question;
@@ -48,7 +50,7 @@ function createAnswer({ card, id, question, answer }) {
     });
     form.addEventListener('submit', (event) => {
       event.preventDefault();
-      if (!save(`${card}:answer:${id}`, field.value.trim() ? field.value : '')) {
+      if (!editAnswer({ card, route, id }, field.value.trim() ? field.value : '')) {
         status.textContent = 'A böngésző nem tudta menteni a választ.';
         return;
       }
@@ -62,17 +64,24 @@ function createAnswer({ card, id, question, answer }) {
 }
 
 function renderAnswers() {
-  const answers = getAnswers();
-  badge.textContent = String(answers.length);
-  badge.hidden = answers.length === 0;
+  const allAnswers = getAnswers();
+  const answers = allAnswers.filter(({ route }) => (route === 'exercises') === (view === 'exercises'));
+  badge.textContent = String(allAnswers.length);
+  badge.hidden = allAnswers.length === 0;
   if (!page) return;
 
-  page.querySelector('.answers-empty').hidden = answers.length > 0;
-  page.querySelector('.answers-count').textContent = `${answers.length} / ${total} kérdés megválaszolva`;
+  const exerciseView = view === 'exercises';
+  const empty = page.querySelector('.answers-empty');
+  empty.hidden = answers.length > 0;
+  empty.textContent = exerciseView ? 'Még nincs mentett gyakorlatválasz.' : 'Még nincs mentett önreflexiós válasz.';
+  const returnLink = page.querySelector('.answers-return');
+  returnLink.href = exerciseView ? '../exercises/' : '../understanding/';
+  returnLink.textContent = exerciseView ? 'Vissza a gyakorlatokhoz' : 'Vissza az önreflexiós kérdésekhez';
+  page.querySelector('.answers-count').textContent = exerciseView ? `${answers.length} mentett gyakorlatválasz` : `${answers.length} / ${total} kérdés megválaszolva`;
   const progress = page.querySelector('.answers-progress');
   progress.max = total || 1;
   progress.value = answers.length;
-  progress.hidden = total === 0;
+  progress.hidden = exerciseView || total === 0;
 
   const collapsed = new Set([...groups.querySelectorAll('details:not([open])')].map((group) => group.dataset.card));
   answers.sort((a, b) =>
@@ -90,7 +99,7 @@ function renderAnswers() {
       const list = document.createElement('ul');
       const source = document.createElement('a');
       source.href = new URL(`../../${answer.route}/#${card}`, import.meta.url).href;
-      source.textContent = Object.hasOwn(titles, card) ? titles[card] : 'Önreflexiós kérdések';
+      source.textContent = exerciseView ? answer.title : titles[card] ?? 'Önreflexiós kérdések';
       if (sections[card]) source.prepend(`${sections[card]}. `);
       title.append(source);
       list.className = 'answers-list';
@@ -103,6 +112,15 @@ function renderAnswers() {
 }
 
 if (page) {
+  const tabs = page.querySelectorAll('[data-answers-view]');
+  for (const tab of tabs) {
+    tab.addEventListener('click', () => {
+      view = tab.dataset.answersView;
+      for (const option of tabs) option.setAttribute('aria-pressed', String(option === tab));
+      renderAnswers();
+    });
+  }
+
   const clear = page.querySelector('.answers-clear');
   const confirmation = page.querySelector('#clear-answers-confirmation');
   clear.hidden = false;

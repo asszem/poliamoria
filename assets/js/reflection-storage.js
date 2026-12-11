@@ -23,10 +23,32 @@ export function collect(card, route, questions) {
   return save('collected:' + card, JSON.stringify({ card, route, questions }));
 }
 
+export function saveExercise(card, title, questions) {
+  return save('exercise:' + card, JSON.stringify({ title, questions }));
+}
+
+export function editAnswer({ card, route, id }, value) {
+  if (route !== 'exercises') return save(card + ':answer:' + id, value);
+  const record = JSON.parse(load('exercise:' + card) ?? 'null');
+  if (!record) return false;
+  const questions = record.questions.map((question) =>
+    question.id === id ? { ...question, answer: value } : question);
+  return saveExercise(card, record.title, questions);
+}
+
 export function getAnswers() {
   const answers = [];
   try {
     for (const key of Object.keys(localStorage)) {
+      if (key.startsWith(prefix + 'exercise:')) {
+        const card = key.slice((prefix + 'exercise:').length);
+        if (!/^[a-z0-9-]+$/.test(card)) continue;
+        const { title, questions } = JSON.parse(localStorage.getItem(key));
+        for (const { id, question, answer } of questions) {
+          if (answer.trim()) answers.push({ card, route: 'exercises', title, id, question, answer });
+        }
+        continue;
+      }
       if (!key.startsWith(prefix + 'collected:')) continue;
       const { card, route, questions } = JSON.parse(localStorage.getItem(key));
       if (!/^[a-z0-9-]+$/.test(card) || !/^[a-z0-9-]+$/.test(route) || !Array.isArray(questions)) continue;

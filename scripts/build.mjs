@@ -29,8 +29,22 @@ const pages = sections.map((section) => {
   return { id, title, section };
 });
 
+const exerciseIds = new Set(exercises.map(({ id }) => id));
+const exerciseSources = new Map();
+for (const section of sections) {
+  for (const [, id, body] of section.matchAll(/<article id="([^"]+)"[^>]*data-card-type="information"[^>]*>([\s\S]*?)<\/article>/g)) {
+    const title = body.match(/<h3>([\s\S]*?)<\/h3>/)[1].replace(/<[^>]+>/g, '').trim();
+    const targets = new Set([...body.matchAll(/href="#([^"]+)"/g)].map(([, target]) => target));
+    for (const target of targets) {
+      if (!exerciseIds.has(target)) continue;
+      if (!exerciseSources.has(target)) exerciseSources.set(target, []);
+      exerciseSources.get(target).push({ id, title });
+    }
+  }
+}
+
 const content = new Map([
-  ['exercises', () => renderExercises(exercises, actions).replace(/<(\/?)h4>/g, '<$1h3>')],
+  ['exercises', () => renderExercises(exercises, actions, exerciseSources, resources).replace(/<(\/?)h4>/g, '<$1h3>')],
   ['reflection', () => renderQuestions(questions)],
   ['resources', () => renderResources(resources)],
 ]);

@@ -1,4 +1,5 @@
 import './exercise-plan.js';
+import { getAnswers, notifyAnswers, saveExercise } from './reflection-storage.js';
 
 const filter = document.querySelector('#exercise-category');
 const chips = document.querySelectorAll('.filter-chips button');
@@ -47,39 +48,44 @@ document.querySelector('main').addEventListener('click', (event) => {
 applyFilter();
 openLinkedExercise();
 
-for (const button of document.querySelectorAll('.copy-answers')) {
-  button.hidden = false;
+const stored = getAnswers().filter(({ route }) => route === 'exercises');
+for (const button of document.querySelectorAll('.save-exercise-answers')) {
   const exercise = button.closest('.exercise');
   const status = exercise.querySelector('.copy-status');
-  const fallback = exercise.querySelector('.copy-fallback');
-  const output = fallback.querySelector('textarea');
+  const title = exercise.querySelector('.exercise-title').textContent;
+  const fields = [...exercise.querySelectorAll('.answer-field textarea')];
 
-  button.addEventListener('click', async () => {
-    const answers = Array.from(exercise.querySelectorAll('.answer-field'))
-      .map((field) => ({
-        prompt: field.querySelector('span').textContent,
-        answer: field.querySelector('textarea').value.trim(),
-      }))
-      .filter(({ answer }) => answer)
-      .map(({ prompt, answer }) => `${prompt}\n${answer}`)
-      .join('\n\n');
+  function updateButton() {
+    button.disabled = fields.some((field) => !field.value.trim());
+    button.textContent = button.disabled
+      ? 'A mentéshez válaszolj minden kérdésre'
+      : 'Válaszaim mentése';
+  }
 
-    fallback.hidden = true;
-    output.value = '';
-    if (!answers) {
-      status.textContent = 'Még nincs másolható válasz.';
-      return;
+  for (const [index, field] of fields.entries()) {
+    const saved = stored.find(({ card, id }) => card === exercise.id && id === index + 1);
+    if (saved) {
+      field.value = saved.answer;
+      field.dispatchEvent(new Event('input', { bubbles: true }));
     }
-
-    try {
-      await navigator.clipboard.writeText(answers);
-      status.textContent = 'A válaszaid a vágólapra kerültek.';
-    } catch {
-      status.textContent = 'A másolás nem sikerült. Jelöld ki és másold ki a válaszaidat az alábbi mezőből.';
-      output.value = answers;
-      fallback.hidden = false;
-      output.focus();
-      output.select();
-    }
+    field.addEventListener('input', () => {
+      status.textContent = '';
+      updateButton();
+    });
+  }
+  updateButton();
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    updateButton();
+    if (button.disabled) return;
+    const questions = fields.map((field, index) => ({
+      id: index + 1,
+      question: field.closest('label').querySelector('span').textContent,
+      answer: field.value.trim(),
+    }));
+    if (saveExercise(exercise.id, title, questions)) {
+      status.textContent = 'A válaszokat megtalálod a Válaszaim menüben.';
+      notifyAnswers();
+    } else status.textContent = 'A böngésző nem tudta menteni a válaszokat.';
   });
 }
