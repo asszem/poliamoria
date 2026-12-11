@@ -3,23 +3,9 @@ export const escape = (text) => text.replace(/[&<>"']/g, (character) => entities
 
 const cardIcon = '<span class="card-icon" aria-hidden="true"></span>';
 
-const categories = {
-  all: 'Összes',
-  reflection: 'Önismeret',
-  calming: 'Megnyugvás',
-  communication: 'Kommunikáció',
-  rituals: 'Kapcsolati rituálék',
-};
-
 export function renderExercises(exercises, sources, resources) {
   const resourceUrls = new Map(resources.map(({ id, url }) => [id, url]));
-  const options = Object.entries(categories).map(([key, label]) =>
-    `<option value="${key}">${label}</option>`).join('');
-
-  const chips = Object.entries(categories).map(([key, label]) =>
-    `<button type="button" value="${key}" aria-pressed="${key === 'all'}">${label}</button>`).join('');
-
-  const cards = exercises.map(({ id, title, categories: tags, metadata, preview, body, fields, examples = [], related = [], topics = [] }) => {
+  const cards = exercises.map(({ id, title, metadata, preview, body, fields, examples = [], related = [], topics = [] }) => {
     const fieldMarkup = fields.map((prompt, index) =>
       `<label class="answer-field"><span>${escape(prompt)}</span><textarea rows="3" autocomplete="off" placeholder="${escape(examples[index])}"></textarea></label>`
     ).join('\n');
@@ -53,14 +39,15 @@ export function renderExercises(exercises, sources, resources) {
     const relatedLinks = otherLinks.length ? `<ul class="related-links">${otherLinks.map((link) =>
       `<li>${linkMarkup(link)}</li>`).join('')}</ul>` : '';
     const caption = [metadata.duration, metadata.format].map(escape).join(' · ');
-    return `<details class="exercise" data-card-type="exercise" id="${escape(id)}" data-categories="${tags.map(escape).join(' ')}">
+    return `<details class="exercise" data-card-type="exercise" id="${escape(id)}">
       <summary>
         <h2>
+          <span class="reflection-label">Gyakorlat</span>
           <span class="exercise-title-row">
             <span class="exercise-title">${escape(title)}</span>
             <span class="card-icon exercise-completion" role="img" aria-label="Nincs befejezve"></span>
           </span>
-          <span class="exercise-meta"><span class="tag">${escape(metadata.category)}</span> · ${caption}</span>
+          <span class="exercise-meta">${caption}</span>
           <span class="exercise-purpose">${escape(preview)}</span>
         </h2>
       </summary>
@@ -68,15 +55,7 @@ export function renderExercises(exercises, sources, resources) {
     </details>`;
   });
 
-  return `<div class="exercise-filter" hidden>
-    <div class="filter-chips" role="group" aria-label="Gyakorlatok kategóriája">${chips}</div>
-    <div class="filter-select">
-      <label for="exercise-category">Gyakorlatok kategóriája</label>
-      <select id="exercise-category">${options}</select>
-    </div>
-    <p id="exercise-count" role="status"></p>
-  </div>
-  <div class="exercise-list">${cards.join('\n')}</div>`;
+  return `<div class="exercise-list">${cards.join('\n')}</div>`;
 }
 
 export function renderQuestions(groups) {

@@ -112,3 +112,19 @@
   border-block-start: 1px solid var(--border);
 }
 .exercises-reflection > p { max-width: none; }
+
+.practice-grid { align-items: start; }
+
+.relationship-technique > summary {
+  padding: var(--space) var(--card-space);
+}
+
+.relationship-technique strong { font-size: var(--subheading-size); }
+.relationship-technique-body { padding: 0 var(--card-space) var(--card-space); }
+.relationship-technique-body > :last-child { margin-block-end: 0; }
+
+.exercise summary .reflection-label {
+  display: block;
+  margin-block-end: .25rem;
+  font-weight: 500;
+}

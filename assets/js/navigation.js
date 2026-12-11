@@ -37,3 +37,14 @@ if (quickSupport) {
   openQuickSupportLink();
   window.addEventListener('hashchange', openQuickSupportLink);
 }
+
+for (const container of document.querySelectorAll('[data-warning-dismiss]')) {
+  const dismiss = document.createElement('button');
+  dismiss.type = 'button';
+  dismiss.textContent = 'Értem';
+  dismiss.addEventListener('click', () => {
+    container.closest('.warning-card').hidden = true;
+    document.querySelector('#main').focus({ preventScroll: true });
+  });
+  container.append(dismiss);
+}

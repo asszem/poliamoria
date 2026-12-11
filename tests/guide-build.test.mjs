@@ -26,7 +26,8 @@ test('the guide starts at the first chapter and advances through each configured
 test('exercises have standalone answer controls and no suggestions panel', async () => {
   const page = await read('dist/exercises/index.html');
   assert.match(page, /class="save-exercise-answers"/);
-  assert.match(page, /id="exercise-count"/);
+  assert.doesNotMatch(page, /exercise-filter|data-categories=/);
+  assert.match(page, /class="exercise-meta">[^<]*perc/);
   assert.doesNotMatch(page, /exercise-plan|Ugrás a javaslataimhoz|Személyes következő lépések/);
 });
 
@@ -108,7 +109,7 @@ test('every exercise separates internal topics from external theory', async () =
   assert.match(selfCompassion, /href="..\/understanding\/#self-awareness-and-pain"/);
   const exercises = JSON.parse(await read('src/data/exercises.json'));
   for (const { id } of exercises) {
-    const start = page.indexOf(`id="${id}" data-categories=`);
+    const start = page.indexOf(`id="${id}">`);
     assert.ok(start >= 0, id);
     const next = page.indexOf('class="exercise" data-card-type=', start + 1);
     const markup = page.slice(start, next < 0 ? page.indexOf('<section id="reflection"', start) : next);
@@ -157,7 +158,7 @@ test('all written exercises expose answer fields and saving', async () => {
     if (id === 'sort-feeling-and-reaction') continue;
     assert.ok(fields.length > 0, id);
     assert.equal(examples.length, fields.length, id);
-    const start = page.indexOf(`id="${id}" data-categories=`);
+    const start = page.indexOf(`id="${id}">`);
     assert.ok(start >= 0, id);
     const next = page.indexOf('class="exercise" data-card-type=', start + 1);
     const markup = page.slice(start, next < 0 ? page.indexOf('<section id="reflection"', start) : next);

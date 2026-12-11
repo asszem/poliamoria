@@ -44,6 +44,22 @@ main > section[data-card-type="site"] {
   padding: var(--card-space);
 }
 
+.about-intro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--card-space);
+  align-items: start;
+}
+
+.about-intro > img {
+  inline-size: 7rem;
+  block-size: 7rem;
+  border-radius: 50%;
+}
+
+.about-intro > div { flex: 1 1 16rem; }
+.about-intro h2 { margin-block-start: 0; }
+
 .card-icon {
   display: inline-grid;
   place-items: center;
@@ -120,7 +136,6 @@ button {
 .home-help-link { display: inline-block; padding-block: .35rem; font-weight: 650; }
 .home-help .callout .home-help-link { color: var(--warning); }
 .home-help .callout .home-help-link:hover { color: var(--ink); }
-.home-safety { border: 1px solid var(--border); }
 
 .home-walkthrough { margin-block-start: var(--card-space); }
 .home-steps {
@@ -139,7 +154,7 @@ button {
 
 @media (hover: hover) {
   :is([data-card-type], .callout, .privacy-note, .example, .signal,
-      .primary-links a, .card-list a, .practice-grid article, .comparison,
+      .primary-links a, .card-list a, .comparison,
       .commitments > div, .scenarios details, .chapter-links a,
       .answers-groups details, .answers-summary) {
     --hover-tint: var(--type-edge, var(--card-border, var(--accent)));

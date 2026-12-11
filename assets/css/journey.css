@@ -36,7 +36,7 @@
 .chapter-links a:hover { background: var(--raised); }
 .chapter-links span { display: block; color: var(--accent); font-size: var(--meta-size); }
 
-:is(.primary-links a, .card-list a, .practice-grid article,
+:is(.primary-links a, .card-list a,
   .comparison, .commitments > div, .scenarios details) {
   --card-border: var(--card-edge, var(--sage-edge));
   border: 1px solid var(--border);
@@ -44,14 +44,14 @@
   background: var(--card-tone, var(--sage-card));
 }
 
-:is(.primary-links a, .card-list li, .practice-grid article,
+:is(.primary-links a, .card-list li,
   .comparison, .commitments > div, .scenarios details):nth-of-type(3n + 2),
 .card-list li:nth-of-type(3n + 2) {
   --card-tone: var(--blue-card);
   --card-edge: var(--blue-edge);
 }
 
-:is(.practice-grid article, .comparison, .scenarios details):nth-of-type(3n),
+:is(.comparison, .scenarios details):nth-of-type(3n),
 .card-list li:nth-of-type(3n) {
   --card-tone: var(--plum-card);
   --card-edge: var(--plum-edge);
