@@ -92,6 +92,7 @@ button {
 .related-card-links > div {
   display: flex;
   align-items: flex-start;
+  justify-content: space-between;
   gap: var(--space-xs);
   padding: .55rem .75rem;
   color: var(--ink);
@@ -101,7 +102,7 @@ button {
 .related-card-links a { display: block; font-weight: 650; }
 .related-card-links a + a { margin-block-start: var(--space-xs); }
 .related-card-links a:hover { color: var(--ink); }
-.related-card-links .card-icon { flex: none; margin: 0; }
+.related-card-links .card-icon { flex: none; order: 1; align-self: center; margin: 0; }
 
 .related-card-label {
   display: block;
@@ -240,9 +241,6 @@ button {
 summary > .card-icon { inset-inline-end: var(--card-space); }
 summary:has(> .card-icon) { padding-inline-end: calc(var(--card-space) + 1.5rem + var(--space-xs)); }
 
-.related-card-links > div { align-items: center; justify-content: space-between; }
-.related-card-links .card-icon { order: 1; }
-
 .reflection-card.is-complete .reflection-title-line > .card-icon {
   border-color: var(--accent);
   background: var(--accent);
@@ -281,6 +279,51 @@ summary:has(> .card-icon) { padding-inline-end: calc(var(--card-space) + 1.5rem 
 
 #exercises:has(> .exercise-tabs:not([hidden])) { padding-block-start: var(--space); }
 
+.exercise-tabs {
+  --exercise-panel-card: var(--sage-card);
+  --exercise-panel-edge: var(--sage-edge);
+}
+
+#exercise-tab-reflection {
+  --exercise-panel-card: var(--plum-card);
+  --exercise-panel-edge: var(--plum-edge);
+}
+
+#exercise-tab-together,
+.relationship-technique,
+.relationship-technique-link {
+  --exercise-panel-card: var(--technique-card);
+  --exercise-panel-edge: var(--technique-edge);
+}
+
+#scenario-support,
+#exercise-tab-scenario-support,
+.scenario-support-link {
+  --exercise-panel-card: var(--resource-card);
+  --exercise-panel-edge: var(--resource-edge);
+}
+
+#polyamory-support,
+#exercise-tab-polyamory-support,
+.polyamory-support-link {
+  --exercise-panel-card: var(--chapter-card);
+  --exercise-panel-edge: var(--chapter-edge);
+}
+
+.scenarios details {
+  --card-border: var(--exercise-panel-edge);
+  background-color: var(--exercise-panel-card);
+  border-inline-start: .22rem solid var(--card-border);
+}
+
+.scenarios details[open] { border-color: var(--card-border); }
+
+.relationship-technique,
+.related-card-links > :is(.scenario-support-link, .polyamory-support-link, .relationship-technique-link) {
+  --type-card: var(--exercise-panel-card);
+  --type-edge: var(--exercise-panel-edge);
+}
+
 .exercise-tabs:not([hidden]) {
   display: flex;
   flex-wrap: wrap;
@@ -288,10 +331,18 @@ summary:has(> .card-icon) { padding-inline-end: calc(var(--card-space) + 1.5rem 
   margin-block: 0 var(--card-space);
 }
 
-.exercise-tabs [aria-selected="true"] {
-  border-color: var(--accent);
-  background: var(--sage-card);
-  color: var(--ink);
+.exercise-tabs > button {
+  background-color: var(--exercise-panel-card);
+  color: var(--accent);
+}
+
+.exercise-tabs > button:hover,
+.exercise-tabs > button[aria-selected="true"] {
+  border-color: var(--exercise-panel-edge);
+}
+
+.exercise-tabs > button[aria-selected="true"] {
+  box-shadow: inset 0 0 0 1px var(--exercise-panel-edge);
 }
 
 #exercises > [role="tabpanel"] {

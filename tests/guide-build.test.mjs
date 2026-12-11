@@ -77,13 +77,21 @@ test('the guide renders an icon and semantic type for each card family', async (
   }
 });
 
-test('each information card ends with an exercise and theory block', async () => {
+test('each jealousy information card links to an exercise, theory, a scenario, and a relationship technique', async () => {
   const page = await read('dist/understanding/index.html');
+  const exercises = await read('dist/exercises/index.html');
+  const scenarioPanels = [...exercises.matchAll(/<section id="(?:scenario-support|polyamory-support)">([\s\S]*?)<\/section>/g)];
+  const scenarios = new Set(scenarioPanels.flatMap(([, panel]) => [...panel.matchAll(/<details id="([^"]+)">/g)].map(([, id]) => id)));
+  const techniques = new Set([...exercises.matchAll(/<details class="relationship-technique" data-card-type="information" id="([^"]+)">/g)].map(([, id]) => id));
   const cards = [...page.matchAll(/<article\b[^>]*data-card-type="information"[^>]*>([\s\S]*?)<\/article>/g)];
-  assert.ok(cards.length > 0);
+  assert.equal(cards.length, 6);
   for (const [, body] of cards) {
     assert.match(body, /<div class="related-card-links">[\s\S]*?data-card-type="exercise"[\s\S]*?href="\.\.\/exercises\/#/);
     assert.match(body, /data-card-type="resource"[\s\S]*?href="\.\.\/resources\/#.*[\s\S]*?<\/div>\s*$/);
+    const support = body.match(/Kapcsolódó kapaszkodó<\/span>\s*<a href="\.\.\/exercises\/#([^"]+)"/);
+    const technique = body.match(/Közös kapcsolati technika<\/span>\s*<a href="\.\.\/exercises\/#([^"]+)"/);
+    assert.ok(support && scenarios.has(support[1]));
+    assert.ok(technique && techniques.has(technique[1]));
   }
 });
 
@@ -203,7 +211,7 @@ test('the common scenarios tab has a description and five expandable scenarios',
   const panel = exercises.match(/<section id="scenario-support">([\s\S]*?)<\/section>/);
   assert.ok(panel);
   assert.ok(panel[1].trimStart().startsWith(`<h2>${copy['scenario-support.heading-1']}</h2>\n<p>${copy['scenario-support.description']}</p>`));
-  const summaries = [...panel[1].matchAll(/<details><summary>([^<]+)<\/summary>/g)];
+  const summaries = [...panel[1].matchAll(/<details(?: id="[^"]+")?><summary>([^<]+)<\/summary>/g)];
   assert.deepEqual(summaries.map(([, title]) => title),
     Array.from({ length: 5 }, (_, index) => copy[`scenario-support.summary-${index + 1}`]));
   assert.doesNotMatch(personal, /class="scenarios"/);
@@ -215,7 +223,7 @@ test('the Poliamor kapaszkodók exercise tab renders all six scenarios and their
   assert.match(exercises, /aria-controls="polyamory-support">Poliamor kapaszkodók<\/button>/);
   const panel = exercises.match(/<section id="polyamory-support">([\s\S]*?)<\/section>/);
   assert.ok(panel);
-  const cards = [...panel[1].matchAll(/<details><summary>([^<]+)<\/summary>\s*<ul>([\s\S]*?)<\/ul>\s*<\/details>/g)];
+  const cards = [...panel[1].matchAll(/<details(?: id="[^"]+")?><summary>([^<]+)<\/summary>\s*<ul>([\s\S]*?)<\/ul>\s*<\/details>/g)];
   assert.equal(cards.length, 6);
   for (const [index, [, title, list]] of cards.entries()) {
     const scenario = index + 1;

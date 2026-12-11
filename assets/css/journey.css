@@ -57,7 +57,7 @@ main:has(> .chapter-links) {
 .chapter-links span { display: block; color: var(--chapter-label); font-size: var(--meta-size); }
 
 :is(.primary-links a, .card-list a,
-  .comparison, .commitments > div, .scenarios details) {
+  .comparison, .commitments > div) {
   --card-border: var(--card-edge, var(--sage-edge));
   border: 1px solid var(--border);
   border-inline-start: .22rem solid var(--card-border);
@@ -65,20 +65,19 @@ main:has(> .chapter-links) {
 }
 
 :is(.primary-links a, .card-list li,
-  .comparison, .commitments > div, .scenarios details):nth-of-type(3n + 2),
+  .comparison, .commitments > div):nth-of-type(3n + 2),
 .card-list li:nth-of-type(3n + 2) {
   --card-tone: var(--blue-card);
   --card-edge: var(--blue-edge);
 }
 
-:is(.comparison, .scenarios details):nth-of-type(3n),
+.comparison:nth-of-type(3n),
 .card-list li:nth-of-type(3n) {
   --card-tone: var(--plum-card);
   --card-edge: var(--plum-edge);
 }
 
 :is(.primary-links a, .card-list a):hover { border-color: var(--card-border); background: var(--raised); }
-.scenarios details[open] { border-color: var(--card-border); }
 #understanding > article, .reflection-pair > article {
   max-width: var(--reading-width);
   margin-block-end: var(--space);

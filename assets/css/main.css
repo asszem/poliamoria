@@ -129,10 +129,12 @@ main p > a, main .related-links > li > a { font-weight: 650; }
 
 .mobile-nav a + a { border-block-start: 1px solid var(--border); }
 
-.site-header a[aria-current]:not(.site-title) {
+.site-header a[aria-current]:not(.site-title),
+.exercise-tabs > button[aria-selected="true"] {
   color: var(--ink);
   text-decoration: underline;
   text-decoration-thickness: .16em;
+  text-underline-offset: .22em;
 }
 
 main > section {
@@ -368,7 +370,7 @@ summary:hover { color: var(--accent); }
 
 .exercise:hover, .scenarios details:hover { border-color: var(--control-border); }
 
-.exercise[open], .scenarios details[open] { background: var(--raised); }
+.exercise[open] { background: var(--raised); }
 
 .exercise summary, .scenarios summary {
   padding: var(--space) var(--card-space);
