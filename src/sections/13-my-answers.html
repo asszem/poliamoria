@@ -3,25 +3,25 @@
   <p>{{my-answers.paragraph-1}}</p>
   <div class="answers-tabs" role="group" aria-label="{{my-answers.aria-label-1}}">
     <button type="button" data-answers-view="all" aria-pressed="true">{{my-answers.button-1}}</button>
-    <button type="button" id="understanding-answers" data-answers-view="understanding" data-card-type="reflection" aria-pressed="false">{{understanding-answers.button-1}}</button>
-    <button type="button" id="personal-guide-answers" data-answers-view="when-i-am-jealous" data-card-type="reflection" aria-pressed="false">{{personal-guide-answers.button-1}}</button>
-    <button type="button" id="partner-guide-answers" data-answers-view="when-partner-is-jealous" data-card-type="reflection" aria-pressed="false">{{partner-guide-answers.button-1}}</button>
-    <button type="button" id="exercise-answers" data-answers-view="exercises" data-card-type="exercise" aria-pressed="false">{{exercise-answers.button-1}}</button>
-    <button type="button" id="reflection-answers" data-answers-view="reflection" data-card-type="reflection" aria-pressed="false">{{reflection-answers.button-1}}</button>
+    <button type="button" id="understanding-answers" data-answers-view="understanding" aria-pressed="false">{{understanding-answers.button-1}}</button>
+    <button type="button" id="personal-guide-answers" data-answers-view="when-i-am-jealous" aria-pressed="false">{{personal-guide-answers.button-1}}</button>
+    <button type="button" id="partner-guide-answers" data-answers-view="when-partner-is-jealous" aria-pressed="false">{{partner-guide-answers.button-1}}</button>
+    <button type="button" id="exercise-answers" data-answers-view="exercises" aria-pressed="false">{{exercise-answers.button-1}}</button>
+    <button type="button" id="reflection-answers" data-answers-view="reflection" aria-pressed="false">{{reflection-answers.button-1}}</button>
   </div>
   <div class="answers-layout">
     <div>
       <p class="answers-empty">{{my-answers.paragraph-2}}</p>
-      <div class="answers-groups"></div>
+      <div id="answer-groups" class="answers-groups"></div>
     </div>
     <aside class="answers-summary" aria-labelledby="answers-summary-title">
-      <h3 id="answers-summary-title">{{answers-summary-title.heading-1}}</h3>
+      <h3 id="answers-summary-title">{{answers-summary-title.heading-1}}<span class="answers-summary-section" hidden> – <a></a></span></h3>
       <p class="answers-count"></p>
       <progress class="answers-progress" aria-label="{{my-answers.aria-label-2}}" hidden></progress>
-      <button class="answers-proceed" type="button" disabled>{{my-answers.button-2}}</button>
-      <p class="answers-note">{{my-answers.paragraph-3}}</p>
-      <a class="answers-return" href="{{my-answers.href-1}}">{{my-answers.link-label-1}}</a>
-      <button class="answers-clear" type="button" hidden>{{my-answers.button-3}}</button>
+      <div class="answers-summary-actions">
+        <button class="answers-section-toggle" type="button" aria-controls="answer-groups" hidden></button>
+        <button class="answers-clear" type="button" hidden>{{my-answers.button-3}}</button>
+      </div>
       <p class="answers-status" role="status"></p>
     </aside>
   </div>

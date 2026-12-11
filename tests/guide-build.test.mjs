@@ -62,34 +62,34 @@ test('My Answers has a dedicated page and a link from every chapter', async () =
   }
   const page = await read('dist/my-answers/index.html');
   assert.match(page, /<section id="my-answers">/);
-  assert.match(page, /<div class="answers-groups">/);
+  assert.match(page, /<div id="answer-groups" class="answers-groups">/);
+  assert.match(page, /class="answers-section-toggle" type="button" aria-controls="answer-groups"/);
   assert.match(page, /<aside class="answers-summary"/);
   assert.match(page, /<dialog id="clear-answers-confirmation"/);
 });
 
-test('My Answers filters cover every answer field and use the source card types', async () => {
+test('My Answers filters cover every answer field', async () => {
   const page = await read('dist/my-answers/index.html');
   const { catalog, examples, answerSections } = JSON.parse(page.match(/id="reflection-titles">([^<]+)<\/script>/)[1]);
-  const filters = [...page.matchAll(/data-answers-view="([^"]+)"(?: data-card-type="([^"]+)")?/g)];
+  const filters = [...page.matchAll(/data-answers-view="([^"]+)"/g)].map(([, route]) => route);
   assert.match(page, /data-answers-view="all" aria-pressed="true"/);
   assert.match(page, /id="exercise-answers" data-answers-view="exercises"/);
   const routes = new Set(Object.values(catalog).map(({ route }) => route));
-  assert.deepEqual(filters.map(([, route]) => route).sort(), ['all', ...routes].sort());
+  assert.deepEqual([...filters].sort(), ['all', ...routes].sort());
   assert.deepEqual(answerSections.map(({ id }) => id).sort(), [...routes].sort());
   for (const [card, { prompts }] of Object.entries(catalog)) {
     assert.equal(examples[card].length, prompts.length, card);
     assert.ok(examples[card].every((sample) => sample.trim()), card);
   }
 
-  for (const [, route, type] of filters.slice(1)) {
+  for (const route of routes) {
     const source = await read(`dist/${route === 'reflection' ? 'exercises' : route}/index.html`);
     const sourceMarkup = route === 'reflection' ? source.match(/<section id="reflection"[^>]*>([\s\S]*?)<\/section>/)[1]
       : route === 'exercises' ? source.split('<section id="reflection"')[0] : source;
-    const cards = [...sourceMarkup.matchAll(/<details class="(?:reflection-card|exercise)" data-card-type="([^"]+)" id="([^"]+)"[^>]*>([\s\S]*?)<\/details>/g)];
-    for (const [, cardType, id, body] of cards) {
+    const cards = [...sourceMarkup.matchAll(/<details class="(?:reflection-card|exercise)" data-card-type="[^"]+" id="([^"]+)"[^>]*>([\s\S]*?)<\/details>/g)];
+    for (const [, id, body] of cards) {
       const fields = [...body.matchAll(/<label class="answer-field">/g)].length;
       if (!fields) continue;
-      assert.equal(type, cardType, id);
       assert.equal(catalog[id]?.route, route, id);
       assert.equal(catalog[id]?.prompts.length, fields, id);
     }

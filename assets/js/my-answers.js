@@ -8,10 +8,20 @@ const page = document.querySelector('#my-answers');
 const groups = page?.querySelector('.answers-groups');
 const status = page?.querySelector('.answers-status');
 const tabs = [...(page?.querySelectorAll('[data-answers-view]') ?? [])];
+const summarySection = page?.querySelector('.answers-summary-section');
+const summaryLink = summarySection?.querySelector('a');
+const sectionToggle = page?.querySelector('.answers-section-toggle');
+const clear = page?.querySelector('.answers-clear');
+const clearAllLabel = clear?.textContent;
 
 let cardToClear = null;
+let sectionToClear = null;
 const expandedQuestions = new Set();
 let activeTab = tabs[0];
+
+function answerSection({ card, route }) {
+  return catalog[card]?.route ?? route;
+}
 
 function sourceUrl(route, anchor) {
   const chapter = route === 'reflection' ? 'exercises' : route;
@@ -74,7 +84,7 @@ function createAnswer({ card, route, id, question, answer, title }) {
       closed = true;
       if (!value || isNew) {
         notifyAnswers();
-        if (focus) (groups.querySelector('.answers-response') ?? page.querySelector('.answers-return')).focus();
+        if (focus) (groups.querySelector('.answers-response') ?? activeTab).focus();
         return;
       }
       answer = value;
@@ -115,18 +125,17 @@ function renderAnswers() {
 
   const view = activeTab.dataset.answersView;
   const matchesView = (route) => view === 'all' || route === view;
-  const answers = allAnswers.filter(({ card, route }) => matchesView(catalog[card]?.route ?? route));
-  const total = Object.values(catalog).reduce((sum, { route, prompts }) =>
-    sum + (matchesView(route) ? prompts.length : 0), 0);
+  const answers = allAnswers.filter((answer) => matchesView(answerSection(answer)));
+  summarySection.hidden = view === 'all';
+  if (!summarySection.hidden) {
+    summaryLink.href = sourceUrl(view, view === 'reflection' ? view : '');
+    summaryLink.textContent = activeTab.textContent;
+  }
+  clear.textContent = view === 'all' ? clearAllLabel : copy.clearSection;
+  clear.disabled = view !== 'all' && answers.length === 0;
+  const cardsInView = Object.entries(catalog).filter(([, { route }]) => matchesView(route));
+  const total = cardsInView.reduce((sum, [, { prompts }]) => sum + prompts.length, 0);
   const answered = answers.filter(({ card, id }) => catalog[card]?.prompts[id - 1] !== undefined).length;
-  const empty = page.querySelector('.answers-empty');
-  empty.hidden = answers.length > 0;
-  empty.textContent = copy.emptyAnswers;
-  const returnLink = page.querySelector('.answers-return');
-  const sourceTab = view === 'all' ? tabs[1] : activeTab;
-  const source = sourceTab.dataset.answersView;
-  returnLink.href = sourceUrl(source, source === 'reflection' ? source : '');
-  returnLink.textContent = message(copy.backToAnswerSource, { section: sourceTab.textContent });
   page.querySelector('.answers-count').textContent = message(
     answered === answers.length && total ? copy.answerProgress : copy.savedAnswerCount,
     { answers: answers.length, total },
@@ -136,17 +145,40 @@ function renderAnswers() {
   progress.value = answered;
   progress.hidden = total === 0;
 
-  const answeredCards = new Set(answers.map(({ card }) => card));
   const answeredKeys = new Set(answers.map(({ card, id }) => `${card}:${id}`));
-  if (expandedQuestions.size) {
-    for (const [card, { route, title, prompts }] of Object.entries(catalog)) {
-      if (!expandedQuestions.has(card) || !answeredCards.has(card)) continue;
-      for (const [index, question] of prompts.entries()) {
-        const id = index + 1;
-        if (!answeredKeys.has(`${card}:${id}`)) answers.push({ card, route, title, id, question, answer: '' });
-      }
+  const unansweredCards = new Set();
+  for (const [card, { route, title, prompts }] of cardsInView) {
+    const unanswered = prompts
+      .map((question, index) => ({ id: index + 1, question }))
+      .filter(({ id }) => !answeredKeys.has(`${card}:${id}`));
+    if (!unanswered.length) {
+      expandedQuestions.delete(card);
+      continue;
+    }
+    unansweredCards.add(card);
+    if (expandedQuestions.has(card)) {
+      for (const { id, question } of unanswered) answers.push({ card, route, title, id, question, answer: '' });
     }
   }
+
+  const allUnansweredShown = [...unansweredCards].every((card) => expandedQuestions.has(card));
+  sectionToggle.hidden = unansweredCards.size === 0;
+  sectionToggle.textContent = allUnansweredShown ? copy.hideUnanswered : copy.showUnanswered;
+  sectionToggle.onclick = () => {
+    for (const card of unansweredCards) {
+      if (allUnansweredShown) expandedQuestions.delete(card);
+      else expandedQuestions.add(card);
+      // Showing questions also reveals them in any collapsed cards.
+      if (!allUnansweredShown) {
+        const group = groups.querySelector(`[data-card="${card}"]`);
+        if (group) group.open = true;
+      }
+    }
+    renderAnswers();
+  };
+  const empty = page.querySelector('.answers-empty');
+  empty.hidden = answers.length > 0;
+  empty.textContent = copy.emptyAnswers;
 
   const collapsed = new Set([...groups.querySelectorAll('details:not([open])')].map((group) => group.dataset.card));
   answers.sort((a, b) =>
@@ -174,34 +206,19 @@ function renderAnswers() {
       const count = document.createElement('span');
       count.className = 'reflection-count';
       count.textContent = message(copy.cardAnswerCount, { answered: answeredCount, total: questionCount });
-      title.append(count, source);
+      title.append(count);
       list.className = 'answers-list';
-      const clearCard = document.createElement('button');
-      clearCard.type = 'button';
-      clearCard.className = 'reflection-clear answers-card-clear';
-      clearCard.textContent = copy.clearGroup;
-      clearCard.addEventListener('click', () => openClearConfirmation(answer));
       group.append(title, list);
       const actions = document.createElement('div');
       actions.className = 'answers-card-actions';
-      actions.append(clearCard);
-      const hasUnanswered = catalog[card]?.prompts.some((_, index) =>
-        !answeredKeys.has(`${card}:${index + 1}`));
-      if (hasUnanswered) {
-        const toggle = document.createElement('button');
-        toggle.type = 'button';
-        toggle.className = 'answers-show-unanswered';
-        toggle.textContent = copy.showUnanswered;
-        toggle.setAttribute('aria-pressed', String(expandedQuestions.has(card)));
-        toggle.addEventListener('click', () => {
-          if (expandedQuestions.has(card)) expandedQuestions.delete(card);
-          else expandedQuestions.add(card);
-          renderAnswers();
-          groups.querySelector(`[data-card="${card}"] .answers-show-unanswered`)?.focus({ preventScroll: true });
-        });
-        actions.append(toggle);
-      } else {
-        expandedQuestions.delete(card);
+      actions.append(source);
+      if (answeredCount) {
+        const clearCard = document.createElement('button');
+        clearCard.type = 'button';
+        clearCard.className = 'reflection-clear answers-card-clear';
+        clearCard.textContent = copy.clearGroup;
+        clearCard.addEventListener('click', () => openClearConfirmation(answer));
+        actions.append(clearCard);
       }
       group.append(actions);
       byCard.set(card, { group, list });
@@ -213,12 +230,32 @@ function renderAnswers() {
 
 function openClearConfirmation(answer = null) {
   cardToClear = answer;
+  sectionToClear = !answer && activeTab.dataset.answersView !== 'all' ? activeTab : null;
   const dialog = page.querySelector('#clear-answers-confirmation');
-  dialog.querySelector('h2').textContent = answer ? copy.confirmClearGroup : copy.confirmClearAll;
-  dialog.querySelector('p').textContent = answer
-    ? copy.clearGroupDescription
-    : copy.clearAllDescription;
+  const title = dialog.querySelector('#clear-answers-title');
+  const description = dialog.querySelector('p');
+  if (answer) {
+    title.textContent = copy.confirmClearGroup;
+    description.textContent = copy.clearGroupDescription;
+  } else if (sectionToClear) {
+    title.textContent = copy.confirmClearSection;
+    description.textContent = message(copy.clearSectionDescription, { section: sectionToClear.textContent });
+  } else {
+    title.textContent = copy.confirmClearAll;
+    description.textContent = copy.clearAllDescription;
+  }
   dialog.showModal();
+}
+
+function clearSectionAnswers(section) {
+  const cards = new Map(getAnswers().filter((answer) => answerSection(answer) === section)
+    .map((answer) => [answer.card, answer]));
+  let success = true;
+  for (const [card, answer] of cards) {
+    if (clearAnswerCard(answer)) expandedQuestions.delete(card);
+    else success = false;
+  }
+  return success;
 }
 
 if (page) {
@@ -243,21 +280,29 @@ if (page) {
     renderAnswers();
   });
 
-  const clear = page.querySelector('.answers-clear');
   const confirmation = page.querySelector('#clear-answers-confirmation');
   clear.hidden = false;
   clear.addEventListener('click', () => openClearConfirmation());
   confirmation.addEventListener('close', () => {
     if (confirmation.returnValue !== 'clear') return;
     confirmation.returnValue = '';
-    const removed = cardToClear ? clearAnswerCard(cardToClear) : clearAnswers();
-    if (removed) {
-      if (cardToClear) expandedQuestions.delete(cardToClear.card);
-      else expandedQuestions.clear();
-      status.textContent = cardToClear ? copy.cardCleared : copy.answersCleared;
-      notifyAnswers();
-      clear.focus({ preventScroll: true });
-    } else status.textContent = copy.clearAnswersError;
+    let removed;
+    let clearedMessage;
+    if (cardToClear) {
+      removed = clearAnswerCard(cardToClear);
+      if (removed) expandedQuestions.delete(cardToClear.card);
+      clearedMessage = copy.cardCleared;
+    } else if (sectionToClear) {
+      removed = clearSectionAnswers(sectionToClear.dataset.answersView);
+      clearedMessage = copy.sectionAnswersCleared;
+    } else {
+      removed = clearAnswers();
+      if (removed) expandedQuestions.clear();
+      clearedMessage = copy.answersCleared;
+    }
+    status.textContent = removed ? clearedMessage : copy.clearAnswersError;
+    notifyAnswers();
+    (clear.disabled ? activeTab : clear).focus({ preventScroll: true });
   });
 }
 
