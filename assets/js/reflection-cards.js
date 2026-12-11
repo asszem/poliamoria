@@ -19,7 +19,6 @@ if (intro) {
   observeAnswers(() => {}, () => { intro.hidden = false; });
 }
 
-const fillSamples = [];
 const { sections, catalog } = JSON.parse(document.querySelector('#reflection-titles').textContent);
 
 for (const card of document.querySelectorAll('.reflection-card[id]')) {
@@ -107,7 +106,7 @@ for (const card of document.querySelectorAll('.reflection-card[id]')) {
       const control = show();
       (control === field ? card.querySelector('summary') : control).focus();
     });
-    fields.push({ id, question, key, field, commit, show, hasAnswer: () => Boolean(saved), sync() {
+    fields.push({ id, question, key, hasAnswer: () => Boolean(saved), sync() {
       const current = load(key) ?? '';
       if (current === saved) return;
       const hasDraft = field.value !== saved;
@@ -146,14 +145,6 @@ for (const card of document.querySelectorAll('.reflection-card[id]')) {
     notifyAnswers();
   });
 
-  fillSamples.push(() => {
-    for (const { field, commit, show } of fields) {
-      if (field.placeholder && commit(field.placeholder)) show();
-    }
-    recordCard();
-    updateClear();
-  });
-
   if (fields.some(({ hasAnswer }) => hasAnswer())) recordCard();
   updateClear();
   function updateCount() {
@@ -173,48 +164,4 @@ for (const card of document.querySelectorAll('.reflection-card[id]')) {
   }
   window.addEventListener('hashchange', openLinkedCard);
   openLinkedCard();
-}
-
-if (document.querySelector('[data-reflection-answer][placeholder]')) {
-  const sampleAction = document.createElement('button');
-  sampleAction.type = 'button';
-  sampleAction.className = 'reflection-sample-action';
-  sampleAction.textContent = copy.debugSamples;
-  sampleAction.hidden = true;
-  document.body.append(sampleAction);
-
-  let previousFocus = null;
-  document.addEventListener('contextmenu', (event) => {
-    if (event.target.closest('textarea, input, [contenteditable="true"]')) {
-      sampleAction.hidden = true;
-      return;
-    }
-    event.preventDefault();
-    previousFocus = document.activeElement;
-    sampleAction.hidden = false;
-    const anchor = event.target.getBoundingClientRect();
-    const x = event.clientX || anchor.left;
-    const y = event.clientY || anchor.bottom;
-    sampleAction.style.left = Math.max(0, Math.min(x, innerWidth - sampleAction.offsetWidth)) + 'px';
-    sampleAction.style.top = Math.max(0, Math.min(y, innerHeight - sampleAction.offsetHeight)) + 'px';
-    sampleAction.focus({ preventScroll: true });
-  });
-
-  function closeSampleAction() {
-    sampleAction.hidden = true;
-    previousFocus?.focus({ preventScroll: true });
-  }
-
-  sampleAction.addEventListener('click', () => {
-    for (const fill of fillSamples) fill();
-    notifyAnswers();
-    closeSampleAction();
-  });
-  sampleAction.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeSampleAction();
-  });
-  document.addEventListener('pointerdown', (event) => {
-    if (event.target !== sampleAction) sampleAction.hidden = true;
-  });
-  sampleAction.addEventListener('blur', () => { sampleAction.hidden = true; });
 }

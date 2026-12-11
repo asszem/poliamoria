@@ -2,8 +2,12 @@
   <h2>{{my-answers.heading-1}}</h2>
   <p>{{my-answers.paragraph-1}}</p>
   <div class="answers-tabs" role="group" aria-label="{{my-answers.aria-label-1}}">
-    <button type="button" data-answers-view="reflection" aria-pressed="true">{{my-answers.button-1}}</button>
-    <button type="button" id="exercise-answers" data-answers-view="exercises" aria-pressed="false">{{exercise-answers.button-1}}</button>
+    <button type="button" data-answers-view="all" aria-pressed="true">{{my-answers.button-1}}</button>
+    <button type="button" id="understanding-answers" data-answers-view="understanding" data-card-type="reflection" aria-pressed="false">{{understanding-answers.button-1}}</button>
+    <button type="button" id="personal-guide-answers" data-answers-view="when-i-am-jealous" data-card-type="reflection" aria-pressed="false">{{personal-guide-answers.button-1}}</button>
+    <button type="button" id="partner-guide-answers" data-answers-view="when-partner-is-jealous" data-card-type="reflection" aria-pressed="false">{{partner-guide-answers.button-1}}</button>
+    <button type="button" id="exercise-answers" data-answers-view="exercises" data-card-type="exercise" aria-pressed="false">{{exercise-answers.button-1}}</button>
+    <button type="button" id="reflection-answers" data-answers-view="reflection" data-card-type="reflection" aria-pressed="false">{{reflection-answers.button-1}}</button>
   </div>
   <div class="answers-layout">
     <div>

@@ -67,6 +67,35 @@ test('My Answers has a dedicated page and a link from every chapter', async () =
   assert.match(page, /<dialog id="clear-answers-confirmation"/);
 });
 
+test('My Answers filters cover every answer field and use the source card types', async () => {
+  const page = await read('dist/my-answers/index.html');
+  const { catalog, examples, answerSections } = JSON.parse(page.match(/id="reflection-titles">([^<]+)<\/script>/)[1]);
+  const filters = [...page.matchAll(/data-answers-view="([^"]+)"(?: data-card-type="([^"]+)")?/g)];
+  assert.match(page, /data-answers-view="all" aria-pressed="true"/);
+  assert.match(page, /id="exercise-answers" data-answers-view="exercises"/);
+  const routes = new Set(Object.values(catalog).map(({ route }) => route));
+  assert.deepEqual(filters.map(([, route]) => route).sort(), ['all', ...routes].sort());
+  assert.deepEqual(answerSections.map(({ id }) => id).sort(), [...routes].sort());
+  for (const [card, { prompts }] of Object.entries(catalog)) {
+    assert.equal(examples[card].length, prompts.length, card);
+    assert.ok(examples[card].every((sample) => sample.trim()), card);
+  }
+
+  for (const [, route, type] of filters.slice(1)) {
+    const source = await read(`dist/${route === 'reflection' ? 'exercises' : route}/index.html`);
+    const sourceMarkup = route === 'reflection' ? source.match(/<section id="reflection"[^>]*>([\s\S]*?)<\/section>/)[1]
+      : route === 'exercises' ? source.split('<section id="reflection"')[0] : source;
+    const cards = [...sourceMarkup.matchAll(/<details class="(?:reflection-card|exercise)" data-card-type="([^"]+)" id="([^"]+)"[^>]*>([\s\S]*?)<\/details>/g)];
+    for (const [, cardType, id, body] of cards) {
+      const fields = [...body.matchAll(/<label class="answer-field">/g)].length;
+      if (!fields) continue;
+      assert.equal(type, cardType, id);
+      assert.equal(catalog[id]?.route, route, id);
+      assert.equal(catalog[id]?.prompts.length, fields, id);
+    }
+  }
+});
+
 test('the guide renders an icon and semantic type for each card family', async () => {
   for (const [type, route] of Object.entries({
     information: 'understanding', reflection: 'exercises', exercise: 'exercises',

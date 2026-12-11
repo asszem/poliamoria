@@ -2,15 +2,21 @@ import { copy, message } from './site-copy.js';
 import { afterEditorExit, createAnswerActions, createAnswerBubble } from './answer-editor.js';
 import { clearAnswerCard, clearAnswers, collect, getAnswers, notifyAnswers, observeAnswers, editAnswer } from './reflection-storage.js';
 
-const { titles, sections, total, examples, catalog } = JSON.parse(document.querySelector('#reflection-titles').textContent);
+const { titles, sections, examples, catalog } = JSON.parse(document.querySelector('#reflection-titles').textContent);
 const badge = document.querySelector('.answers-badge');
 const page = document.querySelector('#my-answers');
 const groups = page?.querySelector('.answers-groups');
 const status = page?.querySelector('.answers-status');
+const tabs = [...(page?.querySelectorAll('[data-answers-view]') ?? [])];
 
 let cardToClear = null;
 const expandedQuestions = new Set();
-let view = location.hash === '#exercise-answers' ? 'exercises' : 'reflection';
+let activeTab = tabs[0];
+
+function sourceUrl(route, anchor) {
+  const chapter = route === 'reflection' ? 'exercises' : route;
+  return new URL(`../../${chapter}/${anchor ? '#' + anchor : ''}`, import.meta.url).href;
+}
 
 function createAnswer({ card, route, id, question, answer, title }) {
   const item = document.createElement('li');
@@ -97,7 +103,6 @@ function createAnswer({ card, route, id, question, answer, title }) {
 
 function renderAnswers() {
   const allAnswers = getAnswers();
-  const answers = allAnswers.filter(({ route }) => (route === 'exercises') === (view === 'exercises'));
   const count = String(allAnswers.length);
   if (badge.textContent !== count) badge.textContent = count;
   badge.hidden = allAnswers.length === 0;
@@ -108,18 +113,28 @@ function renderAnswers() {
   }
   if (!page) return;
 
-  const exerciseView = view === 'exercises';
+  const view = activeTab.dataset.answersView;
+  const matchesView = (route) => view === 'all' || route === view;
+  const answers = allAnswers.filter(({ card, route }) => matchesView(catalog[card]?.route ?? route));
+  const total = Object.values(catalog).reduce((sum, { route, prompts }) =>
+    sum + (matchesView(route) ? prompts.length : 0), 0);
+  const answered = answers.filter(({ card, id }) => catalog[card]?.prompts[id - 1] !== undefined).length;
   const empty = page.querySelector('.answers-empty');
   empty.hidden = answers.length > 0;
-  empty.textContent = exerciseView ? copy.emptyExercises : copy.emptyReflection;
+  empty.textContent = copy.emptyAnswers;
   const returnLink = page.querySelector('.answers-return');
-  returnLink.href = exerciseView ? '../exercises/' : '../understanding/';
-  returnLink.textContent = exerciseView ? copy.backToExercises : copy.backToReflection;
-  page.querySelector('.answers-count').textContent = exerciseView ? message(copy.exerciseAnswerCount, { answers: answers.length }) : message(copy.reflectionAnswerCount, { answers: answers.length, total });
+  const sourceTab = view === 'all' ? tabs[1] : activeTab;
+  const source = sourceTab.dataset.answersView;
+  returnLink.href = sourceUrl(source, source === 'reflection' ? source : '');
+  returnLink.textContent = message(copy.backToAnswerSource, { section: sourceTab.textContent });
+  page.querySelector('.answers-count').textContent = message(
+    answered === answers.length && total ? copy.answerProgress : copy.savedAnswerCount,
+    { answers: answers.length, total },
+  );
   const progress = page.querySelector('.answers-progress');
   progress.max = total || 1;
-  progress.value = answers.length;
-  progress.hidden = exerciseView || total === 0;
+  progress.value = answered;
+  progress.hidden = total === 0;
 
   const answeredCards = new Set(answers.map(({ card }) => card));
   if (expandedQuestions.size) {
@@ -148,11 +163,10 @@ function renderAnswers() {
       const title = document.createElement('summary');
       const list = document.createElement('ul');
       const source = document.createElement('a');
-      const sourceRoute = answer.route === 'reflection' ? 'exercises' : answer.route;
-      source.href = new URL(`../../${sourceRoute}/#${card}`, import.meta.url).href;
+      source.href = sourceUrl(catalog[card]?.route ?? answer.route, card);
       source.className = 'answers-jump';
       source.textContent = copy.jumpToCard;
-      const name = exerciseView ? answer.title : titles[card] ?? copy.reflectionLabel;
+      const name = catalog[card]?.title ?? answer.title ?? titles[card] ?? copy.reflectionLabel;
       source.setAttribute('aria-label', message(copy.jumpToNamedCard, { name }));
       title.textContent = sections[card] && !catalog[card]?.numbers ? `${sections[card]}. ${name}` : name;
       const answeredCount = allAnswers.filter((entry) => entry.card === card).length;
@@ -202,15 +216,26 @@ function openClearConfirmation(answer = null) {
 }
 
 if (page) {
-  const tabs = page.querySelectorAll('[data-answers-view]');
+  function selectTab(tab) {
+    activeTab = tab;
+    for (const option of tabs) option.setAttribute('aria-pressed', String(option === tab));
+  }
+  function syncHash() {
+    selectTab(tabs.find((tab) => tab.id && location.hash === '#' + tab.id) ?? tabs[0]);
+  }
   for (const tab of tabs) {
-    tab.setAttribute('aria-pressed', String(tab.dataset.answersView === view));
     tab.addEventListener('click', () => {
-      view = tab.dataset.answersView;
-      for (const option of tabs) option.setAttribute('aria-pressed', String(option === tab));
+      if (tab === activeTab) return;
+      selectTab(tab);
+      history.replaceState(history.state, '', tab.id ? '#' + tab.id : location.pathname + location.search);
       renderAnswers();
     });
   }
+  syncHash();
+  window.addEventListener('hashchange', () => {
+    syncHash();
+    renderAnswers();
+  });
 
   const clear = page.querySelector('.answers-clear');
   const confirmation = page.querySelector('#clear-answers-confirmation');

@@ -134,12 +134,16 @@ for (const [, id, attributes, body] of sections.join('\n').matchAll(/<details cl
   questionCatalog[id] = { title: reflectionTitles[id], route: anchorPages.get(id), prompts, numbers };
   answerExamples[id] = [...body.matchAll(/placeholder="([^"]+)"/g)].map(([, sample]) => unescape(sample));
 }
+const answerRoutes = new Set(Object.values(questionCatalog).map(({ route }) => route));
+const answerSections = [...steps, { id: 'reflection', label: copy.reflectionLabel }]
+  .filter(({ id }) => answerRoutes.has(id))
+  .map(({ id, label }) => ({ id, label: id === 'exercises' ? copy.exercisesLabel : label }));
 const reflectionTitleData = JSON.stringify({
   titles: reflectionTitles,
   examples: answerExamples,
   catalog: questionCatalog,
   sections: reflectionSections,
-  total: pages.reduce((count, { section }) => count + [...section.matchAll(/data-reflection-answer=/g)].length, 0),
+  answerSections,
 }).replaceAll('<', '\\u003c');
 
 const ids = new Set(steps.map(({ id }) => id));
