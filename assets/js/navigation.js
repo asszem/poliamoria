@@ -1,12 +1,22 @@
 import { copy } from './site-copy.js';
 const mobileMenu = document.querySelector('.mobile-nav');
-mobileMenu.addEventListener('click', (event) => {
-  const link = event.target.closest('a[href]');
-  if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+document.querySelector('.site-header').addEventListener('click', (event) => {
+  const link = event.target.closest('nav a[href]');
+  if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (link.getAttribute('aria-current') !== 'page' || !link.hash) return;
 
+  event.preventDefault();
+  if (mobileMenu.contains(link)) mobileMenu.open = false;
+  const destination = document.getElementById(link.hash.slice(1));
+  document.querySelector('#main').focus({ preventScroll: true });
+  destination?.scrollIntoView();
+});
+
+window.addEventListener('pageshow', (event) => {
+  if (!event.persisted || !mobileMenu.open) return;
   mobileMenu.open = false;
-  if (link.getAttribute('href').startsWith('#')) {
-    requestAnimationFrame(() => document.querySelector('#main').focus({ preventScroll: true }));
+  if (mobileMenu.contains(document.activeElement)) {
+    mobileMenu.querySelector('summary').focus({ preventScroll: true });
   }
 });
 

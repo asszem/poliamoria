@@ -1,3 +1,5 @@
+html { scrollbar-gutter: stable; }
+
 body {
   display: flex;
   flex-direction: column;
@@ -59,6 +61,7 @@ main p > a, main .related-links > li > a { font-weight: 650; }
 }
 
 .site-title {
+  background-color: var(--surface);
   display: grid;
   grid-template-columns: minmax(0, 1fr) 2.125rem;
   grid-template-areas: "wordmark mark" "subtitle mark";

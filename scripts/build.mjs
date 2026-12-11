@@ -78,7 +78,7 @@ const content = new Map([
   ['exercises', () => renderExercises(exercises, exerciseSources, resources, copy).replace(/<(\/?)h4>/g, '<$1h3>')],
   ['resources', () => renderResources(resources, copy)],
 ]);
-const anchorPages = new Map([['main', null]]);
+const anchorPages = new Map([['main', null], ['site-footer', null]]);
 for (const page of pages) {
   if (page.id !== home) {
     page.section = page.section.replace(/<(\/?)h([2-5])\b/g, (_, slash, level) => `<${slash}h${Number(level) - 1}`);

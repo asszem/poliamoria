@@ -98,8 +98,14 @@ function createAnswer({ card, route, id, question, answer, title }) {
 function renderAnswers() {
   const allAnswers = getAnswers();
   const answers = allAnswers.filter(({ route }) => (route === 'exercises') === (view === 'exercises'));
-  badge.textContent = String(allAnswers.length);
+  const count = String(allAnswers.length);
+  if (badge.textContent !== count) badge.textContent = count;
   badge.hidden = allAnswers.length === 0;
+  try {
+    sessionStorage.setItem(badge.id, count);
+  } catch {
+    // Saving the count for the next page is optional.
+  }
   if (!page) return;
 
   const exerciseView = view === 'exercises';

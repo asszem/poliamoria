@@ -1,3 +1,20 @@
+@view-transition {
+  navigation: auto;
+}
+
+.site-header { view-transition-name: site-header; }
+.site-footer { view-transition-name: site-footer; }
+
+/* Present the next document in one frame without fading or moving the shared layout. */
+::view-transition-group(*),
+::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(*) { display: none; }
+
+:root::view-transition-group(site-header) {
+  z-index: 1;
+  background-color: var(--surface);
+}
+
 .hero-overview { margin-block-end: var(--card-space); }
 
 .start-journey {

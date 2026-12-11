@@ -17,10 +17,12 @@
   <meta property="og:image:alt" content="{{socialImageAlt}}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/images/favicon.png" type="image/png" sizes="32x32">
+  <link rel="preload" href="./assets/images/header-logo.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="./assets/css/reset.css">
   <link rel="stylesheet" href="./assets/css/variables.css">
   <link rel="stylesheet" href="./assets/css/main.css">
   <link rel="stylesheet" href="./assets/css/journey.css">
+  <link rel="expect" href="#site-footer" blocking="render">
   <link rel="stylesheet" href="./assets/css/my-answers.css">
   <!-- site-copy -->
   <!-- reflection-titles -->
@@ -38,7 +40,7 @@
     <div class="header-inner">
       <a class="site-title" href="#home">
         <span class="site-wordmark">
-          <img src="./assets/images/header-logo.webp" alt="{{siteTitle}}" width="576" height="150">
+          <img src="./assets/images/header-logo.webp" alt="{{siteTitle}}" width="576" height="150" decoding="sync" fetchpriority="high">
         </span>
         <span class="site-subtitle">{{subtitle}}</span>
         <span class="site-mark" aria-hidden="true"></span>
@@ -48,13 +50,27 @@
         <summary>{{menu}}</summary>
         <nav aria-label="{{mainNavigation}}"><!-- journey-menu --></nav>
       </details>
-      <a id="my-answers-link" href="#my-answers">{{myAnswers}} <span class="answers-badge" hidden></span></a>
+      <a id="my-answers-link" href="#my-answers">{{myAnswers}} <span id="feltekenyseg-answer-count" class="answers-badge" hidden></span></a>
+      <script>
+        {
+          const badge = document.getElementById('feltekenyseg-answer-count');
+          try {
+            const count = sessionStorage.getItem(badge.id);
+            if (/^[1-9]\d*$/.test(count)) {
+              badge.textContent = count;
+              badge.hidden = false;
+            }
+          } catch {
+            // The answer module will render the count when storage is available.
+          }
+        }
+      </script>
     </div>
   </header>
   <main id="main" tabindex="-1">
     <!-- sections -->
   </main>
-  <footer class="site-footer">
+  <footer id="site-footer" class="site-footer">
     <nav class="footer-nav" aria-label="{{footerNavigation}}">
       <a href="#about">{{about}}</a>
       <a href="#privacy">{{privacy}}</a>
