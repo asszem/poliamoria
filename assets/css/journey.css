@@ -17,7 +17,7 @@
 
 .hero-overview { margin-block-end: var(--card-space); }
 
-.start-journey {
+.start-journey, .resource-link {
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
@@ -30,7 +30,7 @@
   font-weight: 700;
 }
 
-.start-journey:hover { background: var(--accent-strong); color: var(--accent-ink); }
+.start-journey:hover, .resource-link:hover { background: var(--accent-strong); color: var(--accent-ink); }
 
 main:has(> .chapter-links) {
   display: flex;

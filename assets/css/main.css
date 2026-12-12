@@ -464,10 +464,12 @@ button:hover { background: var(--raised); }
   padding: .2rem .55rem;
   border-radius: var(--control-radius);
 }
+.resource-kind { min-height: 0; border: 0; margin-block-end: var(--space); text-align: start; }
+.resource-kind:disabled { cursor: default; }
 .resource-kind[data-kind="Segítségkérés"] { color: var(--warning); }
 .resource-kind[data-kind="Gyakorlati tájékoztató"] { color: var(--ink); }
 .resource-type { margin-block-end: var(--space-xs); }
-.resource-link { display: inline-block; padding-block: .45rem; }
+.resource-action { align-self: stretch; text-align: center; }
 
 @media (min-width: 30rem) {
   .primary-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -483,7 +485,10 @@ button:hover { background: var(--raised); }
 
 @media (min-width: 64rem) {
   .card-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .exercise-list, .resource-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .exercise-list, .resource-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .exercise-list { align-items: start; }
+  .resource-list > article:not([hidden]) { display: flex; flex-direction: column; align-items: flex-start; }
+  .resource-list > article > .tag { margin-block-start: auto; }
 }
 
 @media (min-width: 88rem) {

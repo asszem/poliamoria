@@ -1,27 +1,27 @@
 [
   {
     "id": "resource-12",
-    "title": "Autogén tréning tanfolyam",
-    "type": "Relaxációs tanfolyam",
-    "topics": "Relaxáció, önmegnyugtatás, pozitív önszuggesztiók",
-    "url": "https://autogentrening.hu",
-    "summary": "Ide majd a leírást",
+    "title": "Primo Relax – Autogén tréning – érzelmi önszabályozás és mélyebb önismeret",
+    "type": "pszichológus által vezetett egyéni és csoportos autogén tréning",
+    "topics": "Idegrendszeri önszabályozás, érzelemszabályozás, önismeret, belső biztonság, érzelmi autonómia",
+    "url": "https://autogen-trening.hu",
+    "summary": "Az autogén tréning az autonóm idegrendszer önszabályozását fejlesztő, tudományosan megalapozott relaxációs módszer. Rendszeres gyakorlása segíthet a féltékenységgel járó szorongás, testi-lelki feszültség és intenzív érzelmi reakciók szabályozásában.\nAz egyéni autogén tréning önismereti és terápiás módszerként is alkalmazható: lehetőséget nyújt a féltékenység hátterében álló félelmek, kötődési mintázatok, önértékelési nehézségek és korábbi kapcsolati élmények mélyebb megértésére és feldolgozására.\nTámogatja a belső biztonság, az érzelmi autonómia és az önmagunkkal való kapcsolat erősödését.",
     "classification": "Gyakorlati eszköz"
   },
   {
     "id": "resource-11",
     "title": "Arkánum és Viola – Glimmer Menu",
     "type": "interaktív webes eszköz",
-    "topics": "örömforrások, önreflexió, megnyugvás",
+    "topics": "örömforrások, örömnapló, önismeret, mentális jóllét, pozitív pszichológia, megnyugvás, stresszkezelés",
     "url": "https://oromvadasz-viola.readydisco256.chatgpt.site/",
-    "summary": "Magyar nyelvű eszköz, amelyben összegyűjtheted, mi esik jól, és örömnaplóban rögzítheted a jó pillanatokat. Nehezebb helyzetekre rövid megnyugvási ötleteket is kínál.",
+    "summary": "Az Örömvadász egy önismeretet támogató online eszköz, amely segít tudatosabban észrevenni a mindennapok apró örömeit. Az oldalon összegyűjtheted azokat a tevékenységeket, helyzeteket vagy élményeket, amelyek feltöltenek, megnyugtatnak vagy egyszerűen jobb kedvre derítenek. A saját örömforrásaid listája később is bármikor visszanézhető, így nehezebb időszakokban könnyebben eszedbe juthatnak azok a dolgok, amelyek korábban segítettek.\nHa éppen feszültebb, szomorúbb vagy bizonytalanabb időszakot élsz meg, az oldal rövid, könnyen alkalmazható megnyugvási ötleteket és kapaszkodókat is kínál, amelyek segíthetnek visszatalálni a jelen pillanathoz.",
     "classification": "Gyakorlati eszköz"
   },
   {
     "id": "resource-1",
     "title": "Semmelweis Egyetem – Érzelemszabályozás elmélete",
     "type": "egyetemi edukációs anyag  ",
-    "topics": "érzelmek, testi érzetek, gondolatok, reakciók és önszabályozás  ",
+    "topics": "érzelmek, testi érzetek, gondolatok, reakciók és önszabályozás",
     "url": "https://semmelweis.hu/reziliencia-akademia/erzelemszabalyozas/erzelemszabalyozas-elmelete/",
     "summary": "Közérthetően mutatja be, hogyan kapcsolódnak össze az érzelmek, testi reakciók, gondolatok és viselkedések. Hasznos háttér a féltékenység testi jeleinek felismeréséhez és ahhoz a gondolathoz, hogy az érzelmeinket nem választjuk meg, a kifejezésük módjára viszont lehet hatásunk. A Semmelweis Egyetem Magatartástudományi Intézetének anyaga.",
     "classification": "Szakmai háttér"

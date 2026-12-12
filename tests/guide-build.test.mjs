@@ -28,6 +28,20 @@ test('resource filters start with all and list each category once in resource or
   ]);
   assert.match(page, /src="\.\.\/assets\/js\/resource-filters\.js"/);
   assert.equal((page.match(/data-card-type="resource"/g) ?? []).length, resources.length);
+  const badges = [...page.matchAll(/<button class="resource-kind" type="button" data-kind="([^"]+)" disabled>/g)];
+  assert.deepEqual(badges.map(([, category]) => unescape(category)), resources.map(({ classification }) => classification));
+});
+
+test('resource titles link to the same URL as their open-resource links', async () => {
+  const page = await read('dist/resources/index.html');
+  const cards = [...page.matchAll(/<article\b[^>]*data-card-type="resource">([\s\S]*?)<\/article>/g)];
+  assert.ok(cards.length > 0);
+  for (const [, card] of cards) {
+    const title = card.match(/<h2>[^]*?<a href="([^"]+)"/);
+    const link = card.match(/class="resource-link" href="([^"]+)"/);
+    assert.ok(title && link);
+    assert.equal(title[1], link[1]);
+  }
 });
 
 test('the guide starts at the first chapter and advances through each configured step', async () => {

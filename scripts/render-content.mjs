@@ -98,13 +98,14 @@ export function renderResources(resources, copy) {
   <div class="resource-list">${resources.map((resource) => {
     const [author, ...titleParts] = resource.title.split(' – ');
     const title = titleParts.join(' – ');
+    const url = escape(resource.url);
     return `<article id="${escape(resource.id)}" data-card-type="resource">
-      <p class="resource-kind" data-kind="${escape(resource.classification)}">${escape(resource.classification)}</p>
-      <h2>${cardIcon}${escape(title || author)}</h2>
+      <button class="resource-kind" type="button" data-kind="${escape(resource.classification)}" disabled>${escape(resource.classification)}</button>
+      <h2>${cardIcon}<a href="${url}">${escape(title || author)}</a></h2>
       <p class="resource-type">${title ? escape(author) + ' · ' : ''}${renderInlineMarkdown(resource.type)}</p>
       <p>${renderInlineMarkdown(resource.summary)}</p>
       <p class="tag">${escape(resource.topics)}</p>
-      <div><a class="resource-link" href="${escape(resource.url)}" aria-label="${escape(copy.openResource)}: ${escape(resource.title)}">${escape(copy.openResource)} <span aria-hidden="true">↗</span></a></div>
+      <div class="resource-action"><a class="resource-link" href="${url}" aria-label="${escape(copy.openResource)}: ${escape(resource.title)}">${escape(copy.openResource)} <span aria-hidden="true">↗</span></a></div>
     </article>`;
   }).join('\n')}</div>`;
 }
