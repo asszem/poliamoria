@@ -7,6 +7,19 @@ const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
 const steps = JSON.parse(await read('content/journey.json'));
 
+test('the understanding chapter renders its topics in the intended order', async () => {
+  const page = await read('dist/understanding/index.html');
+  const headings = [...page.matchAll(/<article\b[^>]*data-card-type="information"[^>]*><h2><span[^>]*><\/span>([^<]+)<\/h2>/g)];
+  assert.deepEqual(headings.map(([, title]) => unescape(title)), [
+    '1. Mi a féltékenység?',
+    '2. A féltékenység mint jelzés',
+    '3. Az érzéstől a reakcióig',
+    '4. Féltékenység és irigység',
+    '5. Féltékenység és fájdalom',
+    '6. Miért szégyelljük a féltékenységet?',
+  ]);
+});
+
 test('inline formatting escapes HTML and preserves line breaks within existing blocks', async () => {
   assert.equal(
     renderInlineMarkdown('**Fontos** és *hangsúlyos*\r\n\n**<img src=x>** & *lezáratlan'),
