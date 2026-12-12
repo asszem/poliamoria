@@ -104,6 +104,8 @@
 .relationship-technique strong { font-size: var(--subheading-size); }
 .relationship-technique-body { padding: 0 var(--card-space) var(--card-space); }
 .relationship-technique-body > :last-child { margin-block-end: 0; }
+.relationship-technique-body table { margin-block-end: var(--space); }
+.relationship-technique-body caption { text-align: start; margin-block-end: var(--space-xs); }
 
 .exercise summary .reflection-label {
   display: block;

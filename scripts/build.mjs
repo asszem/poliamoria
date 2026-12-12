@@ -44,7 +44,7 @@ const siteCopyData = JSON.stringify(copy).replaceAll('<', '\\u003c');
 
 const home = 'home';
 const siteTitle = copy.siteTitle;
-const siteUrl = 'https://asszem.github.io/feltekenyseg/';
+const siteUrl = copy.siteUrl;
 const route = (id) => id === home ? '' : `${id}/`;
 const pages = sections.map((section) => {
   const [, id] = section.match(/^<section id="([^"]+)"/);
@@ -237,7 +237,7 @@ for (const id of mergedSections) {
 <html lang="hu">
 <meta charset="utf-8">
 <title>${escape(copy.legacyExerciseTitle)} | ${escape(siteTitle)}</title>
-<link rel="canonical" href="${siteUrl}exercises/">
+<link rel="canonical" href="${escape(siteUrl + 'exercises/')}">
 <p><a href="../exercises/#${id}">${escape(copy.legacyExerciseLink)}</a></p>
 <script>location.replace('../exercises/' + location.search + (location.hash || '#${id}'));</script>
 </html>

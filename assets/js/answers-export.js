@@ -1,3 +1,5 @@
+import { copy } from './site-copy.js';
+
 function appendText(parent, tag, text) {
   const element = parent.ownerDocument.createElement(tag);
   element.textContent = text;
@@ -24,14 +26,36 @@ export function createReportDocument(title) {
     dt { margin-block-start: .8rem; font-weight: 650; }
     dd { margin-inline-start: 0; white-space: pre-wrap; }
     .unanswered { color: #555; font-style: italic; }
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: center;
+      gap: .25rem 1rem;
+      border-top: 1px solid #ccc;
+      margin-top: 2rem;
+      padding-top: .75rem;
+      font-size: .875rem;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    footer p { margin: 0; }
     @media print {
       body { max-width: none; margin: 0; padding: 0; }
       h1, .category, h2, dt { break-after: avoid; }
+      footer { break-inside: avoid; }
+      footer a { text-decoration: none; }
     }
   `);
   const main = report.createElement('main');
   report.body.append(main);
   appendText(main, 'h1', title);
+  const footer = report.createElement('footer');
+  report.body.append(footer);
+  const footerTitle = appendText(footer, 'p', '');
+  appendText(footerTitle, 'strong', copy.exportFooterTitle);
+  const footerUrl = appendText(footer, 'p', '');
+  appendText(footerUrl, 'a', copy.siteUrl).setAttribute('href', copy.siteUrl);
   return report;
 }
 

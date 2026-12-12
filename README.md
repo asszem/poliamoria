@@ -35,6 +35,11 @@ example, `"Első sor.\nEz **fontos**, ez pedig *hangsúlyos*."` displays on two
 lines. Use `\n\n` for a blank line within the same block. HTML tags in content
 are displayed as text.
 
+Set `siteUrl` in `content/site-copy.json` to the public base URL, including its
+trailing slash. The QR presentation page, page metadata, and export footers
+use this value. Set `exportFooterTitle` in the same file to edit the title
+shown above the URL in HTML downloads and printouts.
+
 Run `node scripts/build.mjs` after saving your changes. The generated
 homepage is `dist/index.html`, with each topic in its own subdirectory.
 

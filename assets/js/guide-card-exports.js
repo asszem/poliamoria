@@ -7,10 +7,9 @@ toast.setAttribute('role', 'status');
 document.body.append(toast);
 let toastTimer;
 
-function cardReport(card, title) {
+function cardReport(body, title) {
   const report = createReportDocument(title);
   const main = report.querySelector('main');
-  const body = card.querySelector('.exercise-body') ?? card;
   const content = body.cloneNode(true);
   const answers = [...body.querySelectorAll('textarea')];
   content.querySelectorAll('textarea').forEach((field, index) => {
@@ -42,9 +41,10 @@ function cardReport(card, title) {
 function plainText(node) {
   if (node.nodeType === Node.TEXT_NODE) return node.textContent;
   if (node.nodeName === 'BR') return '\n';
+  if (node.nodeName === 'TR') return [...node.cells].map((cell) => plainText(cell).trim()).join(' | ') + '\n';
   const text = [...node.childNodes].map(plainText).join('');
   if (node.nodeName === 'LI') return '• ' + text.trim() + '\n';
-  if (node.matches?.('h1,h2,h3,h4,p,ul,ol,blockquote,div')) return '\n' + text.trim() + '\n';
+  if (node.matches?.('h1,h2,h3,h4,p,ul,ol,blockquote,div,caption,table')) return '\n' + text.trim() + '\n';
   return text;
 }
 
@@ -59,9 +59,15 @@ async function copyReport(report) {
   toastTimer = setTimeout(() => { toast.textContent = ''; }, 2500);
 }
 
-for (const card of document.querySelectorAll('#exercise-practices .exercise, #scenario-support .scenarios > details, #polyamory-support .scenarios > details')) {
-  const title = card.querySelector('.exercise-title, summary').querySelector('.exercise-title')?.textContent ??
-    card.querySelector('summary').textContent.trim();
+for (const card of document.querySelectorAll(`
+  #exercise-practices .exercise,
+  #scenario-support .scenarios > details,
+  #polyamory-support .scenarios > details,
+  #together .relationship-technique
+`)) {
+  const body = card.querySelector('.exercise-body, .relationship-technique-body') ?? card;
+  const summary = card.querySelector('summary');
+  const title = (summary.querySelector('.exercise-title, .reflection-title-line > strong') ?? summary).textContent.trim();
   const actions = document.createElement('div');
   actions.className = 'answers-export-actions guide-card-exports';
   for (const [label, action] of [
@@ -72,8 +78,8 @@ for (const card of document.querySelectorAll('#exercise-practices .exercise, #sc
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = label;
-    button.addEventListener('click', () => action(cardReport(card, title)));
+    button.addEventListener('click', () => action(cardReport(body, title)));
     actions.append(button);
   }
-  (card.querySelector('.exercise-body') ?? card).append(actions);
+  body.append(actions);
 }

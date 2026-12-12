@@ -308,6 +308,28 @@ test('the header restores both personal chapters and merges reflection into Exer
   }
 });
 
+test('the rules and boundaries technique renders the comparison as a four-row table', async () => {
+  const page = await read('dist/exercises/index.html');
+  const card = page.match(/<details[^>]*id="rules-and-boundaries">([\s\S]*?)<\/details>/)?.[1];
+  assert.ok(card);
+  const table = card.match(/<table>([\s\S]*?)<\/table>/)?.[1];
+  assert.ok(table);
+  assert.match(table, /<caption>.*<\/caption>/);
+  assert.match(table, /<th scope="col">Szabály<\/th><th scope="col">Kérés vagy közös megállapodás<\/th>/);
+  assert.equal((table.match(/<tr><td>.*?<\/td><td>.*?<\/td><\/tr>/g) ?? []).length, 4);
+});
+
+test('the shared emergency plan starts with four immediate steps and includes six planning sections', async () => {
+  const page = await read('dist/exercises/index.html');
+  const card = page.match(/<details[^>]*id="shared-emotional-emergency-plan">([\s\S]*?)<\/details>/)?.[1];
+  assert.ok(card);
+  const immediate = card.match(/<h3>Mit tegyetek abban a pillanatban\?<\/h3>\s*<ol>([\s\S]*?)<\/ol>/)?.[1];
+  assert.ok(immediate);
+  assert.equal((immediate.match(/<li>/g) ?? []).length, 4);
+  assert.equal((card.match(/<h3>[1-6]\./g) ?? []).length, 6);
+  assert.match(card, /Készítsétek el a saját rövid vészforgatókönyveteket/);
+});
+
 test('the exercise tabs precede the title and each panel has an introduction', async () => {
   const page = await read('dist/exercises/index.html');
   assert.match(page, /<section id="exercises">\s*<div class="exercise-tabs"[\s\S]*?<\/div>\s*<h1>/);
