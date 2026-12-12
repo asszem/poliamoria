@@ -89,7 +89,7 @@ button {
   margin-block-start: var(--space);
 }
 
-.related-card-links > :is(div, a[data-card-type="exercise"]) {
+.related-card-links > :is(div, a) {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -99,14 +99,11 @@ button {
   line-height: 1.4;
 }
 
-.related-card-links a { display: block; font-weight: 650; }
-.related-card-links a:hover { color: var(--ink); }
-.related-card-links .related-exercise-title { color: var(--accent); }
-.related-card-links a:is(:hover, :focus-visible) .related-exercise-title {
-  color: var(--ink);
-  text-decoration: underline;
-}
-.related-card-links > a .related-card-label { font-weight: 400; }
+.related-card-links div a { display: block; font-weight: 650; }
+.related-card-links div a:hover { color: var(--ink); }
+.related-card-links > a { min-block-size: 44px; text-decoration: none; }
+.related-card-links > a:is(:hover, :focus-visible, :active) { border-color: var(--type-edge); }
+.related-card-title { color: var(--accent); font-weight: 650; }
 .related-card-links .card-icon { flex: none; order: 1; align-self: center; margin: 0; }
 
 .related-card-label {
@@ -211,11 +208,32 @@ button {
   min-block-size: 4rem;
 }
 
-:is(.answer-field, .answers-list) textarea::placeholder {
+:is(.answer-field, .answers-list) textarea::placeholder,
+.answer-placeholder-fit::after {
   color: var(--placeholder-ink);
   font-size: .75rem;
   font-style: italic;
   opacity: 1;
+}
+
+.answer-placeholder-fit { display: contents; }
+
+@media (max-width: 48rem) {
+  /* The hidden copy sizes the grid row while the real placeholder is shown. */
+  .answer-placeholder-fit:has(> textarea:placeholder-shown) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .answer-placeholder-fit > textarea,
+  .answer-placeholder-fit::after { grid-area: 1 / 1; }
+
+  .answer-placeholder-fit:has(> textarea:placeholder-shown)::after {
+    content: attr(data-placeholder);
+    visibility: hidden;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
 }
 
 .answer-editor-actions:not([hidden]) {
@@ -319,8 +337,7 @@ summary:has(> .card-icon) { padding-inline-end: calc(var(--card-space) + 1.5rem 
 }
 
 #polyamory-support,
-#exercise-tab-polyamory-support,
-.polyamory-support-link {
+#exercise-tab-polyamory-support {
   --exercise-panel-card: var(--polyamory-card);
   --exercise-panel-edge: var(--polyamory-edge);
 }
@@ -334,7 +351,7 @@ summary:has(> .card-icon) { padding-inline-end: calc(var(--card-space) + 1.5rem 
 .scenarios details[open] { border-color: var(--card-border); }
 
 .relationship-technique,
-.related-card-links > :is(.scenario-support-link, .polyamory-support-link, .relationship-technique-link) {
+.related-card-links > :is(.scenario-support-link, .relationship-technique-link) {
   --type-card: var(--exercise-panel-card);
   --type-edge: var(--exercise-panel-edge);
 }

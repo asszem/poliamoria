@@ -4,6 +4,7 @@ import { escape, unescape, renderInlineMarkdown, renderExercises, renderQuestion
 
 import { renderJourney } from './render-journey.mjs';
 import { renderFirstAid } from './render-first-aid.mjs';
+import { renderUnderstandingRecommendations } from './render-recommendations.mjs';
 
 const root = new URL('../', import.meta.url);
 const output = new URL('dist/', root);
@@ -31,15 +32,22 @@ async function loadContentTemplate(source, content, name) {
 const files = (await readdir(sectionsDirectory)).filter((file) => file.endsWith('.html')).sort();
 const sections = await Promise.all(files.map((file) => loadContentTemplate('sections', 'pages', file.slice(0, -5))));
 const template = await read(new URL('index.html', root));
-const [exerciseRecords, questions, resources, steps, copy, firstAid] = await Promise.all([
+const [exerciseRecords, questions, resources, steps, copy, firstAid, recommendations] = await Promise.all([
   loadData('exercises'), loadData('questions'), loadData('resources'), loadData('journey'), loadData('site-copy'),
   loadData('emotional-first-aid'),
+  loadData('understanding-recommendations'),
 ]);
 const exercises = await Promise.all(exerciseRecords.map(async (exercise) => {
   if (!/^[a-z0-9-]+$/.test(exercise.id)) throw new Error(`Invalid exercise ID: ${exercise.id}`);
   const body = await loadContentTemplate('exercise-bodies', 'exercise-bodies', exercise.id);
   return { ...exercise, body: body.replace(/\r?\n$/, '') };
 }));
+const understandingIndex = sections.findIndex((section) => section.startsWith('<section id="understanding">'));
+const supportPanels = sections.find((section) => section.startsWith('<section id="exercises">'));
+const techniques = sections.find((section) => section.startsWith('<section id="together"'));
+sections[understandingIndex] = renderUnderstandingRecommendations(sections[understandingIndex], recommendations, {
+  exercises, resources, support: supportPanels, together: techniques, copy,
+});
 const siteCopyData = JSON.stringify(copy).replaceAll('<', '\\u003c');
 
 const home = 'home';

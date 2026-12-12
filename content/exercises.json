@@ -2,6 +2,12 @@
   {
     "id": "facts-and-stories",
     "title": "Tények és történetek",
+    "topics": [
+      {
+        "id": "jealousy-introduction",
+        "title": "Mi a féltékenység?"
+      }
+    ],
     "categories": [
       "reflection"
     ],
@@ -37,6 +43,12 @@
   {
     "id": "beneath-the-surface",
     "title": "A jéghegy alatt",
+    "topics": [
+      {
+        "id": "jealousy-as-signal",
+        "title": "A féltékenység mint jelzés"
+      }
+    ],
     "categories": [
       "reflection"
     ],
@@ -138,6 +150,10 @@
     "title": "Érzelmi elsősegély",
     "topics": [
       {
+        "id": "feeling-and-reaction",
+        "title": "Az érzéstől a reakcióig"
+      },
+      {
         "id": "quick-support",
         "title": "Most nagyon erős a féltékenység"
       }
@@ -175,6 +191,12 @@
   {
     "id": "self-compassion",
     "title": "Együttérző belső párbeszéd",
+    "topics": [
+      {
+        "id": "self-awareness-and-pain",
+        "title": "Féltékenység és fájdalom"
+      }
+    ],
     "categories": [
       "calming",
       "reflection"
@@ -231,6 +253,12 @@
   {
     "id": "request-or-demand",
     "title": "Hogyan fogalmazzak meg egy kérést?",
+    "topics": [
+      {
+        "id": "feeling-and-reaction",
+        "title": "Az érzéstől a reakcióig"
+      }
+    ],
     "categories": [
       "communication"
     ],

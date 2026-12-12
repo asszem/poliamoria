@@ -14,6 +14,13 @@ export function renderInlineMarkdown(text) {
 
 const cardIcon = '<span class="card-icon" aria-hidden="true"></span>';
 
+function renderRelatedBlock(type, label, links) {
+  return `<div data-card-type="${type}">
+    ${cardIcon}
+    <div><span class="related-card-label">${escape(label)}</span>${links.join('')}</div>
+  </div>`;
+}
+
 export function renderExercises(exercises, sources, resources, copy) {
   const resourceUrls = new Map(resources.map(({ id, url }) => [id, url]));
   const cards = exercises.map(({ id, title, metadata, preview, body, fields, examples = [], related = [], topics = [] }) => {
@@ -37,15 +44,10 @@ export function renderExercises(exercises, sources, resources, copy) {
 
     const linkMarkup = ({ id: target, title: label }, href = '#' + target) =>
       `<a href="${escape(href)}">${escape(label)}</a>`;
-    const relatedBlock = (type, label, links) => `
-      <div data-card-type="${type}">
-        ${cardIcon}
-        <div><span class="related-card-label">${label}</span>${links.join('')}</div>
-      </div>`;
     const references = `
       <div class="related-card-links">
-        ${relatedBlock('information', escape(copy.relatedTopics), topicLinks.map((link) => linkMarkup(link)))}
-        ${relatedBlock('resource', escape(copy.relatedTheory), theoryLinks.map((link) => linkMarkup(link, resourceUrls.get(link.id))))}
+        ${renderRelatedBlock('information', copy.relatedTopics, topicLinks.map((link) => linkMarkup(link)))}
+        ${renderRelatedBlock('resource', copy.relatedResource, theoryLinks.map((link) => linkMarkup(link, resourceUrls.get(link.id))))}
       </div>`;
     const relatedLinks = otherLinks.length ? `<ul class="related-links">${otherLinks.map((link) =>
       `<li>${linkMarkup(link)}</li>`).join('')}</ul>` : '';

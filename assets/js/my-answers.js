@@ -1,4 +1,5 @@
 import { copy, message } from './site-copy.js';
+import { fitAnswerPlaceholder } from './answer-placeholder-size.js';
 import { afterEditorExit, createAnswerActions, createAnswerBubble } from './answer-editor.js';
 import { createAnswerReport, createPlainTextReport, downloadAnswerReport, printAnswerReport } from './answers-export.js';
 import { clearAnswerCard, clearAnswers, collect, getAnswers, notifyAnswers, observeAnswers, editAnswer } from './reflection-storage.js';
@@ -121,6 +122,7 @@ function createAnswer({ card, route, id, question, answer, title }) {
     done.type = 'submit';
     field.placeholder = examples[card]?.[id - 1] ?? '';
     form.append(label, field, actions);
+    fitAnswerPlaceholder(field);
     remove.addEventListener('click', () => {
       field.value = '';
       form.requestSubmit();

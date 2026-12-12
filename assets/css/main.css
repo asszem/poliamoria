@@ -437,7 +437,7 @@ fieldset label, .answer-field, .copy-fallback:not([hidden]) {
   margin-block: var(--space);
 }
 
-select, textarea, button {
+select, textarea, button, .answer-placeholder-fit::after {
   font: inherit;
   color: inherit;
   max-width: 100%;
@@ -448,7 +448,7 @@ select, textarea, button {
   padding: .5rem .75rem;
 }
 
-fieldset select, textarea { display: block; margin-block-start: .35rem; }
+fieldset select, textarea, .answer-placeholder-fit::after { display: block; margin-block-start: .35rem; }
 textarea, select { width: 100%; }
 textarea { resize: vertical; }
 button { cursor: pointer; }

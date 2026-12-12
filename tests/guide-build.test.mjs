@@ -183,32 +183,39 @@ test('the guide renders an icon and semantic type for each card family', async (
   }
 });
 
-test('each jealousy information card links to an exercise, theory, a scenario, and a relationship technique', async () => {
+test('understanding topics render one fully linked recommendation per category', async () => {
   const page = await read('dist/understanding/index.html');
+  const config = JSON.parse(await read('content/understanding-recommendations.json'));
   const exercises = await read('dist/exercises/index.html');
-  const scenarioPanels = [...exercises.matchAll(/<section id="(?:scenario-support|polyamory-support)">([\s\S]*?)<\/section>/g)];
-  const scenarios = new Set(scenarioPanels.flatMap(([, panel]) => [...panel.matchAll(/<details id="([^"]+)">/g)].map(([, id]) => id)));
-  const techniques = new Set([...exercises.matchAll(/<details class="relationship-technique" data-card-type="information" id="([^"]+)">/g)].map(([, id]) => id));
-  const cards = [...page.matchAll(/<article\b[^>]*data-card-type="information"[^>]*>([\s\S]*?)<\/article>/g)];
-  assert.equal(cards.length, 6);
-  for (const [article, body] of cards) {
-    const links = [...body.matchAll(/<a data-card-type="exercise" href="\.\.\/exercises\/#([^"]+)">([\s\S]*?)<\/a>/g)];
-    assert.equal(links.length, article.startsWith('<article id="feeling-and-reaction"') ? 2 : 1);
-    assert.doesNotMatch(body, /<div data-card-type="exercise">/);
-    for (const [, id, linkBody] of links) {
-      assert.ok(exercises.includes(`id="${id}"`), id);
-      assert.match(linkBody, /class="related-exercise-title"/);
-      assert.doesNotMatch(linkBody, /<a\b/);
+  const resources = await read('dist/resources/index.html');
+  const copy = JSON.parse(await read('content/site-copy.json'));
+  const groups = [
+    ['resources', copy.relatedResource, 'resources', resources],
+    ['support', copy.relatedSupport, 'exercises', exercises],
+    ['exercises', copy.relatedExercise, 'exercises', exercises],
+    ['techniques', copy.relatedTechnique, 'exercises', exercises],
+  ];
+  const cards = [...page.matchAll(/<article id="([^"]+)"[^>]*data-card-type="information"[^>]*>([\s\S]*?)<\/article>/g)];
+  assert.equal(cards.length, Object.keys(config).length);
+  for (const [, id, body] of cards) {
+    const related = body.split('<div class="related-card-links">')[1];
+    assert.ok(related, id);
+    const blocks = [...related.matchAll(/<a\b[^>]*href="([^"]+)">([\s\S]*?)<\/a>/g)];
+    assert.equal(blocks.length, groups.length, id);
+    for (const [index, [key, label, route, targetPage]] of groups.entries()) {
+      const [, href, tile] = blocks[index];
+      const target = config[id][key];
+      const actualLabel = tile.match(/<span class="related-card-label">([^<]+)<\/span>/)?.[1];
+      assert.equal(unescape(actualLabel), label, id);
+      assert.match(tile, /<span class="related-card-title">[^<]+<\/span>/);
+      assert.equal(href, `../${route}/#${target}`, id);
+      assert.ok(targetPage.includes(`id="${target}"`), target);
     }
-    assert.match(body, /data-card-type="resource"[\s\S]*?href="\.\.\/resources\/#.*[\s\S]*?<\/div>\s*$/);
-    const support = body.match(/Kapcsolódó kapaszkodó<\/span>\s*<a href="\.\.\/exercises\/#([^"]+)"/);
-    const technique = body.match(/Közös kapcsolati technika<\/span>\s*<a href="\.\.\/exercises\/#([^"]+)"/);
-    assert.ok(support && scenarios.has(support[1]));
-    assert.ok(technique && techniques.has(technique[1]));
   }
+  assert.equal(config['feeling-and-reaction'].resources, 'resource-12');
 });
 
-test('sorting has its own exercise card, linked alongside the request exercise', async () => {
+test('sorting has its own exercise card and is the reaction topic recommendation', async () => {
   const page = await read('dist/exercises/index.html');
   assert.match(page, /data-card-type="exercise" id="sort-feeling-and-reaction"/);
   assert.match(page, /Hogyan fogalmazzak meg egy kérést\?/);
@@ -220,14 +227,14 @@ test('sorting has its own exercise card, linked alongside the request exercise',
   const chapter = await read('dist/understanding/index.html');
   assert.doesNotMatch(chapter, /class="sorting-exercise"/);
   assert.match(chapter, /exercises\/#sort-feeling-and-reaction/);
-  assert.match(chapter, /exercises\/#request-or-demand/);
+  assert.doesNotMatch(chapter, /exercises\/#request-or-demand/);
 });
 
-test('every exercise separates internal topics from external theory', async () => {
+test('every exercise separates internal topics from external resources', async () => {
   const page = await read('dist/exercises/index.html');
   const selfCompassion = page.match(/id="self-compassion"[\s\S]*?<\/details>/)?.[0];
   assert.ok(selfCompassion);
-  assert.match(selfCompassion, /Kapcsolódó elmélet/);
+  assert.match(selfCompassion, /Kapcsolódó forrás/);
   assert.match(selfCompassion, /href="..\/understanding\/#shame-and-jealousy"/);
   assert.match(selfCompassion, /href="..\/understanding\/#self-awareness-and-pain"/);
   const exercises = JSON.parse(await read('content/exercises.json'));
@@ -237,7 +244,7 @@ test('every exercise separates internal topics from external theory', async () =
     const next = page.indexOf('class="exercise" data-card-type=', start + 1);
     const markup = page.slice(start, next < 0 ? page.indexOf('<section id="reflection"', start) : next);
     assert.match(markup, /Kapcsolódó témák<\/span><a href="(?:\.\.\/|#)/, id);
-    assert.match(markup, /Kapcsolódó elmélet<\/span><a href="https:\/\//, id);
+    assert.match(markup, /Kapcsolódó forrás<\/span><a href="https:\/\//, id);
   }
 });
 

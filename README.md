@@ -19,6 +19,7 @@ provides editorial background.
 | `content/emotional-first-aid.json` | First-aid introduction, seven guided steps, and check-in labels |
 | `content/questions.json` | Standalone self-knowledge question groups and sample answers |
 | `content/resources.json` | Resource titles, descriptions, and URLs |
+| `content/understanding-recommendations.json` | One resource, support card, exercise, and relationship technique ID per understanding topic |
 | `content/journey.json` | Header labels and guide chapter order |
 | `content/site-copy.json` | Header and footer text, update date, metadata, buttons, status messages, and accessible labels |
 
@@ -26,6 +27,10 @@ Edit the JSON values. Keep the keys, existing IDs, question order, and tokens
 such as `{answered}` and `{total}`. Pair each prompt with a sample answer in
 the same position. Some passages have separate values for emphasized words or
 links. The HTML templates in `src/` control those placements.
+
+For each understanding topic, set one ID per recommendation category. The
+build looks up the current titles and destinations and rejects missing or
+unknown references.
 
 Page and exercise-body values named `paragraph-N`, `item-N`, or
 `introduction` support `**bold**`, `*italic*`, and JSON line breaks (`\n`).

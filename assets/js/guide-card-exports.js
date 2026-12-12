@@ -18,7 +18,7 @@ function cardReport(body, title) {
     response.style.whiteSpace = 'pre-wrap';
     response.textContent = answers[index].value || copy.unansweredExport;
     label.hidden = false;
-    field.replaceWith(response);
+    (field.closest('.answer-placeholder-fit') ?? field).replaceWith(response);
     label.replaceWith(...label.childNodes);
   });
   // Keep the sorting examples even if they have already been placed.
