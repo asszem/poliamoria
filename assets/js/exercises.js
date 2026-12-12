@@ -1,5 +1,6 @@
 import { copy } from './site-copy.js';
 import './exercise-tabs.js';
+import './guide-card-exports.js';
 import { createAnswerActions, createAnswerBubble } from './answer-editor.js';
 import { clearAnswerCard, editAnswer, getAnswers, notifyAnswers, observeAnswers, saveExercise } from './reflection-storage.js';
 

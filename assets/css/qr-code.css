@@ -1,0 +1,15 @@
+#qr-code {
+  text-align: center;
+}
+
+.qr-site-url {
+  font-size: clamp(1.5rem, 4vw, 3.5rem);
+  overflow-wrap: anywhere;
+}
+
+#qr-code > img {
+  display: block;
+  inline-size: min(100%, 34rem);
+  block-size: auto;
+  margin-inline: auto;
+}

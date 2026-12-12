@@ -1,5 +1,14 @@
 [
   {
+    "id": "resource-12",
+    "title": "Autogén tréning tanfolyam",
+    "type": "Relaxációs tanfolyam",
+    "topics": "Relaxáció, önmegnyugtatás, pozitív önszuggesztiók",
+    "url": "https://autogentrening.hu",
+    "summary": "Ide majd a leírást",
+    "classification": "Gyakorlati eszköz"
+  },
+  {
     "id": "resource-11",
     "title": "Arkánum és Viola – Glimmer Menu",
     "type": "interaktív webes eszköz",

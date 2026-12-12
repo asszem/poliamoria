@@ -27,6 +27,14 @@ such as `{answered}` and `{total}`. Pair each prompt with a sample answer in
 the same position. Some passages have separate values for emphasized words or
 links. The HTML templates in `src/` control those placements.
 
+Page and exercise-body values named `paragraph-N`, `item-N`, or
+`introduction` support `**bold**`, `*italic*`, and JSON line breaks (`\n`).
+The same formatting works in exercise previews, resource types and summaries,
+and in the first-aid introduction, step paragraphs, and closing note. For
+example, `"Első sor.\nEz **fontos**, ez pedig *hangsúlyos*."` displays on two
+lines. Use `\n\n` for a blank line within the same block. HTML tags in content
+are displayed as text.
+
 Run `node scripts/build.mjs` after saving your changes. The generated
 homepage is `dist/index.html`, with each topic in its own subdirectory.
 

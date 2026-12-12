@@ -89,7 +89,7 @@ button {
   margin-block-start: var(--space);
 }
 
-.related-card-links > div {
+.related-card-links > :is(div, a[data-card-type="exercise"]) {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -100,8 +100,13 @@ button {
 }
 
 .related-card-links a { display: block; font-weight: 650; }
-.related-card-links a + a { margin-block-start: var(--space-xs); }
 .related-card-links a:hover { color: var(--ink); }
+.related-card-links .related-exercise-title { color: var(--accent); }
+.related-card-links a:is(:hover, :focus-visible) .related-exercise-title {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.related-card-links > a .related-card-label { font-weight: 400; }
 .related-card-links .card-icon { flex: none; order: 1; align-self: center; margin: 0; }
 
 .related-card-label {

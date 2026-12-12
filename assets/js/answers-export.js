@@ -5,7 +5,7 @@ function appendText(parent, tag, text) {
   return element;
 }
 
-export function createAnswerReport(title, cards, unansweredLabel, singleCard = false) {
+export function createReportDocument(title) {
   const report = document.implementation.createHTMLDocument(title);
   report.documentElement.lang = 'hu';
   const charset = report.createElement('meta');
@@ -32,6 +32,12 @@ export function createAnswerReport(title, cards, unansweredLabel, singleCard = f
   const main = report.createElement('main');
   report.body.append(main);
   appendText(main, 'h1', title);
+  return report;
+}
+
+export function createAnswerReport(title, cards, unansweredLabel, singleCard = false) {
+  const report = createReportDocument(title);
+  const main = report.querySelector('main');
   for (const { category, name, questions } of cards) {
     const section = report.createElement('section');
     main.append(section);

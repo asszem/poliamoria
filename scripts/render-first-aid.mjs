@@ -1,4 +1,4 @@
-import { escape } from './render-content.mjs';
+import { escape, renderInlineMarkdown } from './render-content.mjs';
 
 export function renderFirstAid({ title, introduction, labels, steps }) {
   const ids = new Set(steps.map(({ id }) => id));
@@ -7,7 +7,7 @@ export function renderFirstAid({ title, introduction, labels, steps }) {
     throw new Error('Emotional first aid requires seven steps with unique IDs and text.');
   }
 
-  const paragraphs = (values) => values.map((text) => `<p>${escape(text)}</p>`).join('\n');
+  const paragraphs = (values) => values.map((text) => `<p>${renderInlineMarkdown(text)}</p>`).join('\n');
   const label = (key) => escape(labels[key]);
   return `<details class="first-aid-entry" id="quick-support">
     <summary>${escape(title)}</summary>
@@ -31,7 +31,7 @@ export function renderFirstAid({ title, introduction, labels, steps }) {
         ${index === steps.length - 1 ? `<p><strong>${escape(guidance)}</strong></p>
         <div class="first-aid-check-in">
           <h4>${label('checkIn')}</h4>
-          <p>${escape(closingNote)}</p>
+          <p>${renderInlineMarkdown(closingNote)}</p>
           <button class="first-aid-restart" type="button" hidden>${label('restart')}</button>
           <a class="first-aid-continue" href="#personal-guide-steps">${label('continue')}</a>
         </div>` : ''}

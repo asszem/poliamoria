@@ -1,11 +1,34 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { unescape } from '../scripts/render-content.mjs';
+import { renderInlineMarkdown, unescape } from '../scripts/render-content.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
 const steps = JSON.parse(await read('content/journey.json'));
+
+test('inline formatting escapes HTML and preserves line breaks within existing blocks', async () => {
+  assert.equal(
+    renderInlineMarkdown('**Fontos** és *hangsúlyos*\r\n\n**<img src=x>** & *lezáratlan'),
+    '<strong>Fontos</strong> és <em>hangsúlyos</em><br><br><strong>&lt;img src=x&gt;</strong> &amp; *lezáratlan',
+  );
+  assert.equal(renderInlineMarkdown('1 * 2 * 3 és ***szöveg***'), '1 * 2 * 3 és ***szöveg***');
+  const page = await read('dist/resources/index.html');
+  assert.match(page, /<em>Psychologia Hungarica Caroliensis<\/em>/);
+});
+
+test('resource filters start with all and list each category once in resource order', async () => {
+  const resources = JSON.parse(await read('content/resources.json'));
+  const page = await read('dist/resources/index.html');
+  const filters = [...page.matchAll(/data-resource-filter="([^"]*)" aria-pressed="(true|false)"/g)];
+  assert.deepEqual(filters.map(([, category, pressed]) => [unescape(category), pressed]), [
+    ['', 'true'],
+    ...[...new Set(resources.map(({ classification }) => classification))]
+      .map((category) => [category, 'false']),
+  ]);
+  assert.match(page, /src="\.\.\/assets\/js\/resource-filters\.js"/);
+  assert.equal((page.match(/data-card-type="resource"/g) ?? []).length, resources.length);
+});
 
 test('the guide starts at the first chapter and advances through each configured step', async () => {
   const homepage = await read('dist/index.html');
@@ -24,6 +47,29 @@ test('the guide starts at the first chapter and advances through each configured
     assert.ok(page.includes(`class="chapter-next" href="${destination}"`), id);
     if (next) assert.match(page, /class="chapter-next"[^>]*><span>Következő<\/span>/, id);
   }
+});
+
+test('the shared footer opens the QR presentation page', async () => {
+  const image = 'assets/images/qr-code.png';
+  const [original, built] = await Promise.all(
+    [image, `dist/${image}`].map((path) => readFile(new URL(path, root))),
+  );
+  assert.deepEqual(built, original);
+
+  for (const [path, prefix] of [
+    ['dist/index.html', './'],
+    ['dist/understanding/index.html', '../'],
+  ]) {
+    const page = await read(path);
+    const footer = page.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
+    assert.ok(footer?.includes(`href="${prefix}qr-code/">QR-kód megnyitása</a>`));
+  }
+
+  const page = await read('dist/qr-code/index.html');
+  const siteUrl = (await read('dist/index.html')).match(/property="og:url" content="([^"]+)"/)[1];
+  assert.match(page, /<header\b[\s\S]*?<main\b[\s\S]*?<section id="qr-code">[\s\S]*?<footer\b/);
+  assert.match(page, /<h1 hidden>QR-kód<\/h1>/);
+  assert.ok(page.includes(`<a href="${siteUrl}">${siteUrl}</a></p>\n  <img src="../${image}"`));
 });
 
 test('exercises have standalone answer controls and no suggestions panel', async () => {
@@ -118,8 +164,15 @@ test('each jealousy information card links to an exercise, theory, a scenario, a
   const techniques = new Set([...exercises.matchAll(/<details class="relationship-technique" data-card-type="information" id="([^"]+)">/g)].map(([, id]) => id));
   const cards = [...page.matchAll(/<article\b[^>]*data-card-type="information"[^>]*>([\s\S]*?)<\/article>/g)];
   assert.equal(cards.length, 6);
-  for (const [, body] of cards) {
-    assert.match(body, /<div class="related-card-links">[\s\S]*?data-card-type="exercise"[\s\S]*?href="\.\.\/exercises\/#/);
+  for (const [article, body] of cards) {
+    const links = [...body.matchAll(/<a data-card-type="exercise" href="\.\.\/exercises\/#([^"]+)">([\s\S]*?)<\/a>/g)];
+    assert.equal(links.length, article.startsWith('<article id="feeling-and-reaction"') ? 2 : 1);
+    assert.doesNotMatch(body, /<div data-card-type="exercise">/);
+    for (const [, id, linkBody] of links) {
+      assert.ok(exercises.includes(`id="${id}"`), id);
+      assert.match(linkBody, /class="related-exercise-title"/);
+      assert.doesNotMatch(linkBody, /<a\b/);
+    }
     assert.match(body, /data-card-type="resource"[\s\S]*?href="\.\.\/resources\/#.*[\s\S]*?<\/div>\s*$/);
     const support = body.match(/Kapcsolódó kapaszkodó<\/span>\s*<a href="\.\.\/exercises\/#([^"]+)"/);
     const technique = body.match(/Közös kapcsolati technika<\/span>\s*<a href="\.\.\/exercises\/#([^"]+)"/);

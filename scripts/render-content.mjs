@@ -3,6 +3,15 @@ export const escape = (text) => text.replace(/[&<>"']/g, (character) => entities
 const characters = Object.fromEntries(Object.entries(entities).map(([character, entity]) => [entity, character]));
 export const unescape = (text) => text.replace(/&(amp|lt|gt|quot|#39);/g, (entity) => characters[entity]);
 
+export function renderInlineMarkdown(text) {
+  return escape(text)
+    .replace(/(?<!\*)(\*{1,2})(?![\s*])([^*\r\n]*?[^\s*])\1(?!\*)/g, (_, marker, content) => {
+      const tag = marker === '**' ? 'strong' : 'em';
+      return `<${tag}>${content}</${tag}>`;
+    })
+    .replace(/\r\n?|\n/g, '<br>');
+}
+
 const cardIcon = '<span class="card-icon" aria-hidden="true"></span>';
 
 export function renderExercises(exercises, sources, resources, copy) {
@@ -50,7 +59,7 @@ export function renderExercises(exercises, sources, resources, copy) {
             <span class="card-icon exercise-completion" role="img" aria-label="${escape(copy.incomplete)}"></span>
           </span>
           <span class="exercise-meta">${caption}</span>
-          <span class="exercise-purpose">${escape(preview)}</span>
+          <span class="exercise-purpose">${renderInlineMarkdown(preview)}</span>
         </h2>
       </summary>
       <div class="exercise-body">${content}${saveControls}${references}${relatedLinks}</div>
@@ -79,14 +88,21 @@ export function renderQuestions(groups, copy) {
 }
 
 export function renderResources(resources, copy) {
-  return `<div class="resource-list">${resources.map((resource) => {
+  const categories = [...new Set(resources.map(({ classification }) => classification))];
+  const filters = `<div class="filter-buttons" id="resource-filters" role="group" aria-label="${escape(copy.resourceFilters)}" hidden>
+    <button type="button" data-resource-filter="" aria-pressed="true">${escape(copy.allResources)}</button>
+    ${categories.map((category) =>
+    `<button type="button" data-resource-filter="${escape(category)}" aria-pressed="false">${escape(category)}</button>`).join('\n    ')}
+  </div>`;
+  return `${filters}
+  <div class="resource-list">${resources.map((resource) => {
     const [author, ...titleParts] = resource.title.split(' – ');
     const title = titleParts.join(' – ');
     return `<article id="${escape(resource.id)}" data-card-type="resource">
       <p class="resource-kind" data-kind="${escape(resource.classification)}">${escape(resource.classification)}</p>
       <h2>${cardIcon}${escape(title || author)}</h2>
-      <p class="resource-type">${title ? escape(author) + ' · ' : ''}${escape(resource.type)}</p>
-      <p>${escape(resource.summary)}</p>
+      <p class="resource-type">${title ? escape(author) + ' · ' : ''}${renderInlineMarkdown(resource.type)}</p>
+      <p>${renderInlineMarkdown(resource.summary)}</p>
       <p class="tag">${escape(resource.topics)}</p>
       <div><a class="resource-link" href="${escape(resource.url)}" aria-label="${escape(copy.openResource)}: ${escape(resource.title)}">${escape(copy.openResource)} <span aria-hidden="true">↗</span></a></div>
     </article>`;

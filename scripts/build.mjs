@@ -1,6 +1,6 @@
 import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 
-import { escape, unescape, renderExercises, renderQuestions, renderResources } from './render-content.mjs';
+import { escape, unescape, renderInlineMarkdown, renderExercises, renderQuestions, renderResources } from './render-content.mjs';
 
 import { renderJourney } from './render-journey.mjs';
 import { renderFirstAid } from './render-first-aid.mjs';
@@ -23,7 +23,8 @@ async function loadContentTemplate(source, content, name) {
     if (!Object.hasOwn(values, key) || typeof values[key] !== 'string') {
       throw new Error(`Missing text for "${key}" in content/${content}/${name}.json`);
     }
-    return escape(values[key]);
+    const render = /(?:^|\.)(?:(?:paragraph|item)-\d+|introduction)$/.test(key) ? renderInlineMarkdown : escape;
+    return render(values[key]);
   });
 }
 
@@ -88,6 +89,7 @@ for (const page of pages) {
   }
   const render = content.get(page.id);
   if (render) page.section = page.section.replace(`<!-- ${page.id} -->`, render);
+  if (page.id === 'qr-code') page.section = page.section.replaceAll('<!-- site-url -->', () => escape(siteUrl));
   if (page.id === 'when-i-am-jealous') {
     page.section = page.section.replace('<!-- emotional-first-aid -->', () => renderFirstAid(firstAid));
   }
@@ -183,8 +185,12 @@ function renderPage(page) {
       return escape(value);
     })
     .replaceAll('"./assets/', `"${prefix}assets/`)
+    .replace('<!-- qr-page-styles -->', page.id === 'qr-code' ?
+      `<link rel="stylesheet" href="${prefix}assets/css/qr-code.css">` : '')
     .replace('<!-- exercise-script -->', page.id === 'exercises' ?
       `<script type="module" src="${prefix}assets/js/exercises.js"></script>` : '')
+    .replace('<!-- resource-script -->', page.id === 'resources' ?
+      `<script type="module" src="${prefix}assets/js/resource-filters.js"></script>` : '')
     .replace('<!-- first-aid-assets -->', page.id === 'when-i-am-jealous' ?
       `<link rel="stylesheet" href="${prefix}assets/css/emotional-first-aid.css">
   <script type="module" src="${prefix}assets/js/emotional-first-aid.js"></script>` : '')
