@@ -26,6 +26,7 @@ export function createReportDocument(title) {
     dt { margin-block-start: .8rem; font-weight: 650; }
     dd { margin-inline-start: 0; white-space: pre-wrap; }
     .unanswered { color: #555; font-style: italic; }
+    a[href] { text-decoration: underline; }
     footer {
       display: flex;
       flex-wrap: wrap;
@@ -44,7 +45,7 @@ export function createReportDocument(title) {
       body { max-width: none; margin: 0; padding: 0; }
       h1, .category, h2, dt { break-after: avoid; }
       footer { break-inside: avoid; }
-      footer a { text-decoration: none; }
+      a[href] { text-decoration: none; }
     }
   `);
   const main = report.createElement('main');
@@ -57,6 +58,21 @@ export function createReportDocument(title) {
   const footerUrl = appendText(footer, 'p', '');
   appendText(footerUrl, 'a', copy.siteUrl).setAttribute('href', copy.siteUrl);
   return report;
+}
+
+export function replaceReportAnswerFields(source, content) {
+  const answers = [...source.querySelectorAll('textarea')];
+  content.querySelectorAll('textarea').forEach((field, index) => {
+    const label = field.closest('label');
+    const response = document.createElement('p');
+    response.style.whiteSpace = 'pre-wrap';
+    const answer = answers[index].value;
+    response.textContent = answer.trim() ? answer : copy.unansweredExport;
+    if (!answer.trim()) response.className = 'unanswered';
+    label.hidden = false;
+    (field.closest('.answer-placeholder-fit') ?? field).replaceWith(response);
+    label.replaceWith(...label.childNodes);
+  });
 }
 
 export function createAnswerReport(title, cards, unansweredLabel, singleCard = false) {

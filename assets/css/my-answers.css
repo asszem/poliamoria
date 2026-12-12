@@ -176,6 +176,11 @@
   margin-block-start: var(--space);
 }
 
+.chapter-export-actions:not([hidden]) {
+  justify-content: center;
+  align-items: center;
+}
+
 .scenarios .guide-card-exports { padding-block-end: var(--card-space); }
 
 .answers-jump {

@@ -165,6 +165,7 @@ if (ids.size !== steps.length || steps.length === 0 || steps.some(({ id, label }
   throw new Error('Journey steps must have unique topic IDs and nonempty labels.');
 }
 const journey = renderJourney(steps, copy);
+const chapterExportPages = new Set(['understanding', 'when-i-am-jealous', 'when-partner-is-jealous']);
 
 function renderPage(page) {
   const prefix = page.id === home ? './' : '../';
@@ -181,9 +182,15 @@ function renderPage(page) {
     .map(([anchor, owner]) => [anchor, `./${route(owner)}${anchor === owner ? '' : `#${anchor}`}`])) : null;
 
   const position = steps.findIndex(({ id }) => id === page.id);
+  const hasChapterExport = chapterExportPages.has(page.id);
+  const chapterActions = hasChapterExport ? `
+    <div class="answers-export-actions guide-card-exports chapter-export-actions" hidden>
+      <button type="button" data-download-chapter>${escape(copy.downloadCard)}</button>
+      <button type="button" data-print-chapter>${escape(copy.printCard)}</button>
+    </div>` : '';
   const pageContent = page.id === home
     ? page.section.replace('<!-- journey-start -->', () => journey.start)
-    : page.section + journey.chapterEnd(position);
+    : page.section + chapterActions + journey.chapterEnd(position);
 
   return template
     .replaceAll('<!-- journey-menu -->', () => journey.menu)
@@ -199,6 +206,8 @@ function renderPage(page) {
       `<script type="module" src="${prefix}assets/js/exercises.js"></script>` : '')
     .replace('<!-- resource-script -->', page.id === 'resources' ?
       `<script type="module" src="${prefix}assets/js/resource-filters.js"></script>` : '')
+    .replace('<!-- chapter-export-script -->', hasChapterExport ?
+      `<script type="module" src="${prefix}assets/js/chapter-export.js"></script>` : '')
     .replace('<!-- first-aid-assets -->', page.id === 'when-i-am-jealous' ?
       `<link rel="stylesheet" href="${prefix}assets/css/emotional-first-aid.css">
   <script type="module" src="${prefix}assets/js/emotional-first-aid.js"></script>` : '')

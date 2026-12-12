@@ -1,5 +1,8 @@
 # Todo
 
+Review and update Gyakorlatok recommendation cards
+
+
 ## Fix 
 
 

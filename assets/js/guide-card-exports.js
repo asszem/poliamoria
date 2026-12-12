@@ -1,5 +1,5 @@
 import { copy } from './site-copy.js';
-import { createReportDocument, downloadAnswerReport, printAnswerReport } from './answers-export.js';
+import { createReportDocument, downloadAnswerReport, printAnswerReport, replaceReportAnswerFields } from './answers-export.js';
 
 const toast = document.createElement('div');
 toast.className = 'answers-toast';
@@ -11,16 +11,7 @@ function cardReport(body, title) {
   const report = createReportDocument(title);
   const main = report.querySelector('main');
   const content = body.cloneNode(true);
-  const answers = [...body.querySelectorAll('textarea')];
-  content.querySelectorAll('textarea').forEach((field, index) => {
-    const label = field.closest('label');
-    const response = document.createElement('p');
-    response.style.whiteSpace = 'pre-wrap';
-    response.textContent = answers[index].value || copy.unansweredExport;
-    label.hidden = false;
-    (field.closest('.answer-placeholder-fit') ?? field).replaceWith(response);
-    label.replaceWith(...label.childNodes);
-  });
+  replaceReportAnswerFields(body, content);
   // Keep the sorting examples even if they have already been placed.
   for (const pool of content.querySelectorAll('.sort-pool')) {
     const examples = document.createElement('ul');

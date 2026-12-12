@@ -76,6 +76,14 @@ test('the guide starts at the first chapter and advances through each configured
   }
 });
 
+test('the three reflection chapters offer download and print above chapter navigation', async () => {
+  for (const id of ['understanding', 'when-i-am-jealous', 'when-partner-is-jealous']) {
+    const page = await read(`dist/${id}/index.html`);
+    assert.match(page, /src="\.\.\/assets\/js\/chapter-export\.js"/);
+    assert.match(page, /class="[^"]*chapter-export-actions" hidden>\s*<button[^>]*data-download-chapter>Letöltés<\/button>\s*<button[^>]*data-print-chapter>Nyomtatás<\/button>\s*<\/div>\s*<nav class="chapter-links"/);
+  }
+});
+
 test('the shared footer opens the QR presentation page', async () => {
   const image = 'assets/images/qr-code.png';
   const [original, built] = await Promise.all(
