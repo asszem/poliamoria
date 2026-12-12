@@ -1,34 +1,35 @@
 [data-card-type="information"] {
   --type-card: var(--blue-card);
   --type-edge: var(--blue-edge);
-  --type-icon: "i";
+  --type-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='3' r='1'/%3E%3Cpath d='M8 7v6' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 [data-card-type="reflection"] {
   --type-card: var(--plum-card);
   --type-edge: var(--plum-edge);
-  --type-icon: "?";
+  --type-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 5a3 3 0 1 1 5 2.2C8.7 8.3 8 8.6 8 10' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='13' r='1'/%3E%3C/svg%3E");
 }
 
 [data-card-type="exercise"] {
   --type-card: var(--sage-card);
   --type-edge: var(--sage-edge);
-  --type-icon: "✓";
+  --type-icon: var(--check-icon);
 }
 
 [data-card-type="resource"] {
   --type-card: var(--resource-card);
   --type-edge: var(--resource-edge);
-  --type-icon: "↗";
+  --type-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 12l8-8M6 4h6v6' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 [data-card-type="site"] {
   --type-card: var(--surface);
   --type-edge: var(--muted);
-  --type-icon: "⌂";
+  --type-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8l5-5 5 5v5H3z' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 [data-card-type] {
+  --check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 9l3 3 7-8' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   border: 1px solid var(--border);
   border-inline-start: .2rem solid var(--type-edge);
   border-radius: var(--radius);
@@ -70,10 +71,19 @@ main > section[data-card-type="site"] {
   border-radius: 50%;
   color: var(--ink);
   vertical-align: .12em;
-  font: 700 .85rem/1 var(--font-body);
 }
 
-.card-icon::before { content: var(--type-icon); }
+.card-icon::before {
+  content: "";
+  inline-size: .85rem;
+  block-size: .85rem;
+  background-color: currentColor;
+  mask: var(--type-icon) center / contain no-repeat;
+}
+
+@media (forced-colors: active) {
+  .card-icon::before { forced-color-adjust: none; background-color: CanvasText; }
+}
 
 button {
   min-height: var(--button-target);
@@ -187,7 +197,7 @@ button {
 
 .home-motto p { max-width: none; margin-block: 0; text-wrap: pretty; }
 
-.exercise-completion::before { content: ""; }
+.exercise-completion::before { content: none; }
 
 .exercise.is-complete .exercise-completion {
   border-color: var(--accent);
@@ -195,7 +205,7 @@ button {
   color: var(--accent-ink);
 }
 
-.exercise.is-complete .exercise-completion::before { content: "✓"; }
+.exercise.is-complete .exercise-completion::before { content: ""; }
 
 .exercise-saved {
   max-width: none;
@@ -288,7 +298,7 @@ summary:has(> .card-icon) { padding-inline-end: calc(var(--card-space) + 1.5rem 
   color: var(--accent-ink);
 }
 
-.reflection-card.is-complete .reflection-title-line > .card-icon::before { content: "✓"; }
+.reflection-card.is-complete .reflection-title-line > .card-icon::before { mask-image: var(--check-icon); }
 
 .answer-bubble:not([hidden]) {
   display: grid;
